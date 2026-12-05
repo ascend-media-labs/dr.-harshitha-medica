@@ -1,0 +1,150 @@
+import { useEffect, useState } from 'react';
+import AboutDoctor from './components/AboutDoctor';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import HeroCarousel from './components/HeroCarousel';
+import Navbar from './components/Navbar';
+import PatientEducationSection from './components/PatientEducationSection';
+import ServiceDetailPage from './components/ServiceDetailPage';
+import ServicesSection from './components/ServicesSection';
+import SpecialitiesSection from './components/SpecialitiesSection';
+import WhatsAppButton from './components/WhatsAppButton';
+import WhyChooseSection from './components/WhyChooseSection';
+import { CLINIC_SERVICES, type ServiceItem } from './data/clinicData';
+
+export type IndividualSection =
+  | 'about'
+  | 'specialities'
+  | 'services'
+  | 'education'
+  | 'contact';
+
+export type ActiveView =
+  | { kind: 'home' }
+  | { kind: 'section'; section: IndividualSection }
+  | { kind: 'serviceDetail'; serviceId: string };
+
+const INDIVIDUAL_SECTIONS: ReadonlySet<string> = new Set([
+  'about',
+  'specialities',
+  'services',
+  'education',
+  'contact',
+]);
+
+function getViewFromHash(): ActiveView {
+  const hash = window.location.hash;
+  if (hash.startsWith('#service/')) {
+    const id = hash.slice('#service/'.length);
+    if (CLINIC_SERVICES.some((s) => s.id === id)) {
+      return { kind: 'serviceDetail', serviceId: id };
+    }
+  }
+  const key = hash.startsWith('#') ? hash.slice(1) : hash;
+  if (INDIVIDUAL_SECTIONS.has(key)) {
+    return { kind: 'section', section: key as IndividualSection };
+  }
+  return { kind: 'home' };
+}
+
+export default function App() {
+  const [preselectedService, setPreselectedService] = useState<string>('');
+  const [activeView, setActiveView] = useState<ActiveView>(() => getViewFromHash());
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextView = getViewFromHash();
+      setActiveView(nextView);
+      if (nextView.kind === 'home' && window.location.hash === '#approach') {
+        window.requestAnimationFrame(() => {
+          document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const activeService =
+    activeView.kind === 'serviceDetail'
+      ? CLINIC_SERVICES.find((s) => s.id === activeView.serviceId) ?? null
+      : null;
+
+  const handleOpenServiceDetail = (service: ServiceItem) => {
+    window.location.hash = `#service/${service.id}`;
+    setActiveView({ kind: 'serviceDetail', serviceId: service.id });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToServices = () => {
+    window.location.hash = '#services';
+    setActiveView({ kind: 'section', section: 'services' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectServiceForAppointment = (serviceTitle: string) => {
+    setPreselectedService(serviceTitle);
+    window.location.hash = '#contact';
+    setActiveView({ kind: 'section', section: 'contact' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navbarActiveTab =
+    activeView.kind === 'home'
+      ? null
+      : activeView.kind === 'serviceDetail'
+      ? 'services'
+      : activeView.section;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FDFBF2] text-[#542713]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#542713] focus:text-[#FDFBF2] focus:text-sm"
+      >
+        Skip to main content
+      </a>
+
+      <Navbar forcedActiveTab={navbarActiveTab} />
+
+      <main id="main-content" className="flex-1 overflow-x-clip">
+        {activeService ? (
+          <ServiceDetailPage
+            service={activeService}
+            onBackToServices={handleBackToServices}
+            onBookConsultation={handleSelectServiceForAppointment}
+            onSelectOtherService={handleOpenServiceDetail}
+          />
+        ) : activeView.kind === 'section' ? (
+          <>
+            {activeView.section === 'about' && <AboutDoctor />}
+            {activeView.section === 'specialities' && <SpecialitiesSection isStandalone />}
+            {activeView.section === 'services' && (
+              <ServicesSection onSelectServiceDetail={handleOpenServiceDetail} />
+            )}
+            {activeView.section === 'education' && <PatientEducationSection />}
+            {activeView.section === 'contact' && (
+              <ContactSection preselectedService={preselectedService} />
+            )}
+          </>
+        ) : (
+          <>
+            <HeroCarousel />
+            <AboutDoctor />
+            <SpecialitiesSection />
+            <ServicesSection onSelectServiceDetail={handleOpenServiceDetail} />
+            <PatientEducationSection />
+            <WhyChooseSection />
+            <ContactSection preselectedService={preselectedService} />
+          </>
+        )}
+      </main>
+
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+}
