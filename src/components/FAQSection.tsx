@@ -166,8 +166,8 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
       id="faqs"
       className={`bg-[#FFFFFF] border-b border-[#D8AE88]/40 ${
         isStandalone
-          ? 'py-5 sm:py-6 lg:py-8 min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-78px)]'
-          : 'py-4 sm:py-5 lg:py-6'
+          ? 'py-4 sm:py-5 lg:py-6 min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-78px)]'
+          : 'py-3 sm:py-3.5 lg:py-4'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">

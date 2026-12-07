@@ -93,7 +93,7 @@ export default function ConditionsSection() {
   return (
     <section
       id="conditions"
-      className="py-4 sm:py-5 lg:py-6 bg-[#FFFFFF] border-b border-[#D8AE88]/40"
+      className="py-3 sm:py-3.5 lg:py-4 bg-[#FFFFFF] border-b border-[#D8AE88]/40"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Section Header */}
@@ -120,7 +120,7 @@ export default function ConditionsSection() {
                 key={group.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#FAF6EF] via-[#FAF6EF] to-[#EADCC8]/55 border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] hover:border-[#B4654A]/45 transition-colors duration-200 flex flex-col"
               >

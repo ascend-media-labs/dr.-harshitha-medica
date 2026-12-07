@@ -37,7 +37,17 @@ export default function HeroCarousel() {
             className="absolute -bottom-16 right-[8%] w-[440px] h-[440px] rounded-full bg-[#D8AE88]/35 blur-3xl"
           />
 
-          {/* Large Soft Warm Aura Arcs Behind Portrait & Center-Right (matching reference) */}
+          {/* Large Soft Warm Aura Arcs Behind Portrait (centered on mobile/tablet, right-aligned on desktop) */}
+          <svg
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="xMidYMid slice"
+            className="block lg:hidden absolute inset-x-0 bottom-12 h-[340px] w-full pointer-events-none opacity-85"
+            fill="none"
+          >
+            <circle cx="720" cy="310" r="220" stroke="#D8AE88" strokeOpacity="0.34" strokeWidth="1.2" />
+            <circle cx="720" cy="310" r="165" stroke="#D8AE88" strokeOpacity="0.24" strokeWidth="1" />
+            <circle cx="720" cy="310" r="280" stroke="#D8AE88" strokeOpacity="0.18" strokeWidth="1" />
+          </svg>
           <svg
             viewBox="0 0 1440 600"
             preserveAspectRatio="xMidYMid slice"
@@ -50,13 +60,45 @@ export default function HeroCarousel() {
             <circle cx="1090" cy="310" r="310" stroke="#D8AE88" strokeOpacity="0.18" strokeWidth="1" />
           </svg>
 
-          {/* Animated Flowing OBGYN Silk Ribbons — Fading In Smoothly After the Left Text */}
+          {/* Animated Flowing OBGYN Silk Ribbons — Full Width Behind Portrait on Mobile/Tablet, Fading In After Text on Desktop */}
           <div
-            className="hidden lg:block absolute left-0 right-0 top-[53%] -translate-y-1/2 h-48 pointer-events-none"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,0.45) 45%, black 56%, black 100%)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,0.45) 45%, black 56%, black 100%)',
-            }}
+            className="block lg:hidden absolute left-0 right-0 bottom-28 h-28 pointer-events-none"
+          >
+            <svg viewBox="0 0 800 140" preserveAspectRatio="none" className="w-full h-full" fill="none">
+              <motion.path
+                d="M 0 74 C 180 42, 320 106, 480 68 C 620 36, 720 88, 800 62"
+                stroke="#D8AE88"
+                strokeOpacity="0.48"
+                strokeWidth="1.35"
+                animate={{
+                  d: [
+                    'M 0 74 C 180 42, 320 106, 480 68 C 620 36, 720 88, 800 62',
+                    'M 0 68 C 180 98, 320 44, 480 76 C 620 102, 720 48, 800 72',
+                    'M 0 74 C 180 42, 320 106, 480 68 C 620 36, 720 88, 800 62',
+                  ],
+                }}
+                transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <path
+                d="M 0 80 C 190 108, 360 44, 520 76 C 660 102, 740 48, 800 70"
+                stroke="#C99A78"
+                strokeOpacity="0.55"
+                strokeWidth="1.5"
+              />
+              <motion.path
+                d="M 0 80 C 190 108, 360 44, 520 76 C 660 102, 740 48, 800 70"
+                stroke="#B4654A"
+                strokeOpacity="0.5"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="140 660"
+                animate={{ strokeDashoffset: [800, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+              />
+            </svg>
+          </div>
+          <div
+            className="hidden lg:block absolute left-0 right-0 top-[53%] -translate-y-1/2 h-48 pointer-events-none lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_34%,rgba(0,0,0,0.45)_45%,black_56%,black_100%)]"
           >
             <svg
               viewBox="0 0 1440 200"
@@ -129,7 +171,7 @@ export default function HeroCarousel() {
           <motion.div
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="hidden lg:flex absolute left-[50%] xl:left-[51.5%] top-[37%] -translate-y-1/2 w-24 h-24 xl:w-28 xl:h-28 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-4"
+            className="flex absolute left-[4%] sm:left-[10%] lg:left-[50%] xl:left-[51.5%] bottom-[170px] sm:bottom-[210px] lg:bottom-auto lg:top-[37%] lg:-translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-2.5 sm:p-3.5 lg:p-4"
           >
             <img
               src="/assets/hero_laparoscopy_line.png"
@@ -142,7 +184,7 @@ export default function HeroCarousel() {
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-            className="hidden lg:flex absolute left-[58.5%] xl:left-[59.5%] top-[39%] -translate-y-1/2 w-36 h-36 xl:w-44 xl:h-44 rounded-full bg-gradient-to-br from-[#FBF5EC]/85 to-[#F3E1CA]/70 border border-[#D8AE88]/45 items-center justify-center shadow-[0_12px_34px_rgba(180,101,74,0.09)] p-4 xl:p-5"
+            className="flex absolute left-[18%] sm:left-[24%] lg:left-[58.5%] xl:left-[59.5%] bottom-[100px] sm:bottom-[135px] lg:bottom-auto lg:top-[39%] lg:-translate-y-1/2 w-20 h-20 sm:w-28 sm:h-28 lg:w-36 lg:h-36 xl:w-44 xl:h-44 rounded-full bg-gradient-to-br from-[#FBF5EC]/85 to-[#F3E1CA]/70 border border-[#D8AE88]/45 items-center justify-center shadow-[0_12px_34px_rgba(180,101,74,0.09)] p-3 sm:p-4 xl:p-5"
           >
             <img
               src="/assets/hero_maternal_line.png"
@@ -155,7 +197,7 @@ export default function HeroCarousel() {
           <motion.div
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-            className="hidden xl:flex absolute right-[3.5%] top-[38%] -translate-y-1/2 w-28 h-28 xl:w-32 xl:h-32 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-5"
+            className="flex absolute right-[4%] sm:right-[10%] lg:right-[3.5%] bottom-[135px] sm:bottom-[170px] lg:bottom-auto lg:top-[38%] lg:-translate-y-1/2 w-16 h-16 sm:w-22 sm:h-22 lg:w-28 lg:h-28 xl:w-32 xl:h-32 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-3 sm:p-4 lg:p-5"
           >
             <img
               src="/assets/hero_uterus_line.png"

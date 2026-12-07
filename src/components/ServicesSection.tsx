@@ -44,11 +44,11 @@ export default function ServicesSection({
   return (
     <section
       id="services"
-      className="py-5 sm:py-6 lg:py-8 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
+      className="py-3 sm:py-3.5 lg:py-4 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Left-Aligned Section Header */}
-        <div className="mb-5 sm:mb-6">
+        <div className="mb-3.5 sm:mb-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
             <span>Our Services</span>
@@ -78,7 +78,7 @@ export default function ServicesSection({
                 key={category.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, delay: catIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#D8AE88]/65 shadow-[0_8px_28px_rgba(94,59,46,0.06)] hover:shadow-[0_14px_36px_rgba(94,59,46,0.11)] transition-shadow duration-300"
               >
@@ -180,7 +180,7 @@ export default function ServicesSection({
         </div>
 
         {/* Bottom Priority CTA Banner */}
-        <div className="mt-6 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 bg-gradient-to-r from-[#EADCC8]/85 via-[#FAF6EF] to-[#EADCC8]/75 border border-[#D8AE88]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="mt-4 rounded-2xl px-5 py-3.5 sm:px-7 sm:py-4 bg-gradient-to-r from-[#EADCC8]/85 via-[#FAF6EF] to-[#EADCC8]/75 border border-[#D8AE88]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-full bg-[#FAF6EF] border border-[#D8AE88] flex items-center justify-center shrink-0">
               <HeartPulse className="w-5 h-5 text-[#B4654A]" />

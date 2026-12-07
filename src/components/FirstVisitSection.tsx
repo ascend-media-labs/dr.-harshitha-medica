@@ -35,7 +35,7 @@ export default function FirstVisitSection() {
   return (
     <section
       id="first-visit"
-      className="py-5 sm:py-6 lg:py-8 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
+      className="py-3 sm:py-3.5 lg:py-4 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Section Header */}
@@ -69,7 +69,7 @@ export default function FirstVisitSection() {
                   key={step.number}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.45, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                   className="group h-full"
                 >

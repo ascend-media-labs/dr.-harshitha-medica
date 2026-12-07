@@ -67,7 +67,7 @@ export default function CareForEveryStageSection() {
   return (
     <section
       id="care-stages"
-      className="py-4 sm:py-5 lg:py-6 bg-[#FDFBF2] border-b border-[#542713]/10"
+      className="py-3 sm:py-3.5 lg:py-4 bg-[#FDFBF2] border-b border-[#542713]/10"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Section Header + Primary CTA */}
@@ -108,7 +108,7 @@ export default function CareForEveryStageSection() {
                 key={card.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
                 className="group h-full"
               >

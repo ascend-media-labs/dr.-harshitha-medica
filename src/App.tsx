@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AboutDoctor from './components/AboutDoctor';
 import CareForEveryStageSection from './components/CareForEveryStageSection';
 import CategoryDetailPage from './components/CategoryDetailPage';
@@ -120,7 +120,8 @@ export default function App() {
       : activeView.section;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF2] text-[#542713]">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FDFBF2] text-[#542713]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#542713] focus:text-[#FDFBF2] focus:text-sm"
@@ -199,6 +200,7 @@ export default function App() {
 
       <Footer />
       <WhatsAppButton />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

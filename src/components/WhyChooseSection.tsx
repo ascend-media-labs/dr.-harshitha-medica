@@ -32,7 +32,7 @@ export default function WhyChooseSection() {
   return (
     <section
       id="approach"
-      className="py-3 sm:py-4 lg:py-5 bg-[#FDFBF2] border-b border-[#542713]/10"
+      className="py-2.5 sm:py-3 lg:py-3.5 bg-[#FDFBF2] border-b border-[#542713]/10"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="mb-3 sm:mb-4">
@@ -54,7 +54,7 @@ export default function WhyChooseSection() {
               key={item.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="group h-full"
             >

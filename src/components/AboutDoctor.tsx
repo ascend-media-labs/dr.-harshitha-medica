@@ -24,8 +24,8 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
       id="about"
       className={`scroll-mt-[72px] lg:scroll-mt-[84px] bg-[#FFFFFF] border-b border-[#542713]/10 ${
         isStandalone
-          ? 'py-5 sm:py-6 lg:py-8'
-          : 'py-2.5 sm:py-3 lg:py-4 lg:min-h-[calc(100svh-84px)] lg:flex lg:items-center'
+          ? 'py-4 sm:py-5 lg:py-6'
+          : 'py-2.5 sm:py-3 lg:py-3.5'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
@@ -35,7 +35,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
           <motion.div
             initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col"
           >
@@ -64,7 +64,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
           <motion.div
             initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-center"
           >
