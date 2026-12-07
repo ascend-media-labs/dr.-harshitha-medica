@@ -1,30 +1,24 @@
-import {
-  ArrowRight,
-  ClipboardCheck,
-  MessageCircleHeart,
-  Stethoscope,
-  Users,
-} from 'lucide-react';
+import { ClipboardCheck, MessageCircleHeart, Stethoscope, Users } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ButtonArrow, Container, EASE, Reveal, SectionHeader, buttonClass } from './ui';
 
 const FIRST_VISIT_STEPS = [
   {
     number: '01',
-    title: 'We Talk',
-    description:
-      'Tell me what’s on your mind, at your pace. Everything stays private.',
+    title: 'We talk',
+    description: 'Tell me what’s on your mind, at your pace. Everything stays private.',
     icon: MessageCircleHeart,
   },
   {
     number: '02',
-    title: 'We Find Out',
+    title: 'We find out',
     description:
       'If needed, a gentle examination, ultrasound or tests to understand what’s going on, or how your pregnancy is progressing.',
     icon: Stethoscope,
   },
   {
     number: '03',
-    title: 'We Plan',
+    title: 'We plan',
     description:
       'I’ll explain what I’ve found and walk you through your options, step by step.',
     icon: ClipboardCheck,
@@ -33,90 +27,95 @@ const FIRST_VISIT_STEPS = [
 
 export default function FirstVisitSection() {
   return (
-    <section
-      id="first-visit"
-      className="py-3 sm:py-3.5 lg:py-4 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
-    >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Section Header */}
-        <div className="mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-            <span>Your First Visit</span>
-          </div>
-          <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#5E3B2E] leading-tight sm:whitespace-nowrap">
-            Nervous about your first visit? That&apos;s okay.
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#5E3B2E]/80 leading-relaxed lg:whitespace-nowrap">
-            A calm, three-step consultation designed to ease first-visit nerves and put you at
-            ease.
-          </p>
-        </div>
+    <section id="first-visit" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
+      <Container>
+        <SectionHeader
+          align="center"
+          eyebrow="Your First Visit"
+          title="Nervous about your first visit?"
+          accent="That’s okay."
+          description="A calm, three-step consultation designed to put you at ease."
+        />
 
-        {/* Three-Step Horizontal Timeline */}
         <div className="relative">
-          {/* Desktop Connecting Timeline Line */}
-          <div
+          {/* Connecting line (desktop) */}
+          <svg
             aria-hidden="true"
-            className="hidden md:block absolute top-10 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-[#D8AE88]/40 via-[#B4654A]/60 to-[#D8AE88]/40"
-          />
+            className="absolute left-[16.66%] right-[16.66%] top-[44px] hidden h-2 w-[66.66%] md:block"
+            viewBox="0 0 100 2"
+            preserveAspectRatio="none"
+          >
+            <motion.line
+              x1="0"
+              y1="1"
+              x2="100"
+              y2="1"
+              stroke="#C9A96E"
+              strokeWidth="1"
+              strokeDasharray="1.5 1.5"
+              vectorEffect="non-scaling-stroke"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 1.6, ease: EASE, delay: 0.3 }}
+            />
+          </svg>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 relative z-10">
+          <ol className="relative grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8">
             {FIRST_VISIT_STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
-                <motion.article
+                <motion.li
                   key={step.number}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.45, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="group h-full"
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.8, delay: 0.2 + index * 0.25, ease: EASE }}
+                  className="group flex flex-col items-center text-center"
                 >
-                  <div className="h-full flex flex-col rounded-2xl p-5 sm:p-6 bg-white border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_14px_32px_rgba(94,59,46,0.10)] group-hover:border-[#B4654A]/50 transition-all duration-300">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-[#EADCC8] border-2 border-white shadow-[0_4px_12px_rgba(180,101,74,0.18)] flex items-center justify-center group-hover:bg-[#B4654A] transition-colors duration-300">
-                      <Icon className="w-5 h-5 stroke-[1.7] text-[#B4654A] group-hover:text-[#FAF6EF] transition-colors duration-300" />
-                    </div>
-                    <span className="px-3 py-0.5 rounded-full bg-[#FAF6EF] border border-[#D8AE88]/70 text-xs font-bold tabular-nums text-[#B4654A]">
-                      Step {step.number}
+                  <div className="relative">
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.3 + index * 0.25, ease: EASE }}
+                      className="absolute -inset-3 rounded-full border border-dashed border-gold/50 transition-transform duration-[1.5s] group-hover:rotate-180"
+                    />
+                    <span className="relative grid h-[88px] w-[88px] place-items-center rounded-full bg-cocoa text-gold shadow-[0_20px_40px_-15px_rgba(46,20,8,0.6)] transition-all duration-500 group-hover:bg-clay group-hover:text-cream">
+                      <Icon className="h-8 w-8 stroke-[1.4]" />
+                    </span>
+                    <span className="absolute -right-2 -top-1 grid h-8 w-8 place-items-center rounded-full bg-cream text-xs font-semibold tabular-nums text-clay ring-1 ring-line">
+                      {step.number}
                     </span>
                   </div>
-
-                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#5E3B2E] mb-2">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-[#5E3B2E]/85 leading-relaxed text-justify">
+                  <h3 className="mt-8 font-serif text-3xl font-medium text-cocoa">{step.title}</h3>
+                  <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-taupe">
                     {step.description}
                   </p>
-                  </div>
-                </motion.article>
+                </motion.li>
               );
             })}
-          </div>
+          </ol>
         </div>
 
-        {/* Reassuring Closing Note & CTA */}
-        <div className="mt-5 sm:mt-6 rounded-2xl px-5 py-4 sm:px-6 sm:py-4 bg-gradient-to-r from-[#EADCC8]/75 via-[#FAF6EF] to-[#EADCC8]/65 border border-[#D8AE88]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-white border border-[#D8AE88] flex items-center justify-center shrink-0">
-              <Users className="w-4 h-4 text-[#B4654A]" />
+        <Reveal className="mt-8 sm:mt-10">
+          <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 rounded-[28px] border border-line bg-sand/60 px-6 py-6 sm:flex-row sm:px-8">
+            <div className="flex items-center gap-4 text-center sm:text-left">
+              <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-clay sm:grid">
+                <Users className="h-5 w-5" />
+              </span>
+              <p className="font-serif text-xl italic text-cocoa sm:text-2xl">
+                You’re welcome to bring your partner, mother or a friend along.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm font-medium text-[#5E3B2E] text-justify">
-              You&apos;re welcome to bring your partner, mother or a friend along.
-            </p>
+            <a href="#contact" className={buttonClass('primary', 'md')}>
+              Book an appointment
+              <ButtonArrow />
+            </a>
           </div>
-
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#9E533A] transition-colors shrink-0 self-start sm:self-auto"
-          >
-            <span>Book an appointment</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

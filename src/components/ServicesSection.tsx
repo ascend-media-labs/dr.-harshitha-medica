@@ -1,4 +1,4 @@
-import { ArrowRight, HeartPulse } from 'lucide-react';
+import { ArrowUpRight, HeartPulse } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   CLINIC_SERVICES,
@@ -7,6 +7,16 @@ import {
   type ServiceItem,
 } from '../data/clinicData';
 import { CategoryHeaderIcon, ServiceLineIcon } from './ServiceIcons';
+import {
+  ButtonArrow,
+  Container,
+  EASE,
+  Reveal,
+  SectionHeader,
+  SoftBlob,
+  buttonClass,
+  handleSpotlight,
+} from './ui';
 
 interface ServicesSectionProps {
   onSelectServiceDetail: (service: ServiceItem) => void;
@@ -14,10 +24,7 @@ interface ServicesSectionProps {
   onBookService?: (serviceTitle: string) => void;
 }
 
-const CATEGORY_IMAGES: Record<
-  ServiceCategoryId,
-  { src: string; alt: string }
-> = {
+export const CATEGORY_IMAGES: Record<ServiceCategoryId, { src: string; alt: string }> = {
   'periods-pain-hormones': {
     src: '/src/assets/images/service_menstrual_health.jpg',
     alt: 'Doctor discussing menstrual and hormonal care calmly with a patient',
@@ -42,168 +49,147 @@ export default function ServicesSection({
   onBookService,
 }: ServicesSectionProps) {
   return (
-    <section
-      id="services"
-      className="py-3 sm:py-3.5 lg:py-4 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
-    >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Left-Aligned Section Header */}
-        <div className="mb-3.5 sm:mb-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-            <span>Our Services</span>
-          </div>
+    <section id="services" className="relative overflow-hidden bg-sand/60 py-10 sm:py-12 lg:py-14">
+      <Container>
+        <SectionHeader
+          eyebrow="Our Services"
+          title="Comprehensive"
+          accent="women’s healthcare."
+          description="From periods to pregnancy, surgery to wellness — expert, compassionate care at every stage of your journey."
+        />
 
-          <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#5E3B2E] leading-tight sm:whitespace-nowrap">
-            Comprehensive Women&apos;s Healthcare.
-          </h2>
-
-          <p className="mt-1.5 text-xs sm:text-sm text-[#5E3B2E]/80 leading-relaxed lg:whitespace-nowrap">
-            From periods to pregnancy, surgery to wellness &mdash; get expert, compassionate
-            care at every stage of your journey.
-          </p>
-        </div>
-
-        {/* 2x2 Category Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {SERVICE_CATEGORIES.map((category, catIndex) => {
-            const categoryServices = CLINIC_SERVICES.filter(
-              (s) => s.categoryId === category.id
-            );
+            const categoryServices = CLINIC_SERVICES.filter((s) => s.categoryId === category.id);
             const catImage = CATEGORY_IMAGES[category.id];
             const primaryService = categoryServices[0];
+            const openCategory = () => {
+              if (onSelectCategoryDetail) onSelectCategoryDetail(category.id);
+              else if (primaryService) onSelectServiceDetail(primaryService);
+            };
 
             return (
               <motion.article
                 key={category.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.5, delay: catIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#D8AE88]/65 shadow-[0_8px_28px_rgba(94,59,46,0.06)] hover:shadow-[0_14px_36px_rgba(94,59,46,0.11)] transition-shadow duration-300"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.9, delay: (catIndex % 2) * 0.12, ease: EASE }}
+                className="group/card flex flex-col overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_20px_60px_-40px_rgba(84,39,19,0.4)] transition-shadow duration-500 hover:shadow-[0_40px_80px_-40px_rgba(84,39,19,0.5)]"
               >
-                {/* Top Category Banner with Blended Right-Side Image */}
-                <div className="relative bg-gradient-to-r from-[#EADCC8]/75 via-[#FAF6EF] to-[#FAF6EF] border-b border-[#D8AE88]/45 min-h-[160px] sm:h-[190px] lg:h-[200px] flex items-center overflow-hidden">
-                  {/* Right-Side Blended Photo */}
-                  <div className="hidden sm:block absolute inset-y-0 right-0 w-[46%] pointer-events-none">
-                    <img
-                      src={catImage.src}
-                      alt={catImage.alt}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#FAF6EF] via-[#FAF6EF]/60 to-transparent"
-                    />
+                {/* Image banner */}
+                <button
+                  type="button"
+                  onClick={openCategory}
+                  className="relative block aspect-[16/9] w-full overflow-hidden text-left cursor-pointer sm:aspect-[2/1]"
+                  aria-label={`Explore ${category.title}`}
+                >
+                  <img
+                    src={catImage.src}
+                    alt={catImage.alt}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover/card:scale-[1.06]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cocoa-deep/85 via-cocoa-deep/25 to-transparent" />
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-6">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-cream/90 backdrop-blur-sm">
+                      <CategoryHeaderIcon categoryId={category.id} />
+                    </span>
+                    <span className="font-serif text-5xl font-light italic leading-none text-cream/80">
+                      {category.number}
+                    </span>
                   </div>
-
-                  {/* Left Title & Intro */}
-                  <div className="relative z-10 p-4 sm:p-5 lg:p-6 sm:max-w-[64%]">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-12 h-12 rounded-full bg-[#EADCC8] border border-[#D8AE88]/80 flex items-center justify-center shrink-0 shadow-xs">
-                        <CategoryHeaderIcon categoryId={category.id} />
-                      </div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#5E3B2E] leading-tight">
-                        {category.number}. {category.title}
-                      </h3>
-                    </div>
-                    <p className="text-xs sm:text-[13px] text-[#5E3B2E]/85 leading-relaxed text-justify">
-                      {category.intro}
-                    </p>
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                    <h3 className="font-serif text-[clamp(1.6rem,3vw,2.3rem)] font-medium leading-tight text-cream">
+                      {category.title}
+                    </h3>
                   </div>
-                </div>
+                </button>
 
-                {/* Body: 2-Column Service Items with Complete Descriptions */}
-                <div className="flex-1 p-4 sm:p-5 lg:p-6 bg-[#FAF6EF]/45">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+                {/* Body */}
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  <p className="text-[15px] leading-relaxed text-taupe">{category.intro}</p>
+
+                  <ul className="mt-6 divide-y divide-line border-y border-line">
                     {categoryServices.map((service) => (
-                      <button
-                        key={service.id}
-                        type="button"
-                        onClick={() => onSelectServiceDetail(service)}
-                        className="flex items-start gap-3 text-left group cursor-pointer rounded-xl p-1.5 -m-1.5 hover:bg-[#EADCC8]/35 transition-colors"
-                      >
-                        <div className="w-9 h-9 rounded-full bg-[#EADCC8]/75 border border-[#D8AE88]/70 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#EADCC8] transition-colors">
-                          <ServiceLineIcon serviceId={service.id} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[13px] font-semibold text-[#5E3B2E] group-hover:text-[#B4654A] leading-snug transition-colors text-left">
-                            {service.title}
-                          </p>
-                          <p className="mt-0.5 text-[11.5px] text-[#5E3B2E]/80 leading-snug text-justify">
-                            {service.shortDescription}
-                          </p>
-                        </div>
-                      </button>
+                      <li key={service.id}>
+                        <button
+                          type="button"
+                          onClick={() => onSelectServiceDetail(service)}
+                          className="group/row flex w-full items-center gap-4 py-3.5 text-left cursor-pointer"
+                        >
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blush/60 transition-colors duration-300 group-hover/row:bg-blush">
+                            <ServiceLineIcon serviceId={service.id} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[15px] font-medium text-cocoa transition-colors duration-300 group-hover/row:text-clay">
+                              {service.title}
+                            </span>
+                            <span className="mt-0.5 block text-[13px] leading-snug text-taupe/80">
+                              {service.shortDescription}
+                            </span>
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-taupe/50 transition-all duration-300 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-clay" />
+                        </button>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
 
-                {/* Card Footer Buttons */}
-                <div className="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-2 bg-[#FAF6EF]/45 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onSelectCategoryDetail) {
-                        onSelectCategoryDetail(category.id);
-                      } else if (primaryService) {
-                        onSelectServiceDetail(primaryService);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs font-semibold shadow-sm hover:bg-[#9E533A] transition-colors cursor-pointer"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  {onBookService ? (
-                    <button
-                      type="button"
-                      onClick={() => onBookService(primaryService?.title ?? category.title)}
-                      className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#B4654A]/60 text-[#5E3B2E] text-xs font-semibold hover:bg-[#EADCC8]/50 transition-colors cursor-pointer"
-                    >
-                      Book an Appointment
+                  <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
+                    <button type="button" onClick={openCategory} className={buttonClass('primary', 'sm')}>
+                      Learn more
+                      <ButtonArrow />
                     </button>
-                  ) : (
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#B4654A]/60 text-[#5E3B2E] text-xs font-semibold hover:bg-[#EADCC8]/50 transition-colors"
-                    >
-                      Book an Appointment
-                    </a>
-                  )}
+                    {onBookService ? (
+                      <button
+                        type="button"
+                        onClick={() => onBookService(primaryService?.title ?? category.title)}
+                        className={buttonClass('outline', 'sm')}
+                      >
+                        Book an appointment
+                      </button>
+                    ) : (
+                      <a href="#contact" className={buttonClass('outline', 'sm')}>
+                        Book an appointment
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             );
           })}
         </div>
 
-        {/* Bottom Priority CTA Banner */}
-        <div className="mt-4 rounded-2xl px-5 py-3.5 sm:px-7 sm:py-4 bg-gradient-to-r from-[#EADCC8]/85 via-[#FAF6EF] to-[#EADCC8]/75 border border-[#D8AE88]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-full bg-[#FAF6EF] border border-[#D8AE88] flex items-center justify-center shrink-0">
-              <HeartPulse className="w-5 h-5 text-[#B4654A]" />
-            </div>
-            <div>
-              <h3 className="font-serif italic text-xl sm:text-2xl font-semibold text-[#5E3B2E] leading-tight">
-                Your Health. Our Priority.
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5E3B2E]/80 mt-0.5 text-justify">
-                Personalised, compassionate care &mdash; because every woman deserves the best.
-              </p>
+        {/* CTA banner */}
+        <Reveal className="mt-10 sm:mt-14">
+          <div
+            onMouseMove={handleSpotlight}
+            className="spotlight relative overflow-hidden rounded-[32px] bg-cocoa px-6 py-10 sm:px-12 sm:py-12"
+          >
+            <SoftBlob className="-right-20 -top-20 h-72 w-72 opacity-30" color="bg-clay" />
+            <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+              <div className="flex items-start gap-5">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
+                  <HeartPulse className="h-6 w-6" />
+                </span>
+                <div>
+                  <h3 className="font-serif text-3xl font-medium italic text-cream sm:text-4xl">
+                    Your health. Our priority.
+                  </h3>
+                  <p className="mt-2 max-w-lg text-cream/70">
+                    Personalised, compassionate care — because every woman deserves the best.
+                  </p>
+                </div>
+              </div>
+              <a href="#contact" className={buttonClass('light', 'lg')}>
+                Book an appointment
+                <ButtonArrow />
+              </a>
             </div>
           </div>
-
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#9E533A] transition-colors shrink-0 self-start sm:self-auto"
-          >
-            <span>Book an Appointment</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

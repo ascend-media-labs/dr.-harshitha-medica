@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { MONOGRAM_PATH } from '../data/clinicData';
+import { Phone } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CLINIC_CONTACT, MONOGRAM_PATH } from '../data/clinicData';
+import { EASE, buttonClass, ButtonArrow } from './ui';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About Us', href: '#about' },
+  { id: 'about', label: 'About', href: '#about' },
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'faqs', label: 'FAQs', href: '#faqs' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 interface NavbarProps {
@@ -17,26 +20,30 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
   const [scrollActiveSection, setScrollActiveSection] = useState<string>('home');
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   const activeSection = forcedActiveTab ?? scrollActiveSection;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     if (forcedActiveTab !== null) return;
 
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
+    const elements = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
     if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -44,15 +51,11 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
         if (visible.length > 0 && visible[0].target.id) {
           setScrollActiveSection(visible[0].target.id);
         }
       },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -60,98 +63,51 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
   }, [forcedActiveTab]);
 
   const handleLinkClick = (id: string) => {
-    if (forcedActiveTab === null) {
-      setScrollActiveSection(id);
-    }
+    if (forcedActiveTab === null) setScrollActiveSection(id);
     setMobileMenuOpen(false);
   };
 
+  const pillTarget = hovered ?? activeSection;
+
   return (
-    <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#FAF6EF]/75 backdrop-blur-xl border-b border-[#D8AE88]/60 shadow-[0_8px_28px_-4px_rgba(94,59,46,0.12)]'
-          : 'bg-[#FAF6EF]/85 backdrop-blur-md border-b border-transparent'
-      }`}
-    >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 h-[72px] lg:h-[84px] flex items-center justify-between gap-4">
-        {/* Left Zone: Separate Monogram Mark + Horizontal Doctor Name */}
-        <a
-          href="#home"
-          onClick={() => handleLinkClick('home')}
-          className="shrink-0 flex items-center gap-2.5 sm:gap-3.5 focus-visible:rounded-md transition-opacity duration-200 hover:opacity-90"
-          aria-label="Dr. P. Harshitha Home"
+    <>
+      <header className="sticky top-0 z-50 w-full px-3 sm:px-5 pt-3">
+        <motion.div
+          initial={{ y: -30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-4 rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-premium)] ${
+            isScrolled || mobileMenuOpen
+              ? 'h-[64px] border-white/70 bg-cream/80 shadow-[0_18px_50px_-18px_rgba(84,39,19,0.35)] backdrop-blur-xl'
+              : 'h-[72px] border-transparent bg-cream/40 backdrop-blur-md'
+          }`}
         >
-          <img
-            src={MONOGRAM_PATH}
-            alt="Dr. Harshitha Monogram"
-            className="h-11 sm:h-12 lg:h-14 w-auto object-contain block shrink-0"
-          />
-          <span className="font-serif text-2xl sm:text-[26px] lg:text-[30px] font-medium text-[#542713] tracking-[-0.01em] whitespace-nowrap leading-none">
-            Dr. P. Harshitha
-          </span>
-        </a>
-
-        {/* Center Zone: Balanced Navigation Links */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => handleLinkClick(item.id)}
-                className={`group relative py-1.5 text-base xl:text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                  isActive
-                    ? 'text-[#542713]'
-                    : 'text-[#6E4B3A] hover:text-[#542713]'
-                }`}
-              >
-                <span>{item.label}</span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#B4654A] transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Right Zone: Pill CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+          {/* Brand */}
           <a
-            href="#contact"
-            onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-6 lg:px-7 py-3 text-sm lg:text-base font-medium rounded-full bg-gradient-to-r from-[#B4654A] to-[#9E533A] text-[#FAF6EF] shadow-[0_4px_14px_rgba(180,101,74,0.28)] hover:from-[#9E533A] hover:to-[#88442E] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
+            href="#home"
+            onClick={() => handleLinkClick('home')}
+            className="group flex shrink-0 items-center gap-2.5 pl-1"
+            aria-label="Dr. P. Harshitha — Home"
           >
-            Meet Dr. Harshitha
+            <span className="relative grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_6px_18px_-6px_rgba(84,39,19,0.35)] ring-1 ring-line transition-transform duration-500 group-hover:rotate-[8deg]">
+              <img src={MONOGRAM_PATH} alt="" className="h-8 w-auto object-contain" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[22px] sm:text-2xl font-semibold text-cocoa">
+                Dr. P. Harshitha
+              </span>
+              <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.22em] text-clay sm:block">
+                OBGYN · Laparoscopic Surgeon
+              </span>
+            </span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D8AE88]/70 text-[#542713] bg-white shadow-sm hover:bg-[#EADCC8]/50 transition-colors cursor-pointer"
+          {/* Desktop navigation with sliding pill */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center gap-1 rounded-full bg-white/60 p-1 ring-1 ring-line/80"
+            onMouseLeave={() => setHovered(null)}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Responsive Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="lg:hidden bg-[#FAF6EF]/98 backdrop-blur-md border-t border-[#D8AE88]/40 px-4 sm:px-6 py-4 shadow-[0_12px_30px_rgba(94,59,46,0.12)]"
-        >
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -159,32 +115,152 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
                   key={item.id}
                   href={item.href}
                   onClick={() => handleLinkClick(item.id)}
-                  className={`min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
-                    isActive
-                      ? 'bg-[#EADCC8]/70 text-[#542713] border-l-2 border-[#B4654A]'
-                      : 'text-[#6E4B3A] hover:bg-[#EADCC8]/40 hover:text-[#542713]'
+                  onMouseEnter={() => setHovered(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative rounded-full px-5 py-2 text-[14px] font-medium transition-colors duration-300 ${
+                    pillTarget === item.id ? 'text-cream' : 'text-taupe hover:text-cocoa'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span
-                      className="w-2 h-2 rounded-full bg-[#B4654A]"
-                      aria-hidden="true"
+                  {pillTarget === item.id && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-cocoa shadow-[0_6px_16px_-6px_rgba(46,20,8,0.6)]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
+                  <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}
-            <a
-              href="#contact"
-              onClick={() => handleLinkClick('contact')}
-              className="mt-2 min-h-[44px] px-5 py-3 rounded-full bg-gradient-to-r from-[#B4654A] to-[#9E533A] text-[#FAF6EF] text-sm font-medium inline-flex items-center justify-center shadow-sm hover:from-[#9E533A] hover:to-[#88442E] transition-colors"
-            >
-              Meet Dr. Harshitha
-            </a>
           </nav>
-        </div>
-      )}
-    </header>
+
+          {/* Right */}
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={CLINIC_CONTACT.telHref}
+              aria-label={`Call ${CLINIC_CONTACT.phone}`}
+              className="hidden md:inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-cocoa transition-all duration-300 hover:border-clay hover:text-clay xl:hidden"
+            >
+              <Phone className="h-4 w-4" />
+            </a>
+            <a
+              href={CLINIC_CONTACT.telHref}
+              className="hidden xl:flex flex-col items-end pr-2 leading-tight"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] text-taupe">Appointments</span>
+              <span className="text-sm font-semibold tabular-nums text-cocoa">{CLINIC_CONTACT.phone}</span>
+            </a>
+            <span className="hidden sm:inline-flex">
+              <a
+                href="#contact"
+                onClick={() => handleLinkClick('contact')}
+                className={`${buttonClass('primary', 'sm')} !min-h-[44px] !px-5`}
+              >
+                Book a visit
+                <ButtonArrow />
+              </a>
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              className="lg:hidden relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-cocoa text-cream cursor-pointer"
+            >
+              <span className="sr-only">Menu</span>
+              <span className="relative block h-3 w-5">
+                <span
+                  className={`absolute left-0 block h-[1.5px] w-5 bg-current transition-all duration-300 ${
+                    mobileMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0'
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 block h-[1.5px] bg-current transition-all duration-300 ${
+                    mobileMenuOpen
+                      ? 'top-1/2 w-5 -translate-y-1/2 -rotate-45'
+                      : 'bottom-0 w-3.5'
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
+        </motion.div>
+      </header>
+
+      {/* Mobile full-screen menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-navigation"
+            className="fixed inset-0 z-40 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <motion.div
+              className="absolute inset-0 bg-cocoa-deep"
+              initial={{ clipPath: 'circle(0% at 92% 6%)' }}
+              animate={{ clipPath: 'circle(150% at 92% 6%)' }}
+              exit={{ clipPath: 'circle(0% at 92% 6%)' }}
+              transition={{ duration: 0.7, ease: EASE }}
+            />
+            <div className="relative flex h-full flex-col justify-between px-6 pb-10 pt-28 sm:px-10">
+              <nav aria-label="Mobile" className="flex flex-col">
+                {NAV_ITEMS.map((item, i) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <motion.a
+                      key={item.id}
+                      href={item.href}
+                      onClick={() => handleLinkClick(item.id)}
+                      initial={{ opacity: 0, y: 40 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 20 }}
+                      transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease: EASE }}
+                      className="group flex items-baseline justify-between border-b border-cream/10 py-4"
+                    >
+                      <span
+                        className={`font-serif text-[clamp(2.4rem,9vw,3.5rem)] leading-none transition-colors ${
+                          isActive ? 'italic text-gold' : 'text-cream group-hover:text-gold'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      <span className="text-xs tabular-nums text-cream/40">0{i + 1}</span>
+                    </motion.a>
+                  );
+                })}
+              </nav>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
+                className="space-y-5"
+              >
+                <a
+                  href="#contact"
+                  onClick={() => handleLinkClick('contact')}
+                  className={`${buttonClass('primary', 'lg')} w-full`}
+                >
+                  Book an appointment
+                  <ButtonArrow />
+                </a>
+                <div className="flex items-center justify-between text-sm text-cream/60">
+                  <a href={CLINIC_CONTACT.telHref} className="tabular-nums hover:text-cream">
+                    {CLINIC_CONTACT.phone}
+                  </a>
+                  <span>Mon – Sat · 10 – 6</span>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

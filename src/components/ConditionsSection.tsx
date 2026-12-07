@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { ArrowUpRight, Baby, CalendarHeart, Flower2, HeartPulse } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Container, EASE, Reveal, SectionHeader } from './ui';
 
 interface ConditionLink {
   label: string;
@@ -34,23 +36,11 @@ const CONDITION_GROUPS: ConditionGroup[] = [
     icon: CalendarHeart,
     conditions: [
       { label: 'PCOS / PCOD', href: '#service/pcos-pcod-care' },
-      {
-        label: 'Painful periods (dysmenorrhoea)',
-        href: '#service/fibroids-cysts-menstrual-disorders',
-      },
-      {
-        label: 'Irregular periods',
-        href: '#service/fibroids-cysts-menstrual-disorders',
-      },
-      {
-        label: 'Heavy menstrual bleeding',
-        href: '#service/fibroids-cysts-menstrual-disorders',
-      },
+      { label: 'Painful periods (dysmenorrhoea)', href: '#service/fibroids-cysts-menstrual-disorders' },
+      { label: 'Irregular periods', href: '#service/fibroids-cysts-menstrual-disorders' },
+      { label: 'Heavy menstrual bleeding', href: '#service/fibroids-cysts-menstrual-disorders' },
       { label: 'Hormonal imbalance', href: '#service/hormonal-imbalance' },
-      {
-        label: 'Perimenopause and menopause symptoms',
-        href: '#service/menopause-care',
-      },
+      { label: 'Perimenopause and menopause symptoms', href: '#service/menopause-care' },
     ],
   },
   {
@@ -64,10 +54,7 @@ const CONDITION_GROUPS: ConditionGroup[] = [
       { label: 'Fibroids', href: '#service/fibroids-cysts-menstrual-disorders' },
       { label: 'Ovarian cysts', href: '#service/ovarian-cystectomy' },
       { label: 'Chronic pelvic pain', href: '#service/endometriosis-care' },
-      {
-        label: 'Uterine polyps',
-        href: '#service/diagnostic-operative-hysteroscopy',
-      },
+      { label: 'Uterine polyps', href: '#service/diagnostic-operative-hysteroscopy' },
     ],
   },
   {
@@ -77,84 +64,130 @@ const CONDITION_GROUPS: ConditionGroup[] = [
     icon: Flower2,
     conditions: [
       { label: 'Premarital counselling', href: '#service/premarital-counselling' },
-      {
-        label: 'Vaginal infections and discharge',
-        href: '#service/sexual-reproductive-health',
-      },
-      {
-        label: 'Abnormal Pap smear results',
-        href: '#service/cervical-cancer-screening',
-      },
+      { label: 'Vaginal infections and discharge', href: '#service/sexual-reproductive-health' },
+      { label: 'Abnormal Pap smear results', href: '#service/cervical-cancer-screening' },
     ],
   },
 ];
 
 export default function ConditionsSection() {
+  const [activeId, setActiveId] = useState(CONDITION_GROUPS[0].id);
+  const active = CONDITION_GROUPS.find((g) => g.id === activeId) ?? CONDITION_GROUPS[0];
+
   return (
-    <section
-      id="conditions"
-      className="py-3 sm:py-3.5 lg:py-4 bg-[#FFFFFF] border-b border-[#D8AE88]/40"
-    >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Section Header */}
-        <div className="mb-4 sm:mb-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-            <span>Conditions She Treats</span>
-          </div>
-          <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#5E3B2E] leading-tight sm:whitespace-nowrap">
-            Conditions We Care For.
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#5E3B2E]/80 leading-relaxed lg:whitespace-nowrap">
-            A scannable list for patients who search by condition or need. Each links to the
-            matching service.
-          </p>
-        </div>
+    <section id="conditions" className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14">
+      <Container>
+        <SectionHeader
+          eyebrow="Conditions She Treats"
+          title="Conditions"
+          accent="we care for."
+          description="Search by what you’re experiencing — each condition links straight to the matching service."
+        />
 
-        {/* 4 Category Condition Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-          {CONDITION_GROUPS.map((group, index) => {
-            const Icon = group.icon;
-            return (
-              <motion.article
-                key={group.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#FAF6EF] via-[#FAF6EF] to-[#EADCC8]/55 border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] hover:border-[#B4654A]/45 transition-colors duration-200 flex flex-col"
-              >
-                <div className="flex items-center justify-between gap-3 mb-3.5 pb-2.5 border-b border-[#D8AE88]/45">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-[#EADCC8] border border-[#D8AE88]/80 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 stroke-[1.7] text-[#B4654A]" />
-                    </div>
-                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#5E3B2E]">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-bold tabular-nums text-[#B4654A]/80">
-                    {group.number}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {group.conditions.map((condition) => (
-                    <a
-                      key={condition.label}
-                      href={condition.href}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#D8AE88]/70 text-xs font-medium text-[#5E3B2E] shadow-2xs hover:bg-[#B4654A] hover:text-[#FAF6EF] hover:border-[#B4654A] transition-all duration-200 group/tag"
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+          {/* Group selector */}
+          <Reveal className="lg:col-span-5">
+            <div
+              role="tablist"
+              aria-label="Condition groups"
+              className="no-scrollbar -mx-5 -my-4 flex gap-3 overflow-x-auto px-5 py-4 sm:mx-0 sm:px-0 lg:mx-0 lg:my-0 lg:flex-col lg:overflow-visible lg:py-0"
+            >
+              {CONDITION_GROUPS.map((group) => {
+                const Icon = group.icon;
+                const isActive = group.id === activeId;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(group.id)}
+                    className={`relative flex shrink-0 items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-colors duration-300 cursor-pointer lg:w-full lg:px-6 lg:py-5 ${
+                      isActive
+                        ? 'border-transparent text-cream'
+                        : 'border-line bg-white/70 text-cocoa hover:border-clay/40'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="condition-active"
+                        className="absolute inset-0 rounded-2xl bg-cocoa shadow-[0_20px_40px_-20px_rgba(46,20,8,0.7)]"
+                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      />
+                    )}
+                    <span
+                      className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
+                        isActive ? 'bg-gold/20 text-gold' : 'bg-blush/70 text-clay'
+                      }`}
                     >
-                      <span>{condition.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#B4654A] group-hover/tag:text-[#FAF6EF] transition-colors" />
-                    </a>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
+                      <Icon className="h-5 w-5 stroke-[1.6]" />
+                    </span>
+                    <span className="relative min-w-0 flex-1 whitespace-nowrap font-serif text-xl font-medium lg:whitespace-normal lg:text-2xl">
+                      {group.title}
+                    </span>
+                    <span
+                      className={`relative hidden text-xs tabular-nums lg:block ${
+                        isActive ? 'text-gold' : 'text-taupe/60'
+                      }`}
+                    >
+                      {group.conditions.length} conditions
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          {/* Condition list */}
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <div className="relative min-h-[360px] overflow-hidden rounded-[32px] border border-line bg-white p-6 sm:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -top-10 font-serif text-[12rem] font-light italic leading-none text-blush/60"
+              >
+                {active.number}
+              </span>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: EASE }}
+                  className="relative"
+                >
+                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-clay">
+                    {active.number} · Select a condition
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl font-medium text-cocoa sm:text-4xl">
+                    {active.title}
+                  </h3>
+                  <ul className="mt-8 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                    {active.conditions.map((condition, i) => (
+                      <motion.li
+                        key={condition.label}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.4, delay: 0.05 * i, ease: EASE }}
+                      >
+                        <a
+                          href={condition.href}
+                          className="group flex items-center justify-between gap-3 border-b border-line py-4 text-[15px] font-medium text-cocoa transition-colors duration-300 hover:text-clay"
+                        >
+                          <span>{condition.label}</span>
+                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sand text-clay transition-all duration-300 group-hover:bg-clay group-hover:text-cream">
+                            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
+                          </span>
+                        </a>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

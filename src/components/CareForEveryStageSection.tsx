@@ -1,16 +1,17 @@
-import { ArrowRight, MessageSquareHeart } from 'lucide-react';
+import { ArrowUpRight, MessageSquareHeart } from 'lucide-react';
 import { motion } from 'motion/react';
-
-type CareStageId =
-  | 'pregnancy-care'
-  | 'normal-delivery-vbac'
-  | 'high-risk-pregnancy'
-  | 'postnatal-care'
-  | 'womens-health'
-  | 'health-checkups';
+import {
+  ButtonArrow,
+  Container,
+  SectionHeader,
+  buttonClass,
+  fadeUpChild,
+  handleSpotlight,
+  staggerParent,
+} from './ui';
 
 interface CareStageCard {
-  id: CareStageId;
+  id: string;
   title: string;
   description: string;
   iconSrc: string;
@@ -65,105 +66,78 @@ const CARE_STAGE_CARDS: CareStageCard[] = [
 
 export default function CareForEveryStageSection() {
   return (
-    <section
-      id="care-stages"
-      className="py-3 sm:py-3.5 lg:py-4 bg-[#FDFBF2] border-b border-[#542713]/10"
-    >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Section Header + Primary CTA */}
-        <div className="mb-4 sm:mb-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
-                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-                <span>Care for Every Stage</span>
-              </div>
-              <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
-                Whatever brings you here, you&apos;re welcome.
-              </h2>
-            </div>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-[#3B1A0B] border border-[#C9A96E]/60 text-[#FDFBF2] text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#542713] transition-colors self-start sm:self-auto shrink-0 whitespace-nowrap"
-            >
-              <MessageSquareHeart className="w-4 h-4 text-[#EFE8D8]" />
-              <span>Talk to Dr. Harshitha</span>
+    <section id="care-stages" className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14">
+      <Container>
+        <SectionHeader
+          eyebrow="Care for Every Stage"
+          title="Whatever brings you here,"
+          accent="you’re welcome."
+          description="Whether you’re expecting a baby, hoping to start a family, or simply have a question about your health, you deserve a doctor who listens, explains things simply and makes you feel at ease."
+          action={
+            <a href="#contact" className={buttonClass('dark', 'md')}>
+              <MessageSquareHeart className="h-4 w-4 text-gold" />
+              Talk to Dr. Harshitha
+              <ButtonArrow />
             </a>
-          </div>
+          }
+        />
 
-          <p className="mt-1.5 text-xs sm:text-[13px] text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
-            Whether you&apos;re expecting a baby, hoping to start a family, or simply have a
-            question about your health, you deserve a doctor who listens, explains things
-            simply and makes you feel at ease.
-          </p>
-        </div>
-
-        {/* 6 Horizontal Cards with Transparent 3D PNG Icons */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-          {CARE_STAGE_CARDS.map((card, index) => {
-            const cardNumber = String(index + 1).padStart(2, '0');
-            return (
-              <motion.article
-                key={card.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}
-                className="group h-full"
-              >
-                <div className="relative h-full flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FCF6EE] to-[#F8ECE0] border border-[#542713]/14 shadow-[0_6px_24px_rgba(84,39,19,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_16px_36px_rgba(84,39,19,0.11)] group-hover:border-[#8E4E34]/35 transition-all duration-300 overflow-hidden">
-                {/* Top-Right Editorial Number */}
-                <span className="absolute top-3 right-3.5 text-[10px] font-semibold tabular-nums tracking-wider text-[#8E4E34]/60">
-                  {cardNumber}
-                </span>
-
-                {/* Left Column: Floating Transparent 3D PNG */}
-                <motion.div
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{
-                    duration: 4.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: index * 0.35,
-                  }}
-                  className="relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 shrink-0"
-                >
+        <motion.div
+          variants={staggerParent}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+        >
+          {CARE_STAGE_CARDS.map((card, index) => (
+            <motion.a
+              key={card.id}
+              href="#contact"
+              variants={fadeUpChild}
+              onMouseMove={handleSpotlight}
+              className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white/70 p-7 sm:p-8 transition-all duration-500 ease-[var(--ease-premium)] hover:-translate-y-1.5 hover:border-clay/30 hover:bg-white hover:shadow-[0_30px_60px_-28px_rgba(84,39,19,0.35)]"
+            >
+              <div className="flex items-start justify-between">
+                <div className="relative grid h-24 w-24 place-items-center">
                   <div
                     aria-hidden="true"
-                    className="absolute w-18 h-18 rounded-full bg-[#EADCC8]/70 blur-lg"
+                    className="absolute inset-2 rounded-full bg-blush/80 blur-xl transition-all duration-500 group-hover:scale-125 group-hover:bg-tan/60"
                   />
-                  <img
+                  <motion.img
                     src={card.iconSrc}
                     alt={card.iconAlt}
-                    className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_10px_18px_rgba(94,59,46,0.18)] transition-transform duration-300 group-hover:scale-105 select-none"
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{
+                      duration: 4.5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: index * 0.35,
+                    }}
+                    className="relative h-24 w-24 object-contain drop-shadow-[0_14px_20px_rgba(84,39,19,0.22)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
                   />
-                </motion.div>
-
-                {/* Right Column: Title, Description & Talk to Dr. Harshitha Pill */}
-                <div className="flex flex-col flex-1 min-w-0">
-                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542713] leading-snug mb-1">
-                    {card.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-[13px] text-[#6E4B3A] leading-relaxed mb-3 text-justify">
-                    {card.description}
-                  </p>
-
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#542713]/12 text-xs font-semibold text-[#542713] shadow-sm group-hover:bg-[#542713] group-hover:text-[#FDFBF2] group-hover:border-[#542713] transition-colors duration-200 self-start whitespace-nowrap"
-                  >
-                    <span>Talk to Dr. Harshitha</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </a>
                 </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
+                <span className="font-serif text-sm italic text-taupe/60">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+
+              <h3 className="mt-6 font-serif text-[1.7rem] font-medium leading-tight text-cocoa">
+                {card.title}
+              </h3>
+              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-taupe">
+                {card.description}
+              </p>
+
+              <div className="mt-7 flex items-center justify-between border-t border-line pt-5">
+                <span className="text-sm font-medium text-cocoa">Talk to Dr. Harshitha</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-cocoa transition-all duration-500 group-hover:rotate-45 group-hover:border-clay group-hover:bg-clay group-hover:text-cream">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+            </motion.a>
+          ))}
+        </motion.div>
+      </Container>
     </section>
   );
 }

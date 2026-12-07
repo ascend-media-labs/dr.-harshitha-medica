@@ -1,11 +1,25 @@
-import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CalendarCheck, CheckCircle2 } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   CLINIC_SERVICES,
   SERVICE_CATEGORIES,
   type ServiceCategoryId,
   type ServiceItem,
 } from '../data/clinicData';
+import PageBreadcrumb from './PageBreadcrumb';
 import { CategoryHeaderIcon, ServiceLineIcon } from './ServiceIcons';
+import { CATEGORY_IMAGES } from './ServicesSection';
+import {
+  AnimatedWords,
+  ButtonArrow,
+  Container,
+  EASE,
+  Reveal,
+  buttonClass,
+  fadeUpChild,
+  handleSpotlight,
+  staggerParent,
+} from './ui';
 
 interface CategoryDetailPageProps {
   categoryId: ServiceCategoryId;
@@ -13,28 +27,6 @@ interface CategoryDetailPageProps {
   onBookConsultation: (serviceTitle: string) => void;
   onSelectServiceDetail: (service: ServiceItem) => void;
 }
-
-const CATEGORY_IMAGES: Record<
-  ServiceCategoryId,
-  { src: string; alt: string }
-> = {
-  'periods-pain-hormones': {
-    src: '/src/assets/images/service_menstrual_health.jpg',
-    alt: 'Doctor discussing menstrual and hormonal care calmly with a patient',
-  },
-  'pregnancy-care': {
-    src: '/src/assets/images/service_pregnancy_care.jpg',
-    alt: 'Expectant mother smiling during a reassuring antenatal consultation',
-  },
-  'minimally-invasive-surgery': {
-    src: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    alt: 'Modern minimally invasive laparoscopic surgical suite',
-  },
-  'wellness-prevention': {
-    src: '/src/assets/images/service_preventive_healthcare.jpg',
-    alt: 'Physician reviewing preventive wellness and screening plans with a patient',
-  },
-};
 
 export default function CategoryDetailPage({
   categoryId,
@@ -49,164 +41,177 @@ export default function CategoryDetailPage({
   const catImage = CATEGORY_IMAGES[category.id];
 
   return (
-    <div className="bg-[#FDFBF2]">
-      {/* Breadcrumb & Back Bar */}
-      <div className="bg-white border-b border-[#542713]/10">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onBackToServices}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#542713] hover:text-[#3B1A0B] transition-colors cursor-pointer"
+    <div className="bg-cream">
+      <PageBreadcrumb onBack={onBackToServices} trail={category.title} />
+
+      {/* Immersive hero */}
+      <section className="pt-5 sm:pt-6">
+        <Container>
+          <motion.div
+            initial={{ clipPath: 'inset(8% 6% 8% 6% round 36px)', opacity: 0 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0% round 36px)', opacity: 1 }}
+            transition={{ duration: 1.2, ease: EASE }}
+            className="relative isolate overflow-hidden rounded-[36px] bg-cocoa"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Services</span>
-          </button>
+            <motion.img
+              initial={{ scale: 1.2 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.8, ease: EASE }}
+              src={catImage.src}
+              alt={catImage.alt}
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 -z-10 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cocoa-deep/95 via-cocoa-deep/70 to-cocoa-deep/20" />
 
-          <nav aria-label="Breadcrumb" className="text-xs text-[#6E4B3A] flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onBackToServices}
-              className="hover:text-[#542713] transition-colors cursor-pointer"
-            >
-              Our Services
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#542713] font-medium">
-              {category.number}. {category.title}
-            </span>
-          </nav>
-        </div>
-      </div>
-
-      {/* Category Hero Banner */}
-      <section className="py-5 sm:py-6 bg-white border-b border-[#542713]/10">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-10 items-stretch">
-            <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2.5 self-start mb-3">
-                <div className="w-11 h-11 rounded-full bg-[#EADCC8] border border-[#D8AE88]/80 flex items-center justify-center shrink-0">
-                  <CategoryHeaderIcon categoryId={category.id} />
-                </div>
-                <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#8E4E34]">
-                  Speciality Overview · {category.number}
-                </span>
+            <div className="grid min-h-[460px] grid-cols-1 items-end gap-8 p-7 sm:min-h-[520px] sm:p-12 lg:grid-cols-12 lg:p-16">
+              <div className="lg:col-span-8">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
+                  className="flex items-center gap-3"
+                >
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-cream/90">
+                    <CategoryHeaderIcon categoryId={category.id} />
+                  </span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+                    Speciality {category.number} · {categoryServices.length} services
+                  </span>
+                </motion.div>
+                <h1 className="mt-6 font-serif text-[clamp(2.4rem,6vw,5rem)] font-medium leading-[1] text-cream">
+                  <AnimatedWords text={category.title} immediate delay={0.5} />
+                </h1>
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
+                  className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/75"
+                >
+                  {category.intro}
+                </motion.p>
               </div>
-
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-[2.4rem] font-semibold text-[#542713] leading-tight mb-3">
-                {category.title}
-              </h1>
-
-              <p className="text-sm sm:text-base text-[#542713]/90 leading-relaxed mb-5">
-                {category.intro}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+                className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end"
+              >
                 <button
                   type="button"
                   onClick={() => onBookConsultation(category.title)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-6 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-sm font-medium shadow-sm hover:bg-[#9E533A] transition-colors cursor-pointer"
+                  className={buttonClass('light', 'lg')}
                 >
-                  <CalendarCheck className="w-4 h-4" />
-                  <span>Book an Appointment</span>
+                  <CalendarCheck className="h-4 w-4" />
+                  Book an appointment
                 </button>
-                <button
-                  type="button"
-                  onClick={onBackToServices}
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-full border border-[#542713]/25 text-[#542713] text-sm font-medium hover:bg-[#FDFBF2] transition-colors cursor-pointer"
-                >
-                  View All Services
+                <button type="button" onClick={onBackToServices} className={buttonClass('ghost', 'lg')}>
+                  View all services
                 </button>
-              </div>
+              </motion.div>
             </div>
-
-            <div className="flex flex-col">
-              <div className="relative h-[230px] sm:h-[280px] md:h-auto md:flex-1 rounded-xl overflow-hidden border border-[#542713]/12 bg-[#F7F2E4]">
-                <img
-                  src={catImage.src}
-                  alt={catImage.alt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full md:absolute md:inset-0 object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+          </motion.div>
+        </Container>
       </section>
 
-      {/* Only This Category's Treatments & Consultations in Detail */}
-      <section className="py-5 sm:py-7 bg-[#FAF6EF]/55">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="mb-4 sm:mb-5">
-            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#542713]">
-              Included Treatments &amp; Consultations
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6E4B3A] mt-0.5">
-              Detailed care options under {category.title}. Select any service for full
-              consultation guidance.
-            </p>
-          </div>
+      {/* Services */}
+      <section className="py-10 sm:py-12">
+        <Container>
+          <Reveal>
+            <div className="mb-10 max-w-2xl">
+              <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-tight text-cocoa">
+                Treatments &amp; <span className="italic text-clay">consultations</span>
+              </h2>
+              <p className="mt-3 text-lg text-taupe">
+                Care options under {category.title}. Select any service for full consultation
+                guidance.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-            {categoryServices.map((service) => (
-              <article
+          <motion.div
+            variants={staggerParent}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          >
+            {categoryServices.map((service, i) => (
+              <motion.article
                 key={service.id}
-                className="flex flex-col justify-between p-5 rounded-2xl bg-white border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)]"
+                variants={fadeUpChild}
+                onMouseMove={handleSpotlight}
+                className="spotlight group flex flex-col rounded-[28px] border border-line bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-clay/30 hover:shadow-[0_30px_60px_-30px_rgba(84,39,19,0.4)] sm:p-8"
               >
-                <div>
-                  <div className="flex items-start gap-3.5 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-[#EADCC8]/75 border border-[#D8AE88]/70 flex items-center justify-center shrink-0">
-                      <ServiceLineIcon serviceId={service.id} />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542713] leading-snug">
-                        {service.title}
-                      </h3>
-                      <p className="text-xs text-[#6E4B3A] mt-0.5 leading-relaxed">
-                        {service.shortDescription}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-xs sm:text-[13px] text-[#542713]/90 leading-relaxed mb-3.5">
-                    {service.overview}
-                  </p>
-
-                  {service.whatToExpect.length > 0 && (
-                    <ul className="space-y-1.5 mb-4 border-t border-[#542713]/10 pt-3">
-                      {service.whatToExpect.slice(0, 2).map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2 text-xs text-[#6E4B3A] leading-snug"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#B4654A] shrink-0 mt-0.5" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-blush/70 transition-transform duration-500 group-hover:scale-110">
+                    <ServiceLineIcon serviceId={service.id} />
+                  </span>
+                  <span className="font-serif text-sm italic text-taupe/50">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                 </div>
+                <h3 className="mt-6 font-serif text-[1.75rem] font-medium leading-tight text-cocoa">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-taupe">{service.overview}</p>
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                {service.whatToExpect.length > 0 && (
+                  <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
+                    {service.whatToExpect.slice(0, 2).map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-taupe">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
                   <button
                     type="button"
                     onClick={() => onSelectServiceDetail(service)}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs font-semibold hover:bg-[#9E533A] transition-colors cursor-pointer"
+                    className={buttonClass('primary', 'sm')}
                   >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    Learn more
+                    <ButtonArrow />
                   </button>
                   <button
                     type="button"
                     onClick={() => onBookConsultation(service.title)}
-                    className="inline-flex items-center justify-center px-4 py-1.5 rounded-full border border-[#542713]/20 text-[#542713] text-xs font-medium hover:bg-[#FAF6EF] transition-colors cursor-pointer"
+                    className={buttonClass('outline', 'sm')}
                   >
-                    Book Consultation
+                    Book consultation
                   </button>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
-        </div>
+          </motion.div>
+
+          {/* Other specialities */}
+          <Reveal className="mt-10">
+            <h3 className="mb-6 text-[11px] font-medium uppercase tracking-[0.22em] text-clay">
+              Other specialities
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {SERVICE_CATEGORIES.filter((c) => c.id !== category.id).map((c) => (
+                <a
+                  key={c.id}
+                  href={`#category/${c.id}`}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white/70 px-5 py-5 transition-all duration-300 hover:border-clay/40 hover:bg-white"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="font-serif text-lg italic text-clay">{c.number}</span>
+                    <span className="font-serif text-xl font-medium leading-tight text-cocoa">
+                      {c.title}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-taupe transition-transform duration-300 group-hover:rotate-45 group-hover:text-clay" />
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
       </section>
     </div>
   );

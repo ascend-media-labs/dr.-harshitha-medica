@@ -74,7 +74,7 @@ export default function App() {
           document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth' });
         });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
     };
 
@@ -90,26 +90,26 @@ export default function App() {
   const handleOpenServiceDetail = (service: ServiceItem) => {
     window.location.hash = `#service/${service.id}`;
     setActiveView({ kind: 'serviceDetail', serviceId: service.id });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenCategoryDetail = (categoryId: ServiceCategoryId) => {
     window.location.hash = `#category/${categoryId}`;
     setActiveView({ kind: 'categoryDetail', categoryId });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleBackToServices = () => {
     window.location.hash = '#services';
     setActiveView({ kind: 'section', section: 'services' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleSelectServiceForAppointment = (serviceTitle: string) => {
     setPreselectedService(serviceTitle);
     window.location.hash = '#contact';
     setActiveView({ kind: 'section', section: 'contact' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const navbarActiveTab =
@@ -121,10 +121,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#FDFBF2] text-[#542713]">
+      <div className="min-h-screen flex flex-col bg-cream text-cocoa">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#542713] focus:text-[#FDFBF2] focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-cocoa focus:text-cream focus:text-sm"
       >
         Skip to main content
       </a>
@@ -143,10 +143,9 @@ export default function App() {
                 ? `section-${activeView.section}`
                 : 'home'
             }
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
           >
             {activeService ? (
               <ServiceDetailPage

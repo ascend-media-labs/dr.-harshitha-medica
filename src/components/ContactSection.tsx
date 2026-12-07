@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   AlertCircle,
   Check,
@@ -7,9 +7,66 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Moon,
   Phone,
+  ShieldCheck,
+  Sun,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_CONTACT } from '../data/clinicData';
+import { ButtonArrow, Container, EASE, Reveal, SectionHeader, SoftBlob, buttonClass } from './ui';
+
+const inputClass = (hasError?: boolean) =>
+  `peer w-full min-h-[52px] rounded-2xl border bg-cream/60 px-4 text-[15px] text-cocoa placeholder:text-taupe/50 transition-all duration-300 focus:bg-white focus:outline-none focus:ring-4 ${
+    hasError
+      ? 'border-[#B91C1C]/60 bg-[#FEF2F2]/60 focus:border-[#B91C1C] focus:ring-[#B91C1C]/10'
+      : 'border-line hover:border-tan focus:border-clay focus:ring-clay/10'
+  }`;
+
+function Field({
+  id,
+  label,
+  optional,
+  error,
+  children,
+}: {
+  id?: string;
+  label: string;
+  optional?: boolean;
+  error?: string;
+  children: ReactNode;
+}) {
+  const LabelTag = id ? 'label' : 'span';
+  return (
+    <div>
+      <LabelTag
+        {...(id ? { htmlFor: id } : {})}
+        className="mb-2 block text-[13px] font-medium text-cocoa"
+      >
+        {label}
+        {optional ? (
+          <span className="ml-1 font-normal text-taupe/70">(optional)</span>
+        ) : (
+          <span className="ml-0.5 text-clay">*</span>
+        )}
+      </LabelTag>
+      {children}
+      <AnimatePresence>
+        {error && (
+          <motion.p
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-2 flex items-center gap-1.5 overflow-hidden text-[13px] text-[#8C2D19]"
+          >
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+            <span>{error}</span>
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 interface ContactSectionProps {
   preselectedService: string;
@@ -218,506 +275,421 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
     });
   };
 
+
   return (
     <section
       id="contact"
-      className="scroll-mt-[72px] lg:scroll-mt-[84px] py-2 sm:py-2.5 lg:py-3 bg-[#FDFBF2]"
+      className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="mb-2">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-[11px] font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-1">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-            <span>Booking &amp; Contact</span>
-          </div>
-          <h2 className="font-serif text-[clamp(1.65rem,2.1vw,2.15rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
-            Book your consultation
-          </h2>
-          <p className="mt-0.5 text-xs sm:text-[13px] text-[#6E4B3A] leading-snug lg:whitespace-nowrap">
-            Choose a time that suits you, and Dr. Harshitha’s team will confirm your appointment.
-          </p>
-        </div>
+      <SoftBlob className="-left-40 top-40 h-[480px] w-[480px] opacity-50" color="bg-blush" />
+      <Container className="relative">
+        <SectionHeader
+          eyebrow="Booking & Contact"
+          title="Book your"
+          accent="consultation."
+          description="Choose a time that suits you, and Dr. Harshitha’s team will confirm your appointment."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 lg:gap-5 items-stretch">
-          {/* Left Column: Contact Details & Embedded Google Map */}
-          <div className="md:col-span-5 flex flex-col gap-2.5">
-            <div className="p-3 sm:p-3.5 rounded-xl bg-white border border-[#542713]/12 space-y-2">
-              <h3 className="font-serif text-base sm:text-lg font-semibold text-[#542713]">
-                Contact Details
-              </h3>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left: details + map */}
+          <Reveal x={-20} y={0} className="lg:col-span-5">
+            <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-cocoa text-cream">
+              <div className="space-y-6 p-7 sm:p-9">
+                <h3 className="font-serif text-3xl font-medium">Visit the clinic</h3>
 
-              <div className="space-y-1.5 text-xs">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#B4654A] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-medium text-[#542713]">Consulting at</p>
-                    <p className="text-[#6E4B3A] mt-0.5">
-                      {CLINIC_CONTACT.addressLine1}, {CLINIC_CONTACT.addressLine2}
-                    </p>
-                  </div>
-                </div>
+                <ContactRow icon={<MapPin className="h-5 w-5" />} label="Consulting at">
+                  {CLINIC_CONTACT.addressLine1}, {CLINIC_CONTACT.addressLine2}
+                </ContactRow>
 
-                <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#B4654A] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-medium text-[#542713]">OPD timings</p>
-                    <p className="text-[#6E4B3A] mt-0.5 tabular-nums">{CLINIC_CONTACT.hours}</p>
-                    <p className="text-[11px] text-[#6E4B3A]/85 mt-0.5">
-                      {CLINIC_CONTACT.sundayNote}
-                    </p>
-                  </div>
-                </div>
+                <ContactRow icon={<Clock className="h-5 w-5" />} label="OPD timings">
+                  <span className="tabular-nums">{CLINIC_CONTACT.hours}</span>
+                  <span className="mt-1 block text-sm text-cream/50">{CLINIC_CONTACT.sundayNote}</span>
+                </ContactRow>
 
-                <div className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#B4654A] shrink-0 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="font-medium text-[#542713]">Phone / WhatsApp</p>
-                    <p className="text-[#6E4B3A] mt-0.5 tabular-nums font-medium">
-                      {CLINIC_CONTACT.phone}
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                      <a
-                        href={CLINIC_CONTACT.telHref}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#542713] text-[#FDFBF2] text-[11px] font-medium hover:bg-[#3B1A0B] transition-colors"
-                      >
-                        <Phone className="w-3 h-3" />
-                        <span>Call now</span>
-                      </a>
-                      <a
-                        href={CLINIC_CONTACT.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#25D366]/60 bg-[#25D366]/10 text-[#1B6E3A] text-[11px] font-medium hover:bg-[#25D366]/20 transition-colors"
-                      >
-                        <MessageCircle className="w-3 h-3 text-[#25D366]" />
-                        <span>Chat on WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#B4654A] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-medium text-[#542713]">Email</p>
-                    <p className="text-[#6E4B3A]/80 mt-0.5 italic">{CLINIC_CONTACT.email}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Embedded Google Map — KIMS Cuddles, Kondapur, Hyderabad */}
-            <div className="rounded-xl overflow-hidden bg-white border border-[#542713]/12 flex-1 flex flex-col min-h-[135px]">
-              <iframe
-                title="KIMS Cuddles, Kondapur, Hyderabad — Google Map"
-                src={CLINIC_CONTACT.mapEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[135px] border-0 flex-1"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Validated Consultation Request Form */}
-          <div className="md:col-span-7">
-            <div className="h-full p-3.5 sm:p-4 rounded-xl bg-white border border-[#542713]/12 flex flex-col justify-center">
-              {submittedSummary ? (
-                <div className="space-y-4" aria-live="polite">
-                  <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#F7F2E4] border border-[#542713]/15">
-                    <Check className="w-5 h-5 text-[#25D366] shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="font-serif text-xl font-semibold text-[#542713]">
-                        Request Prepared
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#542713]/90 mt-1 leading-relaxed">
-                        Thank you! We’ve received your request and will call or WhatsApp you
-                        shortly to confirm.
-                      </p>
-                    </div>
-                  </div>
-
-                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm p-4 rounded-lg border border-[#542713]/12 bg-[#FDFBF2]">
-                    <div>
-                      <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">Name</dt>
-                      <dd className="mt-0.5 font-medium text-[#542713]">
-                        {submittedSummary.name}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                        Phone number
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-[#542713] tabular-nums">
-                        {submittedSummary.phone}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                        Preferred date
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-[#542713] tabular-nums">
-                        {submittedSummary.date}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                        Preferred time
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-[#542713]">
-                        {submittedSummary.preferredTime}
-                      </dd>
-                    </div>
-                    {submittedSummary.reason && (
-                      <div>
-                        <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                          Reason for visit
-                        </dt>
-                        <dd className="mt-0.5 font-medium text-[#542713]">
-                          {submittedSummary.reason}
-                        </dd>
-                      </div>
-                    )}
-                    {submittedSummary.reason === 'Pregnancy care' &&
-                      submittedSummary.weeksPregnant && (
-                        <div>
-                          <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                            Weeks pregnant
-                          </dt>
-                          <dd className="mt-0.5 font-medium text-[#542713] tabular-nums">
-                            {submittedSummary.weeksPregnant} weeks
-                          </dd>
-                        </div>
-                      )}
-                    {submittedSummary.message && (
-                      <div className="sm:col-span-2">
-                        <dt className="text-[11px] uppercase tracking-wider text-[#6E4B3A]">
-                          Message
-                        </dt>
-                        <dd className="mt-0.5 text-[#542713] whitespace-pre-wrap">
-                          {submittedSummary.message}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
+                <ContactRow icon={<Phone className="h-5 w-5" />} label="Phone / WhatsApp">
+                  <span className="tabular-nums">{CLINIC_CONTACT.phone}</span>
+                  <span className="mt-3 flex flex-wrap gap-2">
+                    <a href={CLINIC_CONTACT.telHref} className={buttonClass('light', 'sm')}>
+                      <Phone className="h-3.5 w-3.5" />
+                      Call now
+                    </a>
                     <a
-                      href={`${CLINIC_CONTACT.whatsappHref}?text=${encodeURIComponent(
-                        buildSummaryText(submittedSummary)
-                      )}`}
+                      href={CLINIC_CONTACT.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-[#25D366] text-white text-xs sm:text-sm font-medium hover:bg-[#1EBE5D] transition-colors"
+                      className={`${buttonClass('ghost', 'sm')} !border-[#25D366]/50`}
                     >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Chat on WhatsApp</span>
+                      <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+                      WhatsApp
                     </a>
-                    <button
-                      type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-full bg-[#542713] text-[#FDFBF2] text-xs sm:text-sm font-medium hover:bg-[#3B1A0B] transition-colors cursor-pointer"
-                    >
-                      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copied ? 'Copied' : 'Copy Summary'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSubmittedSummary(null)}
-                      className="inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-full border border-[#542713]/25 text-[#542713] text-xs sm:text-sm font-medium hover:bg-[#FDFBF2] transition-colors cursor-pointer"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center justify-center min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#6E4B3A] hover:text-[#542713] transition-colors cursor-pointer"
-                    >
-                      Reset
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-2">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label
-                        htmlFor="patient-name"
-                        className="block text-xs font-medium text-[#542713] mb-1"
-                      >
-                        Name *
-                      </label>
-                      <input
-                        id="patient-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        maxLength={80}
-                        value={values.name}
-                        onChange={(e) => {
-                          const sanitized = e.target.value.replace(/[^A-Za-z\s.'-]/g, '');
-                          const nextValues = { ...values, name: sanitized };
-                          setValues(nextValues);
-                          if (errors.name) {
-                            setErrors((prev) => ({
-                              ...prev,
-                              name: validateField('name', nextValues),
-                            }));
-                          }
-                        }}
-                        onBlur={() => handleBlur('name')}
-                        placeholder="Enter your full name"
-                        aria-invalid={Boolean(errors.name)}
-                        className={`w-full min-h-[34px] px-3 py-1 rounded-lg border text-xs sm:text-[13px] text-[#542713] placeholder:text-[#6E4B3A]/60 focus:bg-white focus:outline-none ${
-                          errors.name
-                            ? 'border-[#B91C1C] bg-[#FEF2F2]/60 focus:border-[#B91C1C]'
-                            : 'border-[#542713]/25 bg-[#FDFBF2]/50 focus:border-[#542713]'
-                        }`}
-                      />
-                      {errors.name && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>{errors.name}</span>
-                        </p>
-                      )}
-                    </div>
+                  </span>
+                </ContactRow>
 
-                    <div>
-                      <label
-                        htmlFor="patient-phone"
-                        className="block text-xs font-medium text-[#542713] mb-1"
-                      >
-                        Phone number *
-                      </label>
-                      <input
-                        id="patient-phone"
-                        name="phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        maxLength={16}
-                        value={values.phone}
-                        onChange={(e) => {
-                          const sanitized = e.target.value.replace(/[^\d+\s-]/g, '');
-                          const nextValues = { ...values, phone: sanitized };
-                          setValues(nextValues);
-                          if (errors.phone) {
-                            setErrors((prev) => ({
-                              ...prev,
-                              phone: validateField('phone', nextValues),
-                            }));
-                          }
-                        }}
-                        onBlur={() => handleBlur('phone')}
-                        placeholder="+91 78931 21329"
-                        aria-invalid={Boolean(errors.phone)}
-                        className={`w-full min-h-[34px] px-3 py-1 rounded-lg border text-xs sm:text-[13px] text-[#542713] placeholder:text-[#6E4B3A]/60 focus:bg-white focus:outline-none tabular-nums ${
-                          errors.phone
-                            ? 'border-[#B91C1C] bg-[#FEF2F2]/60 focus:border-[#B91C1C]'
-                            : 'border-[#542713]/25 bg-[#FDFBF2]/50 focus:border-[#542713]'
-                        }`}
-                      />
-                      {errors.phone && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>{errors.phone}</span>
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                <ContactRow icon={<Mail className="h-5 w-5" />} label="Email">
+                  <span className="italic text-cream/60">{CLINIC_CONTACT.email}</span>
+                </ContactRow>
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label
-                        htmlFor="appointment-date"
-                        className="block text-xs font-medium text-[#542713] mb-1"
-                      >
-                        Preferred date *
-                      </label>
-                      <input
-                        id="appointment-date"
-                        name="date"
-                        type="date"
-                        min={getTodayIsoDate()}
-                        value={values.date}
-                        onChange={(e) => {
-                          const nextValues = { ...values, date: e.target.value };
-                          setValues(nextValues);
-                          if (errors.date) {
-                            setErrors((prev) => ({
-                              ...prev,
-                              date: validateField('date', nextValues),
-                            }));
-                          }
-                        }}
-                        onBlur={() => handleBlur('date')}
-                        aria-invalid={Boolean(errors.date)}
-                        className={`w-full min-h-[34px] px-3 py-1 rounded-lg border text-xs sm:text-[13px] text-[#542713] focus:bg-white focus:outline-none tabular-nums ${
-                          errors.date
-                            ? 'border-[#B91C1C] bg-[#FEF2F2]/60 focus:border-[#B91C1C]'
-                            : 'border-[#542713]/25 bg-[#FDFBF2]/50 focus:border-[#542713]'
-                        }`}
-                      />
-                      {errors.date && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>{errors.date}</span>
-                        </p>
-                      )}
-                    </div>
+              <div className="relative mt-auto min-h-[240px] flex-1 border-t border-cream/10">
+                <iframe
+                  title="KIMS Cuddles, Kondapur, Hyderabad — Google Map"
+                  src={CLINIC_CONTACT.mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 h-full w-full border-0 grayscale-[35%] sepia-[20%] transition-all duration-700 hover:grayscale-0 hover:sepia-0"
+                />
+              </div>
+            </div>
+          </Reveal>
 
-                    <div>
-                      <span className="block text-xs font-medium text-[#542713] mb-1">
-                        Preferred time *
-                      </span>
-                      <div
-                        role="radiogroup"
-                        aria-label="Preferred time"
-                        className="grid grid-cols-2 gap-2"
-                      >
-                        {(['Morning', 'Afternoon'] as const).map((slot) => {
-                          const active = values.preferredTime === slot;
-                          return (
-                            <button
-                              key={slot}
-                              type="button"
-                              role="radio"
-                              aria-checked={active}
-                              onClick={() =>
-                                setValues((prev) => ({ ...prev, preferredTime: slot }))
-                              }
-                              className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
-                                active
-                                  ? 'border-[#542713] bg-[#542713] text-[#FDFBF2]'
-                                  : 'border-[#542713]/25 bg-[#FDFBF2]/50 text-[#542713] hover:bg-white'
-                              }`}
-                            >
-                              {slot}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`grid grid-cols-1 gap-2.5 ${
-                      values.reason === 'Pregnancy care' ? 'sm:grid-cols-2' : ''
-                    }`}
+          {/* Right: form */}
+          <Reveal x={20} y={0} delay={0.1} className="lg:col-span-7">
+            <div className="h-full rounded-[32px] border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(84,39,19,0.45)] sm:p-10">
+              <AnimatePresence mode="wait">
+                {submittedSummary ? (
+                  <motion.div
+                    key="summary"
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="space-y-7"
+                    aria-live="polite"
                   >
-                    <div>
-                      <label
-                        htmlFor="reason-for-visit"
-                        className="block text-xs font-medium text-[#542713] mb-1"
+                    <div className="flex flex-col items-center text-center">
+                      <motion.span
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.1 }}
+                        className="grid h-20 w-20 place-items-center rounded-full bg-[#25D366]/12"
                       >
-                        Reason for visit <span className="text-[#6E4B3A] font-normal">(optional)</span>
-                      </label>
-                      <select
-                        id="reason-for-visit"
-                        name="reason"
-                        value={values.reason}
-                        onChange={(e) => {
-                          const nextReason = e.target.value;
-                          setValues((prev) => ({
-                            ...prev,
-                            reason: nextReason,
-                            weeksPregnant: nextReason === 'Pregnancy care' ? prev.weeksPregnant : '',
-                          }));
-                          if (nextReason !== 'Pregnancy care' && errors.weeksPregnant) {
-                            setErrors((prev) => ({ ...prev, weeksPregnant: undefined }));
-                          }
-                        }}
-                        className="w-full min-h-[34px] px-3 py-1 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-[13px] text-[#542713] focus:border-[#542713] focus:bg-white focus:outline-none"
-                      >
-                        <option value="">Select reason (optional)</option>
-                        {REASON_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
+                        <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none">
+                          <motion.path
+                            d="M5 12.5l4.5 4.5L19 7.5"
+                            stroke="#1EBE5D"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 0.6, delay: 0.35, ease: EASE }}
+                          />
+                        </svg>
+                      </motion.span>
+                      <h3 className="mt-5 font-serif text-3xl font-medium text-cocoa sm:text-4xl">
+                        Request prepared
+                      </h3>
+                      <p className="mt-2 max-w-md text-taupe">
+                        Thank you! We’ve received your request and will call or WhatsApp you shortly
+                        to confirm.
+                      </p>
                     </div>
 
-                    {values.reason === 'Pregnancy care' && (
-                      <div>
-                        <label
-                          htmlFor="weeks-pregnant"
-                          className="block text-xs font-medium text-[#542713] mb-1"
-                        >
-                          Weeks pregnant
-                        </label>
+                    <dl className="grid grid-cols-1 gap-x-6 gap-y-4 rounded-2xl bg-sand/60 p-6 sm:grid-cols-2">
+                      <SummaryItem label="Name" value={submittedSummary.name} />
+                      <SummaryItem label="Phone number" value={submittedSummary.phone} />
+                      <SummaryItem label="Preferred date" value={submittedSummary.date} />
+                      <SummaryItem label="Preferred time" value={submittedSummary.preferredTime} />
+                      {submittedSummary.reason && (
+                        <SummaryItem label="Reason for visit" value={submittedSummary.reason} />
+                      )}
+                      {submittedSummary.reason === 'Pregnancy care' &&
+                        submittedSummary.weeksPregnant && (
+                          <SummaryItem
+                            label="Weeks pregnant"
+                            value={`${submittedSummary.weeksPregnant} weeks`}
+                          />
+                        )}
+                      {submittedSummary.message && (
+                        <div className="sm:col-span-2">
+                          <SummaryItem label="Message" value={submittedSummary.message} />
+                        </div>
+                      )}
+                    </dl>
+
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={`${CLINIC_CONTACT.whatsappHref}?text=${encodeURIComponent(
+                          buildSummaryText(submittedSummary)
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${buttonClass('primary', 'md')} !bg-[#25D366] hover:!bg-[#1EBE5D] !shadow-[0_10px_30px_-10px_rgba(37,211,102,0.7)]`}
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Send on WhatsApp
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopySummary}
+                        className={buttonClass('dark', 'md')}
+                      >
+                        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                        {copied ? 'Copied' : 'Copy summary'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSubmittedSummary(null)}
+                        className={buttonClass('outline', 'md')}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="px-3 text-sm font-medium text-taupe transition-colors hover:text-cocoa cursor-pointer"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-5"
+                  >
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <Field id="patient-name" label="Name" error={errors.name}>
                         <input
-                          id="weeks-pregnant"
-                          name="weeksPregnant"
+                          id="patient-name"
+                          name="name"
                           type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={values.weeksPregnant}
+                          autoComplete="name"
+                          maxLength={80}
+                          value={values.name}
                           onChange={(e) => {
-                            const digits = e.target.value.replace(/\D/g, '');
-                            const nextValues = { ...values, weeksPregnant: digits };
+                            const sanitized = e.target.value.replace(/[^A-Za-z\s.'-]/g, '');
+                            const nextValues = { ...values, name: sanitized };
                             setValues(nextValues);
-                            if (errors.weeksPregnant) {
-                              setErrors((prev) => ({
-                                ...prev,
-                                weeksPregnant: validateField('weeksPregnant', nextValues),
-                              }));
+                            if (errors.name) {
+                              setErrors((prev) => ({ ...prev, name: validateField('name', nextValues) }));
                             }
                           }}
-                          onBlur={() => handleBlur('weeksPregnant')}
-                          placeholder="e.g., 16"
-                          aria-invalid={Boolean(errors.weeksPregnant)}
-                          className={`w-full min-h-[34px] px-3 py-1 rounded-lg border text-xs sm:text-[13px] text-[#542713] placeholder:text-[#6E4B3A]/60 focus:bg-white focus:outline-none tabular-nums ${
-                            errors.weeksPregnant
-                              ? 'border-[#B91C1C] bg-[#FEF2F2]/60 focus:border-[#B91C1C]'
-                              : 'border-[#542713]/25 bg-[#FDFBF2]/50 focus:border-[#542713]'
-                          }`}
+                          onBlur={() => handleBlur('name')}
+                          placeholder="Your full name"
+                          aria-invalid={Boolean(errors.name)}
+                          className={inputClass(Boolean(errors.name))}
                         />
-                        {errors.weeksPregnant && (
-                          <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
-                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                            <span>{errors.weeksPregnant}</span>
-                          </p>
+                      </Field>
+
+                      <Field id="patient-phone" label="Phone number" error={errors.phone}>
+                        <input
+                          id="patient-phone"
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          maxLength={16}
+                          value={values.phone}
+                          onChange={(e) => {
+                            const sanitized = e.target.value.replace(/[^\d+\s-]/g, '');
+                            const nextValues = { ...values, phone: sanitized };
+                            setValues(nextValues);
+                            if (errors.phone) {
+                              setErrors((prev) => ({ ...prev, phone: validateField('phone', nextValues) }));
+                            }
+                          }}
+                          onBlur={() => handleBlur('phone')}
+                          placeholder="+91 78931 21329"
+                          aria-invalid={Boolean(errors.phone)}
+                          className={`${inputClass(Boolean(errors.phone))} tabular-nums`}
+                        />
+                      </Field>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <Field id="appointment-date" label="Preferred date" error={errors.date}>
+                        <input
+                          id="appointment-date"
+                          name="date"
+                          type="date"
+                          min={getTodayIsoDate()}
+                          value={values.date}
+                          onChange={(e) => {
+                            const nextValues = { ...values, date: e.target.value };
+                            setValues(nextValues);
+                            if (errors.date) {
+                              setErrors((prev) => ({ ...prev, date: validateField('date', nextValues) }));
+                            }
+                          }}
+                          onBlur={() => handleBlur('date')}
+                          aria-invalid={Boolean(errors.date)}
+                          className={`${inputClass(Boolean(errors.date))} tabular-nums`}
+                        />
+                      </Field>
+
+                      <Field label="Preferred time" error={errors.preferredTime}>
+                        <div
+                          role="radiogroup"
+                          aria-label="Preferred time"
+                          className="relative grid min-h-[52px] grid-cols-2 gap-1 rounded-2xl border border-line bg-cream/60 p-1"
+                        >
+                          {(['Morning', 'Afternoon'] as const).map((slot) => {
+                            const active = values.preferredTime === slot;
+                            const SlotIcon = slot === 'Morning' ? Sun : Moon;
+                            return (
+                              <button
+                                key={slot}
+                                type="button"
+                                role="radio"
+                                aria-checked={active}
+                                onClick={() => setValues((prev) => ({ ...prev, preferredTime: slot }))}
+                                className={`relative flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-colors duration-300 cursor-pointer ${
+                                  active ? 'text-cream' : 'text-cocoa hover:bg-white/70'
+                                }`}
+                              >
+                                {active && (
+                                  <motion.span
+                                    layoutId="time-slot"
+                                    className="absolute inset-0 rounded-xl bg-cocoa"
+                                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                                  />
+                                )}
+                                <SlotIcon className="relative h-4 w-4" />
+                                <span className="relative">{slot}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </Field>
+                    </div>
+
+                    <div
+                      className={`grid grid-cols-1 gap-5 ${
+                        values.reason === 'Pregnancy care' ? 'sm:grid-cols-2' : ''
+                      }`}
+                    >
+                      <Field id="reason-for-visit" label="Reason for visit" optional>
+                        <select
+                          id="reason-for-visit"
+                          name="reason"
+                          value={values.reason}
+                          onChange={(e) => {
+                            const nextReason = e.target.value;
+                            setValues((prev) => ({
+                              ...prev,
+                              reason: nextReason,
+                              weeksPregnant: nextReason === 'Pregnancy care' ? prev.weeksPregnant : '',
+                            }));
+                            if (nextReason !== 'Pregnancy care' && errors.weeksPregnant) {
+                              setErrors((prev) => ({ ...prev, weeksPregnant: undefined }));
+                            }
+                          }}
+                          className={`${inputClass(false)} cursor-pointer appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4654A' stroke-width='1.8'><path d='M6 9l6 6 6-6'/></svg>")] bg-[length:18px] bg-[right_1rem_center] bg-no-repeat pr-11`}
+                        >
+                          <option value="">Select a reason</option>
+                          {REASON_OPTIONS.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+
+                      <AnimatePresence>
+                        {values.reason === 'Pregnancy care' && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.35, ease: EASE }}
+                          >
+                            <Field id="weeks-pregnant" label="Weeks pregnant" optional error={errors.weeksPregnant}>
+                              <input
+                                id="weeks-pregnant"
+                                name="weeksPregnant"
+                                type="text"
+                                inputMode="numeric"
+                                maxLength={2}
+                                value={values.weeksPregnant}
+                                onChange={(e) => {
+                                  const digits = e.target.value.replace(/\D/g, '');
+                                  const nextValues = { ...values, weeksPregnant: digits };
+                                  setValues(nextValues);
+                                  if (errors.weeksPregnant) {
+                                    setErrors((prev) => ({
+                                      ...prev,
+                                      weeksPregnant: validateField('weeksPregnant', nextValues),
+                                    }));
+                                  }
+                                }}
+                                onBlur={() => handleBlur('weeksPregnant')}
+                                placeholder="e.g., 16"
+                                aria-invalid={Boolean(errors.weeksPregnant)}
+                                className={`${inputClass(Boolean(errors.weeksPregnant))} tabular-nums`}
+                              />
+                            </Field>
+                          </motion.div>
                         )}
-                      </div>
-                    )}
-                  </div>
+                      </AnimatePresence>
+                    </div>
 
-                  <div>
-                    <label
-                      htmlFor="patient-message"
-                      className="block text-xs font-medium text-[#542713] mb-1"
-                    >
-                      Message <span className="text-[#6E4B3A] font-normal">(optional)</span>
-                    </label>
-                    <textarea
-                      id="patient-message"
-                      name="message"
-                      rows={2}
-                      value={values.message}
-                      onChange={(e) =>
-                        setValues((prev) => ({ ...prev, message: e.target.value }))
-                      }
-                      placeholder="Any additional details or questions (optional)"
-                      className="w-full px-3 py-1 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-[13px] text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none resize-y"
-                    />
-                  </div>
+                    <Field id="patient-message" label="Message" optional>
+                      <textarea
+                        id="patient-message"
+                        name="message"
+                        rows={4}
+                        value={values.message}
+                        onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
+                        placeholder="Any additional details or questions"
+                        className={`${inputClass(false)} resize-y py-3.5`}
+                      />
+                    </Field>
 
-                  <div className="pt-0.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center min-h-[38px] px-6 py-1.5 rounded-full bg-[#542713] text-[#FDFBF2] text-xs sm:text-sm font-medium hover:bg-[#3B1A0B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      Request appointment
-                    </button>
-                    <p className="text-[11px] text-[#6E4B3A]">
-                      Your details are private and used only to arrange your appointment.
-                    </p>
-                  </div>
-                </form>
-              )}
+                    <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="flex items-center gap-2 text-[13px] text-taupe">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-clay" />
+                        Your details are private and used only to arrange your appointment.
+                      </p>
+                      <button type="submit" className={`${buttonClass('primary', 'lg')} w-full sm:w-auto`}>
+                        Request appointment
+                        <ButtonArrow />
+                      </button>
+                    </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
+  );
+}
+
+function ContactRow({
+  icon,
+  label,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-4">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream/10 text-gold">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream/50">{label}</p>
+        <div className="mt-1 text-[15px] text-cream/90">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function SummaryItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">{label}</dt>
+      <dd className="mt-1 whitespace-pre-wrap font-medium text-cocoa">{value}</dd>
+    </div>
   );
 }

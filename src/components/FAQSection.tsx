@@ -1,6 +1,15 @@
 import { useState } from 'react';
-import { Baby, ChevronDown, HeartPulse, Stethoscope } from 'lucide-react';
+import { Baby, HeartPulse, MessageCircleQuestion, Plus, Stethoscope } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import {
+  AnimatedWords,
+  ButtonArrow,
+  Container,
+  EASE,
+  Eyebrow,
+  Reveal,
+  buttonClass,
+} from './ui';
 
 type FaqCategoryId = 'pregnancy' | 'gynaecology' | 'visiting';
 
@@ -142,6 +151,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
   },
 ];
 
+
 interface FAQSectionProps {
   isStandalone?: boolean;
 }
@@ -161,143 +171,196 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
 
   const totalCount = FAQ_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
 
+  const tabs: { id: FaqCategoryId | 'all'; label: string; count: number }[] = [
+    { id: 'all', label: 'All', count: totalCount },
+    ...FAQ_CATEGORIES.map((c) => ({ id: c.id, label: c.title, count: c.items.length })),
+  ];
+
   return (
     <section
       id="faqs"
-      className={`bg-[#FFFFFF] border-b border-[#D8AE88]/40 ${
-        isStandalone
-          ? 'py-4 sm:py-5 lg:py-6 min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-78px)]'
-          : 'py-3 sm:py-3.5 lg:py-4'
+      className={`relative overflow-hidden bg-sand/50 ${
+        isStandalone ? 'pb-10 pt-4 sm:pb-12 sm:pt-6' : 'py-10 sm:py-12 lg:py-14'
       }`}
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Section Header */}
-        <div className="mb-4 sm:mb-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
-            <span>FAQs</span>
+      <Container>
+        <div>
+          {/* Header */}
+          <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <Reveal>
+                <Eyebrow>FAQs</Eyebrow>
+              </Reveal>
+              <h2 className="mt-5 font-serif text-[clamp(2.1rem,4.4vw,3.6rem)] font-medium leading-[1.04] text-cocoa">
+                <AnimatedWords text="Questions," immediate={isStandalone} />{' '}
+                <AnimatedWords
+                  text="answered gently."
+                  immediate={isStandalone}
+                  delay={0.15}
+                  wordClassName="italic font-normal text-clay"
+                />
+              </h2>
+              <Reveal delay={0.15}>
+                <p className="mt-4 text-lg leading-relaxed text-taupe">
+                  Answers to common questions across pregnancy, gynaecology, and visiting Dr.
+                  Harshitha.
+                </p>
+              </Reveal>
+            </div>
           </div>
-          <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#5E3B2E] leading-tight sm:whitespace-nowrap">
-            Frequently Asked Questions.
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#5E3B2E]/80 leading-relaxed lg:whitespace-nowrap">
-            Answers to common questions across pregnancy, gynaecology, and visiting Dr.
-            Harshitha.
-          </p>
-        </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter frequently asked questions by category"
-          className="flex flex-wrap items-center gap-2 mb-5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === 'all'}
-            onClick={() => setActiveCategory('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
-              activeCategory === 'all'
-                ? 'bg-[#B4654A] text-[#FAF6EF] border-[#B4654A]'
-                : 'bg-[#FAF6EF] text-[#5E3B2E] border-[#D8AE88]/70 hover:bg-[#EADCC8]'
-            }`}
-          >
-            All ({totalCount})
-          </button>
-
-          {FAQ_CATEGORIES.map((cat) => {
-            const isSelected = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
-                  isSelected
-                    ? 'bg-[#B4654A] text-[#FAF6EF] border-[#B4654A]'
-                    : 'bg-[#FAF6EF] text-[#5E3B2E] border-[#D8AE88]/70 hover:bg-[#EADCC8]'
-                }`}
+          {/* Tabs + accordion */}
+          <div>
+            <Reveal>
+              <div
+                role="tablist"
+                aria-label="Filter frequently asked questions by category"
+                className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
               >
-                {cat.title} ({cat.items.length})
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Three Accordion Categories */}
-        <div className="space-y-6">
-          {visibleCategories.map((category) => {
-            const Icon = category.icon;
-            return (
-              <div key={category.id} className="space-y-2.5">
-                <div className="flex items-center gap-2.5 pb-2 border-b border-[#D8AE88]/45">
-                  <div className="w-8 h-8 rounded-full bg-[#EADCC8] border border-[#D8AE88]/80 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 stroke-[1.7] text-[#B4654A]" />
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#5E3B2E]">
-                    {category.title}
-                  </h3>
-                </div>
-
-                <div className="space-y-2">
-                  {category.items.map((item, index) => {
-                    const isOpen = openId === item.id;
-                    const num = String(index + 1).padStart(2, '0');
-                    return (
-                      <div
-                        key={item.id}
-                        className="rounded-2xl bg-gradient-to-br from-[#FAF6EF] to-[#EADCC8]/35 border border-[#D8AE88]/65 overflow-hidden transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => toggleItem(item.id)}
-                          aria-expanded={isOpen}
-                          className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className="text-[11px] font-bold tabular-nums text-[#B4654A] shrink-0">
-                              {num}
-                            </span>
-                            <span className="font-serif text-base sm:text-lg font-semibold text-[#5E3B2E] leading-snug">
-                              {item.question}
-                            </span>
-                          </div>
-                          <ChevronDown
-                            className={`w-4 h-4 text-[#B4654A] shrink-0 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: 'auto' }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.24, ease: 'easeOut' }}
-                              className="overflow-hidden"
-                            >
-                              <div className="px-4 sm:px-5 pb-4 pt-0.5 pl-11 sm:pl-12 border-t border-[#D8AE88]/35">
-                                <p className="pt-2.5 text-xs sm:text-sm text-[#5E3B2E]/85 leading-relaxed text-justify">
-                                  {item.answer}
-                                </p>
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
-                </div>
+                {tabs.map((tab) => {
+                  const isSelected = activeCategory === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveCategory(tab.id)}
+                      className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 cursor-pointer ${
+                        isSelected
+                          ? 'text-cream'
+                          : 'bg-white/70 text-cocoa ring-1 ring-line hover:ring-clay/40'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="faq-tab"
+                          className="absolute inset-0 rounded-full bg-cocoa"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative">
+                        {tab.label}{' '}
+                        <span className={isSelected ? 'text-gold' : 'text-taupe/60'}>
+                          {tab.count}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            );
-          })}
+            </Reveal>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4, ease: EASE }}
+                className="mt-6 space-y-8"
+              >
+                {visibleCategories.map((category) => {
+                  const Icon = category.icon;
+                  return (
+                    <div key={category.id}>
+                      <div className="mb-4 flex items-center gap-3">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-clay ring-1 ring-line">
+                          <Icon className="h-[18px] w-[18px] stroke-[1.6]" />
+                        </span>
+                        <h3 className="font-serif text-2xl font-medium text-cocoa sm:text-3xl">
+                          {category.title}
+                        </h3>
+                      </div>
+
+                      <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+                        {category.items.map((item, index) => {
+                          const isOpen = openId === item.id;
+                          const num = String(index + 1).padStart(2, '0');
+                          const panelId = `faq-panel-${item.id}`;
+                          return (
+                            <div
+                              key={item.id}
+                              className={`overflow-hidden rounded-[22px] border transition-all duration-500 ${
+                                isOpen
+                                  ? 'border-clay/30 bg-white shadow-[0_24px_50px_-30px_rgba(84,39,19,0.4)]'
+                                  : 'border-line bg-white/60 hover:bg-white'
+                              }`}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => toggleItem(item.id)}
+                                aria-expanded={isOpen}
+                                aria-controls={panelId}
+                                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left cursor-pointer sm:px-7"
+                              >
+                                <span className="flex min-w-0 items-baseline gap-4">
+                                  <span className="shrink-0 font-serif text-sm italic tabular-nums text-clay">
+                                    {num}
+                                  </span>
+                                  <span className="font-serif text-lg font-medium leading-snug text-cocoa sm:text-xl">
+                                    {item.question}
+                                  </span>
+                                </span>
+                                <span
+                                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-500 ${
+                                    isOpen ? 'rotate-180 bg-clay text-cream' : 'bg-sand text-cocoa'
+                                  }`}
+                                >
+                                  <Plus
+                                    className={`h-4 w-4 transition-transform duration-500 ${
+                                      isOpen ? 'rotate-45' : ''
+                                    }`}
+                                  />
+                                </span>
+                              </button>
+
+                              <AnimatePresence initial={false}>
+                                {isOpen && (
+                                  <motion.div
+                                    id={panelId}
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: 'auto', opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.45, ease: EASE }}
+                                    className="overflow-hidden"
+                                  >
+                                    <p className="px-5 pb-6 pl-[3.25rem] text-[15px] leading-relaxed text-taupe sm:px-7 sm:pl-[4.1rem]">
+                                      {item.answer}
+                                    </p>
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Still have a question */}
+          <Reveal className="mt-10">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-[28px] bg-cocoa px-6 py-6 text-cream sm:flex-row sm:items-center sm:px-8">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
+                  <MessageCircleQuestion className="h-6 w-6" />
+                </span>
+                <p className="font-serif text-2xl leading-snug">
+                  Still have a question? No question is too small.
+                </p>
+              </div>
+              <a href="#contact" className={buttonClass('light', 'md')}>
+                Ask Dr. Harshitha
+                <ButtonArrow />
+              </a>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
