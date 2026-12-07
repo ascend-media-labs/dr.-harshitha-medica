@@ -141,31 +141,32 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
   return (
     <section
       id="contact"
-      className="py-4 sm:py-5 lg:py-6 min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-78px)] flex flex-col justify-center bg-[#FDFBF2]"
+      className="py-2.5 sm:py-3 lg:py-4 bg-[#FDFBF2]"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="mb-2.5 sm:mb-3">
-          <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
-            Appointments &amp; Contact
-          </p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
+        <div className="mb-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-1.5">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
+            <span>Appointments &amp; Contact</span>
+          </div>
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[1.9rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
             Plan Your Consultation
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
+          <p className="mt-1 text-xs sm:text-sm text-[#6E4B3A] leading-snug lg:whitespace-nowrap">
             Prepare your consultation details below or reach the clinic desk directly during
             consultation hours.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 items-stretch">
           {/* Left Column: Clinic Contact Placeholders & Map Placeholder */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#542713]/12 space-y-3.5">
-              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#542713]">
+          <div className="md:col-span-5 flex flex-col gap-3">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#542713]/12 space-y-2.5">
+              <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542713]">
                 Clinic Information
               </h3>
 
-              <div className="space-y-3 text-xs sm:text-sm">
+              <div className="space-y-2 text-xs sm:text-[13px]">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#542713] shrink-0 mt-0.5" />
                   <div>
@@ -207,8 +208,8 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
             </div>
 
             {/* Google Maps Placeholder Card */}
-            <div className="rounded-xl overflow-hidden bg-white border border-[#542713]/12">
-              <div className="relative h-40 sm:h-44 bg-[#F7F2E4] flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+            <div className="rounded-xl overflow-hidden bg-white border border-[#542713]/12 flex-1 flex flex-col">
+              <div className="relative h-28 sm:h-32 md:flex-1 min-h-[115px] bg-[#F7F2E4] flex flex-col items-center justify-center p-3 text-center overflow-hidden">
                 {/* Subtle architectural street grid lines */}
                 <svg
                   aria-hidden="true"
@@ -247,7 +248,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
 
           {/* Right Column: Frontend-Validated Appointment Inquiry Form */}
           <div className="md:col-span-7">
-            <div className="p-4 sm:p-5 lg:p-6 rounded-xl bg-white border border-[#542713]/12">
+            <div className="p-3.5 sm:p-4 lg:p-5 rounded-xl bg-white border border-[#542713]/12">
               {submittedSummary ? (
                 <div className="space-y-6" aria-live="polite">
                   <div className="flex items-start gap-3 p-4 rounded-lg bg-[#F7F2E4] border border-[#542713]/15">
@@ -345,21 +346,21 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-[#542713]">
+                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542713]">
                       Appointment Inquiry Form
                     </h3>
-                    <p className="text-xs text-[#6E4B3A] mt-0.5">
+                    <p className="text-[11px] text-[#6E4B3A] mt-0.5">
                       Fields marked with * are validated before preparing your inquiry summary.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label
                         htmlFor="patient-name"
-                        className="block text-sm font-medium text-[#542713] mb-1.5"
+                        className="block text-xs font-medium text-[#542713] mb-1"
                       >
                         Patient Name *
                       </label>
@@ -375,7 +376,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                         }}
                         placeholder="Enter full name"
                         aria-invalid={Boolean(errors.name)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none"
                       />
                       {errors.name && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8C2D19]">
@@ -388,7 +389,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     <div>
                       <label
                         htmlFor="patient-phone"
-                        className="block text-sm font-medium text-[#542713] mb-1.5"
+                        className="block text-xs font-medium text-[#542713] mb-1"
                       >
                         Phone Number *
                       </label>
@@ -404,10 +405,10 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                         }}
                         placeholder="+91 98765 43210"
                         aria-invalid={Boolean(errors.phone)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none tabular-nums"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none tabular-nums"
                       />
                       {errors.phone && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8C2D19]">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.phone}</span>
                         </p>
@@ -415,11 +416,11 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label
                         htmlFor="patient-email"
-                        className="block text-sm font-medium text-[#542713] mb-1.5"
+                        className="block text-xs font-medium text-[#542713] mb-1"
                       >
                         Email Address *
                       </label>
@@ -435,10 +436,10 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                         }}
                         placeholder="you@example.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none"
                       />
                       {errors.email && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8C2D19]">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.email}</span>
                         </p>
@@ -448,7 +449,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     <div>
                       <label
                         htmlFor="appointment-date"
-                        className="block text-sm font-medium text-[#542713] mb-1.5"
+                        className="block text-xs font-medium text-[#542713] mb-1"
                       >
                         Appointment Date *
                       </label>
@@ -463,10 +464,10 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                           if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
                         }}
                         aria-invalid={Boolean(errors.date)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] focus:border-[#542713] focus:bg-white focus:outline-none tabular-nums"
+                        className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] focus:border-[#542713] focus:bg-white focus:outline-none tabular-nums"
                       />
                       {errors.date && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8C2D19]">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.date}</span>
                         </p>
@@ -477,7 +478,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                   <div>
                     <label
                       htmlFor="preferred-consultation"
-                      className="block text-sm font-medium text-[#542713] mb-1.5"
+                      className="block text-xs font-medium text-[#542713] mb-1"
                     >
                       Preferred Consultation *
                     </label>
@@ -491,7 +492,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                           setErrors((prev) => ({ ...prev, consultation: undefined }));
                         }
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] focus:border-[#542713] focus:bg-white focus:outline-none"
+                      className="w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] focus:border-[#542713] focus:bg-white focus:outline-none"
                     >
                       {CLINIC_SERVICES.map((service) => (
                         <option key={service.id} value={service.title}>
@@ -501,7 +502,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                       <option value="General Clinic Inquiry">General Clinic Inquiry</option>
                     </select>
                     {errors.consultation && (
-                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#8C2D19]">
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-[#8C2D19]">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>{errors.consultation}</span>
                       </p>
@@ -511,31 +512,31 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                   <div>
                     <label
                       htmlFor="patient-message"
-                      className="block text-sm font-medium text-[#542713] mb-1.5"
+                      className="block text-xs font-medium text-[#542713] mb-1"
                     >
                       Message
                     </label>
                     <textarea
                       id="patient-message"
                       name="message"
-                      rows={3}
+                      rows={2}
                       value={values.message}
                       onChange={(e) =>
                         setValues((prev) => ({ ...prev, message: e.target.value }))
                       }
                       placeholder="Share preferred time window or brief reason for consultation (optional)"
-                      className="w-full px-3.5 py-2 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none resize-y"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#542713]/25 bg-[#FDFBF2]/50 text-xs sm:text-sm text-[#542713] placeholder:text-[#6E4B3A]/60 focus:border-[#542713] focus:bg-white focus:outline-none resize-y"
                     />
                   </div>
 
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="pt-0.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center min-h-[46px] px-7 py-3 rounded-lg bg-[#542713] text-[#FDFBF2] text-sm font-medium hover:bg-[#3B1A0B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center min-h-[40px] px-6 py-2 rounded-full bg-[#542713] text-[#FDFBF2] text-xs sm:text-sm font-medium hover:bg-[#3B1A0B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Book Appointment
                     </button>
-                    <p className="text-xs text-[#6E4B3A]">
+                    <p className="text-[11px] text-[#6E4B3A]">
                       Static frontend inquiry validation · Call clinic desk for slot confirmation.
                     </p>
                   </div>

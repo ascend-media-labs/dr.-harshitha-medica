@@ -1,218 +1,196 @@
+import { ArrowRight, HeartPulse } from 'lucide-react';
 import {
-  ArrowRight,
-  Baby,
-  Calendar,
-  CalendarHeart,
-  CheckCircle2,
-  Flower2,
-  HeartPulse,
-  Microscope,
-  ShieldCheck,
-  Sparkles,
-  Stethoscope,
-  Sun,
-} from 'lucide-react';
-import { CLINIC_SERVICES, type ServiceItem } from '../data/clinicData';
+  CLINIC_SERVICES,
+  SERVICE_CATEGORIES,
+  type ServiceCategoryId,
+  type ServiceItem,
+} from '../data/clinicData';
+import { CategoryHeaderIcon, ServiceLineIcon } from './ServiceIcons';
 
 interface ServicesSectionProps {
   onSelectServiceDetail: (service: ServiceItem) => void;
+  onBookService?: (serviceTitle: string) => void;
 }
 
-function renderServiceIcon(iconName: ServiceItem['iconName']) {
-  const iconClass = 'w-5 h-5 stroke-[1.6] text-[#542713]';
-  switch (iconName) {
-    case 'stethoscope':
-      return <Stethoscope className={iconClass} />;
-    case 'shield-check':
-      return <ShieldCheck className={iconClass} />;
-    case 'calendar-heart':
-      return <CalendarHeart className={iconClass} />;
-    case 'sparkles':
-      return <Sparkles className={iconClass} />;
-    case 'baby':
-      return <Baby className={iconClass} />;
-    case 'microscope':
-      return <Microscope className={iconClass} />;
-    case 'heart-pulse':
-      return <HeartPulse className={iconClass} />;
-    case 'sun':
-      return <Sun className={iconClass} />;
-    case 'flower-2':
-      return <Flower2 className={iconClass} />;
-  }
-}
+const CATEGORY_IMAGES: Record<
+  ServiceCategoryId,
+  { src: string; alt: string }
+> = {
+  'periods-pain-hormones': {
+    src: '/src/assets/images/service_menstrual_health.jpg',
+    alt: 'Doctor discussing menstrual and hormonal care calmly with a patient',
+  },
+  'pregnancy-care': {
+    src: '/src/assets/images/service_pregnancy_care.jpg',
+    alt: 'Expectant mother smiling during a reassuring antenatal consultation',
+  },
+  'minimally-invasive-surgery': {
+    src: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    alt: 'Modern minimally invasive laparoscopic surgical suite',
+  },
+  'wellness-prevention': {
+    src: '/src/assets/images/service_preventive_healthcare.jpg',
+    alt: 'Physician reviewing preventive wellness and screening plans with a patient',
+  },
+};
 
 export default function ServicesSection({
   onSelectServiceDetail,
+  onBookService,
 }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="py-2.5 sm:py-3 lg:py-4 bg-[#FFFFFF] border-b border-[#542713]/10"
+      className="py-5 sm:py-6 lg:py-8 bg-[#FAF6EF] border-b border-[#D8AE88]/40"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Single-Line Section Heading & Subheading */}
-        <div className="mb-3 sm:mb-4">
-          <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
-            Our Services
-          </p>
-          <h2 className="font-serif text-[clamp(1.25rem,2.1vw,2.15rem)] font-semibold text-[#542713] leading-tight lg:whitespace-nowrap">
-            Comprehensive Care Across Every Stage of Women&apos;s Health
+        {/* Left-Aligned Section Header */}
+        <div className="mb-5 sm:mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
+            <span>Our Services</span>
+          </div>
+
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#5E3B2E] leading-tight sm:whitespace-nowrap">
+            Comprehensive Women&apos;s Healthcare.
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
-            From preventive check-ups and menstrual care to pregnancy support and laparoscopic
-            surgery, each consultation is tailored to you.
+
+          <p className="mt-1.5 text-xs sm:text-sm text-[#5E3B2E]/80 leading-relaxed lg:whitespace-nowrap">
+            From periods to pregnancy, surgery to wellness &mdash; get expert, compassionate
+            care at every stage of your journey.
           </p>
         </div>
 
-        {/* 9 Clinical Services — Alternating Side-by-Side Editorial Rows */}
-        <div className="space-y-4 lg:space-y-5">
-          {CLINIC_SERVICES.map((service, index) => {
-            const serviceNumber = String(index + 1).padStart(2, '0');
-            const isReversed = index % 2 === 1;
+        {/* 2x2 Category Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
+          {SERVICE_CATEGORIES.map((category) => {
+            const categoryServices = CLINIC_SERVICES.filter(
+              (s) => s.categoryId === category.id
+            );
+            const catImage = CATEGORY_IMAGES[category.id];
+            const primaryService = categoryServices[0];
 
             return (
               <article
-                key={service.id}
-                onClick={() => onSelectServiceDetail(service)}
-                className="relative grid grid-cols-1 md:grid-cols-2 items-stretch rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFFDF8] via-[#FCF7EC] to-[#F6ECDB] border border-[#C9B393]/70 shadow-[0_8px_28px_rgba(84,39,19,0.07)] hover:shadow-[0_16px_38px_rgba(84,39,19,0.13)] hover:border-[#C9A96E] transition-all duration-300 group cursor-pointer"
+                key={category.id}
+                className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#D8AE88]/65 shadow-[0_8px_28px_rgba(94,59,46,0.06)] hover:shadow-[0_14px_36px_rgba(94,59,46,0.11)] transition-shadow duration-300"
               >
-                {/* Equal-Size Image Column with Curved Gold Seam */}
-                <div
-                  className={`relative h-[220px] sm:h-[260px] md:h-auto md:min-h-[275px] overflow-hidden bg-[#F7F2E4] ${
-                    isReversed ? 'md:order-2' : 'md:order-1'
-                  }`}
-                >
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full md:absolute md:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#241007]/30 via-transparent to-transparent"
-                  />
-
-                  {/* Curved Gold & Cream Seam Divider (Desktop) */}
-                  <svg
-                    viewBox="0 0 40 300"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className={`hidden md:block pointer-events-none absolute top-0 bottom-0 h-full w-9 z-10 ${
-                      isReversed ? 'left-[-1px] -scale-x-100' : 'right-[-1px]'
-                    }`}
-                  >
-                    <path
-                      d="M0,0 C28,75 28,225 0,300 L40,300 L40,0 Z"
-                      fill="#FCF7EC"
+                {/* Top Category Banner with Blended Right-Side Image */}
+                <div className="relative bg-gradient-to-r from-[#EADCC8]/75 via-[#FAF6EF] to-[#FAF6EF] border-b border-[#D8AE88]/45 min-h-[145px] sm:min-h-[160px] flex items-center overflow-hidden">
+                  {/* Right-Side Blended Photo */}
+                  <div className="hidden sm:block absolute inset-y-0 right-0 w-[46%] pointer-events-none">
+                    <img
+                      src={catImage.src}
+                      alt={catImage.alt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center"
                     />
-                    <path
-                      d="M0,0 C28,75 28,225 0,300"
-                      fill="none"
-                      stroke="#C9A96E"
-                      strokeWidth="3.5"
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#FAF6EF] via-[#FAF6EF]/60 to-transparent"
                     />
-                  </svg>
+                  </div>
 
-                  {/* Top Numbered Pill */}
-                  <span
-                    className={`absolute top-3.5 ${
-                      isReversed ? 'right-3.5' : 'left-3.5'
-                    } z-20 px-3 py-1 rounded-full bg-[#FDFBF2]/95 backdrop-blur-md border border-[#C9B393]/60 text-[11px] font-bold tabular-nums text-[#3B1A0B] shadow-sm`}
-                  >
-                    {serviceNumber}
-                  </span>
-
-                  {/* Floating Icon Medallion */}
-                  <div
-                    className={`absolute bottom-3.5 ${
-                      isReversed ? 'right-3.5' : 'left-3.5'
-                    } z-20 w-10 h-10 rounded-xl bg-[#FDFBF2]/95 backdrop-blur-md border border-[#C9B393]/60 flex items-center justify-center shadow-[0_4px_12px_rgba(84,39,19,0.14)] group-hover:scale-105 transition-transform duration-300`}
-                  >
-                    {renderServiceIcon(service.iconName)}
+                  {/* Left Title & Intro */}
+                  <div className="relative z-10 p-4 sm:p-5 lg:p-6 sm:max-w-[64%]">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-12 h-12 rounded-full bg-[#EADCC8] border border-[#D8AE88]/80 flex items-center justify-center shrink-0 shadow-xs">
+                        <CategoryHeaderIcon categoryId={category.id} />
+                      </div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#5E3B2E] leading-tight">
+                        {category.number}. {category.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-[#5E3B2E]/85 leading-relaxed text-justify">
+                      {category.intro}
+                    </p>
                   </div>
                 </div>
 
-                {/* Equal-Size Text Column */}
-                <div
-                  className={`relative p-5 sm:p-6 lg:p-8 flex flex-col justify-center overflow-hidden bg-[#FCF7EC] ${
-                    isReversed ? 'md:order-1' : 'md:order-2'
-                  }`}
-                >
-                  {/* Delicate Botanical Leaf Accent */}
-                  <svg
-                    viewBox="0 0 120 90"
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute top-0 ${
-                      isReversed ? 'left-0 -scale-x-100' : 'right-0'
-                    } w-24 h-20 text-[#C9B393]/55`}
-                    fill="none"
-                  >
-                    <path
-                      d="M118 4C92 14 70 30 52 54M88 18C86 8 92 2 102 2C98 10 94 16 88 18ZM72 30C66 20 70 10 80 8C80 18 77 25 72 30ZM94 28C104 24 114 28 116 36C106 38 99 35 94 28ZM62 42C52 38 44 42 42 50C52 52 58 49 62 42ZM78 44C88 42 96 47 98 55C88 56 82 52 78 44Z"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                  <div className="relative z-10 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#8E4E34] mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#EFE0C9]/80 border border-[#C9B393]/50 text-[#3B1A0B]">
-                      Service {serviceNumber}
-                    </span>
-                    <span aria-hidden="true" className="text-[#C9B393]">
-                      |
-                    </span>
-                    <span>Clinical Care</span>
-                  </div>
-
-                  <h3 className="relative z-10 font-serif text-[clamp(1.2rem,1.65vw,1.65rem)] font-bold text-[#3B1A0B] leading-snug mb-1.5 lg:whitespace-nowrap">
-                    {service.title}
-                  </h3>
-
-                  {/* Short Gold Accent Underline */}
-                  <div
-                    aria-hidden="true"
-                    className="w-14 h-[2px] bg-gradient-to-r from-[#C9A96E] to-[#E5D3B3] mb-3"
-                  />
-
-                  <p className="relative z-10 text-xs sm:text-sm text-[#542713]/85 leading-relaxed mb-3">
-                    {service.overview}
-                  </p>
-
-                  <ul className="relative z-10 space-y-1.5 mb-4 text-xs text-[#542713]/90">
-                    {service.whatToExpect.slice(0, 2).map((point) => (
-                      <li key={point} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8E4E34] shrink-0 mt-0.5" />
-                        <span>{point}</span>
-                      </li>
+                {/* Body: 2-Column Service Items with Complete Descriptions */}
+                <div className="flex-1 p-4 sm:p-5 lg:p-6 bg-[#FAF6EF]/45">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+                    {categoryServices.map((service) => (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => onSelectServiceDetail(service)}
+                        className="flex items-start gap-3 text-left group cursor-pointer rounded-xl p-1.5 -m-1.5 hover:bg-[#EADCC8]/35 transition-colors"
+                      >
+                        <div className="w-9 h-9 rounded-full bg-[#EADCC8]/75 border border-[#D8AE88]/70 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#EADCC8] transition-colors">
+                          <ServiceLineIcon serviceId={service.id} />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[13px] font-semibold text-[#5E3B2E] group-hover:text-[#B4654A] leading-snug transition-colors text-left">
+                            {service.title}
+                          </p>
+                          <p className="mt-0.5 text-[11.5px] text-[#5E3B2E]/80 leading-snug text-justify">
+                            {service.shortDescription}
+                          </p>
+                        </div>
+                      </button>
                     ))}
-                  </ul>
+                  </div>
+                </div>
 
-                  <div className="relative z-10 pt-3 border-t border-[#C9B393]/45 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6E4B3A]">
-                      <Calendar className="w-3.5 h-3.5 text-[#8E4E34]" />
-                      <span>Private Consultation Available</span>
-                    </span>
-
+                {/* Card Footer Buttons */}
+                <div className="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-2 bg-[#FAF6EF]/45 flex flex-wrap items-center gap-3">
+                  {primaryService && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectServiceDetail(service);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#3B1A0B] border border-[#C9A96E]/65 text-[#FDFBF2] text-xs font-semibold shadow-sm group-hover:bg-[#542713] transition-colors duration-200 cursor-pointer"
+                      onClick={() => onSelectServiceDetail(primaryService)}
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs font-semibold shadow-sm hover:bg-[#9E533A] transition-colors cursor-pointer"
                     >
                       <span>Learn More</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
-                  </div>
+                  )}
+
+                  {onBookService ? (
+                    <button
+                      type="button"
+                      onClick={() => onBookService(primaryService?.title ?? category.title)}
+                      className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#B4654A]/60 text-[#5E3B2E] text-xs font-semibold hover:bg-[#EADCC8]/50 transition-colors cursor-pointer"
+                    >
+                      Book an Appointment
+                    </button>
+                  ) : (
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#B4654A]/60 text-[#5E3B2E] text-xs font-semibold hover:bg-[#EADCC8]/50 transition-colors"
+                    >
+                      Book an Appointment
+                    </a>
+                  )}
                 </div>
               </article>
             );
           })}
+        </div>
+
+        {/* Bottom Priority CTA Banner */}
+        <div className="mt-6 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 bg-gradient-to-r from-[#EADCC8]/85 via-[#FAF6EF] to-[#EADCC8]/75 border border-[#D8AE88]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-[#FAF6EF] border border-[#D8AE88] flex items-center justify-center shrink-0">
+              <HeartPulse className="w-5 h-5 text-[#B4654A]" />
+            </div>
+            <div>
+              <h3 className="font-serif italic text-xl sm:text-2xl font-semibold text-[#5E3B2E] leading-tight">
+                Your Health. Our Priority.
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5E3B2E]/80 mt-0.5 text-justify">
+                Personalised, compassionate care &mdash; because every woman deserves the best.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#9E533A] transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>Book an Appointment</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

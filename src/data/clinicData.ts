@@ -16,22 +16,37 @@ export interface SpecialityItem {
   highlights: string[];
 }
 
+export type ServiceCategoryId =
+  | 'periods-pain-hormones'
+  | 'pregnancy-care'
+  | 'minimally-invasive-surgery'
+  | 'wellness-prevention';
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  number: string;
+  title: string;
+  intro: string;
+}
+
 export interface ServiceItem {
   id: string;
+  categoryId: ServiceCategoryId;
+  categoryLabel: string;
   title: string;
   shortDescription: string;
   image: string;
   imageAlt: string;
   iconName:
-    | 'stethoscope'
-    | 'shield-check'
-    | 'calendar-heart'
-    | 'sparkles'
-    | 'baby'
-    | 'microscope'
-    | 'heart-pulse'
-    | 'sun'
-    | 'flower-2';
+  | 'stethoscope'
+  | 'shield-check'
+  | 'calendar-heart'
+  | 'sparkles'
+  | 'baby'
+  | 'microscope'
+  | 'heart-pulse'
+  | 'sun'
+  | 'flower-2';
   overview: string;
   whatToExpect: string[];
 }
@@ -72,12 +87,12 @@ export interface WhyChooseItem {
   title: string;
   description: string;
   iconName:
-    | 'heart-handshake'
-    | 'clipboard-list'
-    | 'flower'
-    | 'activity'
-    | 'armchair'
-    | 'message-circle-heart';
+  | 'heart-handshake'
+  | 'clipboard-list'
+  | 'flower'
+  | 'activity'
+  | 'armchair'
+  | 'message-circle-heart';
 }
 
 export const LOGO_PATH = '/assets/Dr._Harshitha_Medical_Logo_5eeff980.png';
@@ -107,38 +122,103 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export const DOCTOR_PROFILE = {
-  name: 'Dr. Harshitha',
-  specialty: 'Gynaecologist & Laparoscopic Surgeon',
+  name: 'Dr. P. Harshitha',
+  specialty: 'OBGYN & Laparoscopic Surgeon · MBBS, MS (OBG), FMAS',
   portraitImage: '/src/assets/images/doctor_portrait_editorial_1796454545592.jpg',
-  portraitAlt:
-    'Doctor portrait placeholder representing a specialist female gynaecologist in a modern clinic consultation room',
+  portraitAlt: 'Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon in Hyderabad',
   portraitPlaceholderNote:
-    'Portrait placeholder — ready to be replaced with Dr. Harshitha’s verified studio photograph.',
+    'Dr. P. Harshitha · Senior Registrar, KIMS Cuddles, Kondapur, Hyderabad.',
   introduction:
-    'Dr. Harshitha is a dedicated Gynaecologist and Laparoscopic Surgeon committed to providing respectful, clear, and individualized care for women across all stages of life.',
+    'From ranking in the top 3 in her MBBS university finals at Dr. D. Y. Patil Medical College, Pune, to completing her MS in Obstetrics & Gynaecology and earning her Fellowship in Minimal Access Surgery (FMAS), Dr. P. Harshitha’s medical journey has been guided by clinical rigour and deep empathy for women.',
   gynaecologyExpertise:
-    'Her gynaecological practice encompasses routine preventive screenings, menstrual health evaluation, hormonal and PCOS/PCOD care, antenatal guidance, uterine health consultations, and menopause support—always prioritizing clear communication so patients understand every option available to them.',
+    'She went on to achieve All India 2nd rank in the ICOG endoscopy course, complete a Fellowship in Gynaecological Endoscopy at Lifeline Hospital in Adoor, Kerala, and train in laparoscopic, hysteroscopic, and robotic gynaecological surgery at Apollo Hospitals, Jubilee Hills.',
   laparoscopicExpertise:
-    'In laparoscopic surgery, she focuses on minimally invasive diagnostic and therapeutic approaches designed around patient safety, careful pre-operative planning, and attentive post-operative follow-up.',
+    'Currently serving as Senior Registrar at KIMS Cuddles, Kondapur, she brings together evidence-based medicine—choosing medical management first wherever effective—and minimally invasive keyhole surgery when clinically needed.',
   carePhilosophy:
-    'Every consultation is structured around unhurried listening, privacy, and evidence-based medical guidance without unnecessary interventions.',
+    'Every consultation is built around unhurried listening, honest explanations in plain language, and respectful care across every stage of womanhood.',
   editableCredentials: [
     {
       label: 'Qualifications',
-      value: '[Insert Verified Medical Degrees — e.g., MBBS, MS / DNB (OBG)]',
+      value: 'MBBS, MS (OBG), FMAS (AMASI, 2024)',
     },
     {
       label: 'Medical Registration',
-      value: '[Insert State / National Medical Council Registration Number]',
+      value: 'Telangana State Medical Council: TSMC/FMR/32523',
     },
     {
-      label: 'Primary Practice Focus',
-      value: 'Gynaecology & Minimally Invasive Laparoscopic Surgery',
+      label: 'Memberships & Current Role',
+      value: 'Senior Registrar, KIMS Cuddles, Kondapur · FOGSI & IAGE',
     },
     {
       label: 'Languages Spoken',
-      value: '[Insert Consultation Languages]',
+      value: 'English, Telugu, Hindi, Marathi',
     },
+  ],
+  qualifications: [
+    {
+      title: 'MBBS',
+      institution:
+        'Dr. D. Y. Patil Medical College, Hospital & Research Centre, Pune',
+      period: '2014–2019',
+      highlight: 'Top 3 rank in university finals',
+    },
+    {
+      title: 'MS, Obstetrics & Gynaecology',
+      institution:
+        'Dr. D. Y. Patil Medical College, Hospital & Research Centre, Pune',
+      period: '2020–2023',
+      highlight: 'Postgraduate specialisation in women’s health & obstetrics',
+    },
+    {
+      title: 'FMAS (Fellowship in Minimal Access Surgery)',
+      institution: 'Association of Minimal Access Surgeons of India (AMASI)',
+      period: '2024',
+      highlight: 'Advanced minimally invasive surgical credential',
+    },
+  ],
+  specialistTraining: [
+    'Fellowship in Gynaecological Endoscopy — Lifeline Hospital, Adoor, Kerala',
+    'Registrar, Apollo Hospitals, Jubilee Hills — laparoscopic, hysteroscopic and robotic gynaecological surgery (2024)',
+    'ICOG endoscopy course (academic wing of FOGSI) — All India 2nd rank (2025)',
+    'Advanced Life Support in Obstetrics (ALSO) — American Academy of Family Physicians (2023)',
+    'Certified in obstetric and gynaecological ultrasound basics',
+  ],
+  experienceTimeline: [
+    {
+      role: 'Senior Registrar',
+      hospital: 'KIMS Cuddles, Kondapur, Hyderabad',
+      period: 'May 2025 – Present',
+    },
+    {
+      role: 'Fellow in Gynaecological Endoscopy',
+      hospital: 'Lifeline Hospital, Adoor, Kerala',
+      period: '2025',
+    },
+    {
+      role: 'Registrar (Laparoscopic, Hysteroscopic & Robotic Surgery)',
+      hospital: 'Apollo Hospitals, Jubilee Hills, Hyderabad',
+      period: '2024',
+    },
+    {
+      role: 'Registrar',
+      hospital: 'V. N. Desai Hospital, Mumbai',
+      period: '2022–2023',
+    },
+    {
+      role: 'Medical Intern',
+      hospital: 'Bombay Hospital, Mumbai',
+      period: '2018–2019',
+    },
+  ],
+  memberships: [
+    'Member, Federation of Obstetric and Gynaecological Societies of India (FOGSI)',
+    'Lifetime Member, Indian Association of Gynaecological Endoscopists (IAGE)',
+  ],
+  researchAndPresentations: [
+    'Published research on endometriosis, chronic pelvic pain, PCOS in pregnancy, abnormal uterine bleeding in perimenopausal women, and infection in preterm labour',
+    'Video presentation on safe ureterolysis techniques — APAGE 2024',
+    'Case presentation on robotic removal of a fibroid — ICOG Conference, Ahmedabad 2024',
+    'Paper and poster presentations at Pune and Maharashtra gynaecology society meetings (2022)',
   ],
 };
 
@@ -176,69 +256,52 @@ export const PRODUCT_SLOT_TEMPLATES: ProductSlotTemplate[] = [
   },
 ];
 
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  {
+    id: 'periods-pain-hormones',
+    number: '01',
+    title: 'Periods, Pain and Hormones',
+    intro:
+      'Irregular, heavy or painful periods are common, but you don’t have to simply live with them. Most have a cause that can be found and treated gently.',
+  },
+  {
+    id: 'pregnancy-care',
+    number: '02',
+    title: 'Pregnancy Care',
+    intro:
+      'From planning a pregnancy to the weeks after birth, calm and steady care through all nine months, with every step explained.',
+  },
+  {
+    id: 'minimally-invasive-surgery',
+    number: '03',
+    title: 'Minimally Invasive Gynaecological Surgery',
+    intro:
+      'Keyhole surgery means smaller cuts, less pain and, for most women, a quicker return to normal life than open surgery. Dr. Harshitha will always discuss whether surgery is truly needed before recommending it.',
+  },
+  {
+    id: 'wellness-prevention',
+    number: '04',
+    title: "Women's Wellness and Prevention",
+    intro:
+      'Small regular checks can catch problems early, often before you notice any symptoms.',
+  },
+];
+
 export const CLINIC_SERVICES: ServiceItem[] = [
+  // 01. Periods, Pain and Hormones (6 services)
   {
-    id: 'general-gynaecology',
-    title: 'General Gynaecology Consultation',
+    id: 'pcos-pcod-care',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'PCOS / PCOD Care',
     shortDescription:
-      'Comprehensive evaluation and compassionate guidance for everyday gynaecological concerns, discomfort, and routine check-ups.',
-    image: '/src/assets/images/service_general_gynaecology.jpg',
-    imageAlt:
-      'Female gynaecologist consulting attentively with a patient in a calm, sunlit private clinic room',
-    iconName: 'stethoscope',
-    overview:
-      'A private, unhurried consultation addressing symptoms, medical history, and preventive needs tailored to your age and life stage.',
-    whatToExpect: [
-      'Detailed discussion of symptoms and personal health history',
-      'Clear explanation of any recommended clinical examinations or investigations',
-      'Individualized care plan with time for all questions',
-    ],
-  },
-  {
-    id: 'preventive-healthcare',
-    title: 'Women’s Preventive Healthcare',
-    shortDescription:
-      'Proactive annual wellness screenings and early health guidance designed to support long-term gynaecological well-being.',
-    image: '/src/assets/images/service_preventive_healthcare.jpg',
-    imageAlt:
-      'Physician reviewing a preventive health screening schedule on a tablet with a relaxed patient',
-    iconName: 'shield-check',
-    overview:
-      'Preventive visits focus on early awareness, age-appropriate screening schedules, and maintaining baseline reproductive and general health.',
-    whatToExpect: [
-      'Age-appropriate cervical and breast health screening guidance',
-      'Review of lifestyle, nutrition, and preventive milestones',
-      'Structured annual follow-up planning',
-    ],
-  },
-  {
-    id: 'menstrual-health',
-    title: 'Menstrual Health Management',
-    shortDescription:
-      'Thorough assessment and supportive care for irregular cycles, painful periods, or heavy menstrual bleeding.',
-    image: '/src/assets/images/service_menstrual_health.jpg',
-    imageAlt:
-      'Doctor explaining menstrual cycle health notes with a patient in a warm, sunlit consultation room',
-    iconName: 'calendar-heart',
-    overview:
-      'Menstrual changes can reflect underlying hormonal, uterine, or lifestyle factors. Evaluation focuses on identifying causes calmly and accurately.',
-    whatToExpect: [
-      'Cycle pattern review and symptom mapping',
-      'Targeted ultrasound or laboratory assessment when clinically indicated',
-      'Practical, step-by-step management options explained clearly',
-    ],
-  },
-  {
-    id: 'pcos-pcod',
-    title: 'PCOS / PCOD Consultation',
-    shortDescription:
-      'Balanced, evidence-based guidance for managing polycystic ovarian patterns, cycle regularity, and metabolic health.',
+      'Managing irregular periods, acne and weight changes with a plan that fits your life.',
     image: '/src/assets/images/service_pcos_pcod.jpg',
     imageAlt:
       'Female doctor discussing holistic PCOS and metabolic wellness care with a smiling patient',
     iconName: 'sparkles',
     overview:
-      'PCOS and PCOD affect women differently across adolescence and adulthood. Consultations focus on individualized symptom management and long-term well-being.',
+      'Managing irregular periods, acne and weight changes with a plan that fits your life. Consultations focus on individualized symptom management, cycle regularity, and sustainable long-term well-being.',
     whatToExpect: [
       'Careful review of hormonal, cycle, and metabolic indicators',
       'Sustainable nutrition and daily habit counseling alongside medical care',
@@ -246,88 +309,484 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'pregnancy-care',
-    title: 'Pregnancy Care',
+    id: 'fibroids-cysts-menstrual-disorders',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'Fibroids, Cysts and Menstrual Disorders',
     shortDescription:
-      'Attentive antenatal guidance, routine monitoring, and reassuring medical support throughout every trimester.',
-    image: '/src/assets/images/service_pregnancy_care.jpg',
-    imageAlt:
-      'Expectant mother smiling during a reassuring antenatal consultation with her obstetrician',
-    iconName: 'baby',
-    overview:
-      'Supportive prenatal consultations centered on maternal comfort, fetal monitoring milestones, and informed preparation for childbirth.',
-    whatToExpect: [
-      'Trimester-by-trimester check-ups and wellness tracking',
-      'Review of essential scans, screenings, and nutritional support',
-      'Open conversation around birth planning and postpartum recovery',
-    ],
-  },
-  {
-    id: 'laparoscopic-surgery',
-    title: 'Laparoscopic Surgery',
-    shortDescription:
-      'Minimally invasive surgical consultation and procedures prioritized for precision, smaller incisions, and guided recovery.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    imageAlt:
-      'Modern minimally invasive laparoscopic surgical suite with high-definition monitors and sterile instruments',
-    iconName: 'microscope',
-    overview:
-      'When surgical evaluation or intervention is indicated, minimally invasive laparoscopic techniques are discussed transparently with a focus on patient comfort.',
-    whatToExpect: [
-      'Thorough pre-operative imaging review and surgical counseling',
-      'Clear explanation of procedure steps, risks, and expected recovery timeline',
-      'Dedicated post-operative follow-up and recovery guidance',
-    ],
-  },
-  {
-    id: 'uterine-health',
-    title: 'Uterine Health Consultation',
-    shortDescription:
-      'Focused evaluation for uterine fibroids, polyps, pelvic discomfort, and structural gynaecological concerns.',
+      'Finding out why periods are irregular, heavy or painful, including fibroids and ovarian cysts, and treating the cause, with medicines first wherever they can work.',
     image: '/src/assets/images/service_uterine_health.jpg',
     imageAlt:
       'Gynaecologist reviewing pelvic ultrasound imaging with a patient in a quiet consultation room',
-    iconName: 'heart-pulse',
+    iconName: 'calendar-heart',
     overview:
-      'A structured assessment of uterine symptoms using careful clinical examination and imaging review to discuss conservative or surgical pathways.',
+      'Finding out why periods are irregular, heavy or painful, including fibroids and ovarian cysts, and treating the cause, with medicines first wherever they can work.',
     whatToExpect: [
-      'Diagnostic review of pelvic ultrasound or prior medical reports',
-      'Balanced discussion of observation, medical therapy, or minimally invasive options',
-      'Personalized follow-up schedule',
+      'Cycle pattern review and symptom mapping',
+      'Targeted ultrasound or laboratory assessment when clinically indicated',
+      'Practical, step-by-step medical or minimally invasive options explained clearly',
     ],
   },
   {
-    id: 'menopause-management',
-    title: 'Menopause Management',
+    id: 'endometriosis-care',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'Endometriosis Care',
     shortDescription:
-      'Thoughtful support through perimenopause and menopause to address physical transitions, bone health, and daily comfort.',
+      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and keyhole surgery when needed.',
+    image: '/src/assets/images/service_general_gynaecology.jpg',
+    imageAlt:
+      'Compassionate female gynaecologist consulting attentively with a patient on pelvic pain',
+    iconName: 'heart-pulse',
+    overview:
+      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and keyhole surgery when needed.',
+    whatToExpect: [
+      'Unhurried listening to pelvic pain patterns and symptom history',
+      'Clear diagnostic evaluation and imaging review',
+      'Balanced care starting with medical relief and keyhole surgery only when needed',
+    ],
+  },
+  {
+    id: 'hormonal-imbalance',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'Hormonal Imbalance',
+    shortDescription:
+      'Testing and treatment for symptoms like missed periods, unwanted hair growth or mood changes.',
+    image: '/src/assets/images/service_menstrual_health.jpg',
+    imageAlt:
+      'Doctor explaining hormonal test results and cycle notes with a patient in a sunlit room',
+    iconName: 'stethoscope',
+    overview:
+      'Testing and treatment for symptoms like missed periods, unwanted hair growth or mood changes. Evaluations focus on identifying underlying endocrine or ovarian factors calmly and accurately.',
+    whatToExpect: [
+      'Comprehensive review of cycle history and hormonal symptoms',
+      'Targeted blood panels and endocrine screening when indicated',
+      'Clear, personalized treatment and follow-up plan',
+    ],
+  },
+  {
+    id: 'adolescent-health',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'Adolescent Health',
+    shortDescription:
+      'Gentle, judgement-free care for teenagers’ first period concerns.',
+    image: '/src/assets/images/service_preventive_healthcare.jpg',
+    imageAlt:
+      'Compassionate female doctor having a reassuring conversation in a warm, welcoming clinic',
+    iconName: 'flower-2',
+    overview:
+      'Gentle, judgement-free care for teenagers’ first period concerns. Consultations create a safe, comfortable space for young women and parents to ask questions openly.',
+    whatToExpect: [
+      'Warm, reassuring conversation tailored to teenagers and young adults',
+      'Guidance on normal cycle development, pain relief, and hygiene',
+      'Supportive answers without unnecessary procedures',
+    ],
+  },
+  {
+    id: 'menopause-care',
+    categoryId: 'periods-pain-hormones',
+    categoryLabel: 'Periods, Pain and Hormones',
+    title: 'Menopause Care',
+    shortDescription:
+      'Support for hot flashes, sleep, mood, bone health and other changes before and after menopause.',
     image: '/src/assets/images/service_menopause_management.jpg',
     imageAlt:
       'Middle-aged woman conversing comfortably with a compassionate female doctor in a sunlit clinic room',
     iconName: 'sun',
     overview:
-      'Navigating midlife hormonal transitions requires empathetic listening and tailored guidance around sleep, mood, bone density, and comfort.',
+      'Support for hot flashes, sleep, mood, bone health and other changes before and after menopause. Navigating midlife transitions requires empathetic listening and tailored guidance.',
     whatToExpect: [
       'Assessment of perimenopausal or menopausal symptoms',
       'Guidance on bone, cardiovascular, and pelvic floor wellness',
       'Individualized non-hormonal or medical management discussions',
     ],
   },
+
+  // 02. Pregnancy Care (8 services)
   {
-    id: 'reproductive-health',
-    title: 'Women’s Reproductive Health',
+    id: 'preconception-genetic-counselling',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Preconception and Genetic Counselling',
     shortDescription:
-      'Confidential, supportive consultations covering preconception planning, fertility awareness, and reproductive wellness.',
+      'Getting your body ready for pregnancy and understanding any inherited risks.',
     image: '/src/assets/images/service_reproductive_health.jpg',
     imageAlt:
-      'Caring female doctor and young woman seated in a private clinic room for a reproductive health consultation',
+      'Female doctor providing preconception and genetic counselling in a private clinic room',
     iconName: 'flower-2',
     overview:
-      'Whether planning a pregnancy or seeking clarity about reproductive health, consultations offer evidence-aligned assessment and respectful counsel.',
+      'Getting your body ready for pregnancy and understanding any inherited risks. Preconception visits review nutritional readiness, medical history, and genetic screening options calmly.',
     whatToExpect: [
-      'Preconception health and baseline reproductive assessment',
-      'Clear guidance on ovulation tracking and fertility wellness',
-      'Supportive next-step recommendations without pressure',
+      'Review of personal and family medical history',
+      'Baseline health, folate, and vaccination readiness checks',
+      'Clear guidance on carrier or genetic screening when indicated',
+    ],
+  },
+  {
+    id: 'antenatal-care',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Antenatal Care',
+    shortDescription:
+      'Regular check-ups through all nine months to keep you and your baby healthy.',
+    image: '/src/assets/images/service_pregnancy_care.jpg',
+    imageAlt:
+      'Expectant mother smiling during a reassuring antenatal consultation with her obstetrician',
+    iconName: 'baby',
+    overview:
+      'Regular check-ups through all nine months to keep you and your baby healthy. Every visit gives you time to ask questions and understand what to expect in each trimester.',
+    whatToExpect: [
+      'Trimester-by-trimester check-ups and wellness tracking',
+      'Review of essential scans, blood tests, and nutrition',
+      'Open conversation around birth planning and comfort',
+    ],
+  },
+  {
+    id: 'high-risk-obstetrics',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'High-Risk Obstetrics',
+    shortDescription:
+      'Closer care and monitoring for pregnancies that need extra attention, such as with high blood pressure, diabetes or twins.',
+    image: '/src/assets/images/service_uterine_health.jpg',
+    imageAlt:
+      'Obstetrician reviewing closer pregnancy monitoring results with an expectant mother',
+    iconName: 'heart-pulse',
+    overview:
+      'Closer care and monitoring for pregnancies that need extra attention, such as with high blood pressure, diabetes or twins. Individualized follow-up keeps both mother and baby safe.',
+    whatToExpect: [
+      'Frequent maternal and fetal monitoring tailored to your condition',
+      'Coordinated blood pressure, glucose, and growth tracking',
+      'Clear birth-timing and hospital readiness planning',
+    ],
+  },
+  {
+    id: 'pregnancy-ultrasound-fetal-monitoring',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Pregnancy Ultrasound and Fetal Monitoring',
+    shortDescription:
+      'Scans and checks to follow your baby’s growth and wellbeing.',
+    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
+    imageAlt:
+      'Doctor reviewing fetal ultrasound growth charts on a clinical monitor with a patient',
+    iconName: 'microscope',
+    overview:
+      'Scans and checks to follow your baby’s growth and wellbeing. Ultrasound findings are explained simply so you feel informed and reassured at every milestone.',
+    whatToExpect: [
+      'Scheduled dating, anomaly, and growth scan reviews',
+      'Fetal heart rate and wellbeing assessments',
+      'Clear explanation of every scan result in plain language',
+    ],
+  },
+  {
+    id: 'normal-delivery',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Normal Delivery',
+    shortDescription:
+      'Support for a safe, natural birth whenever it’s right for you and your baby.',
+    image: '/src/assets/images/service_pregnancy_care.jpg',
+    imageAlt:
+      'Supportive antenatal consultation focused on safe, natural childbirth planning',
+    iconName: 'baby',
+    overview:
+      'Support for a safe, natural birth whenever it’s right for you and your baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
+    whatToExpect: [
+      'Birth-plan discussion and labour readiness guidance',
+      'Supportive monitoring during labour for maternal and fetal safety',
+      'Respectful, calm delivery room care',
+    ],
+  },
+  {
+    id: 'tolac-vbac',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'TOLAC / VBAC',
+    shortDescription:
+      'A planned trial of labour for a normal delivery after a previous C-section, when it’s safe for you.',
+    image: '/src/assets/images/service_general_gynaecology.jpg',
+    imageAlt:
+      'Doctor discussing safe VBAC and birth options openly with an expectant mother',
+    iconName: 'shield-check',
+    overview:
+      'A planned trial of labour for a normal delivery after a previous C-section, when it’s safe for you. Eligibility, prior surgical records, and safety protocols are reviewed carefully.',
+    whatToExpect: [
+      'Thorough review of previous C-section records and uterine scar',
+      'Balanced discussion of benefits, safety checks, and monitoring',
+      'Preparedness for both vaginal birth and backup surgical support',
+    ],
+  },
+  {
+    id: 'vaccinations-in-pregnancy',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Vaccinations in Pregnancy',
+    shortDescription:
+      'Recommended vaccines such as Tdap and flu to protect you and your baby.',
+    image: '/src/assets/images/service_preventive_healthcare.jpg',
+    imageAlt:
+      'Physician reviewing maternal vaccination schedule on a tablet with an expectant mother',
+    iconName: 'shield-check',
+    overview:
+      'Recommended vaccines such as Tdap and flu to protect you and your baby. Timely antenatal immunizations pass protective antibodies to your newborn in the first months of life.',
+    whatToExpect: [
+      'Clear timing guidance for Tdap, flu, and routine maternal vaccines',
+      'Review of immunization history and safety questions',
+      'Structured vaccination schedule integrated into antenatal visits',
+    ],
+  },
+  {
+    id: 'postnatal-breastfeeding-support',
+    categoryId: 'pregnancy-care',
+    categoryLabel: 'Pregnancy Care',
+    title: 'Postnatal and Breastfeeding Support',
+    shortDescription:
+      'Care for your recovery and help with breastfeeding after birth.',
+    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
+    imageAlt:
+      'Warm postnatal recovery and breastfeeding support consultation in a calm clinic',
+    iconName: 'heart-pulse',
+    overview:
+      'Care for your recovery and help with breastfeeding after birth. Postnatal visits support physical healing, emotional wellbeing, and confident newborn feeding.',
+    whatToExpect: [
+      'Post-delivery healing, stitch, and pelvic floor recovery checks',
+      'Practical breastfeeding latch, supply, and comfort support',
+      'Postpartum nutrition, mood, and contraception guidance',
+    ],
+  },
+
+  // 03. Minimally Invasive Gynaecological Surgery (6 services)
+  {
+    id: 'laparoscopic-hysterectomy',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Laparoscopic Hysterectomy',
+    shortDescription:
+      'Removal of the uterus through small keyhole cuts, when other treatments haven’t helped.',
+    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    imageAlt:
+      'Modern minimally invasive laparoscopic surgical suite for keyhole hysterectomy',
+    iconName: 'microscope',
+    overview:
+      'Removal of the uterus through small keyhole cuts, when other treatments haven’t helped. Keyhole access allows less postoperative pain and a faster return to daily life.',
+    whatToExpect: [
+      'Review of prior medical treatments and imaging before recommending surgery',
+      'Clear explanation of keyhole surgical steps and recovery timeline',
+      'Attentive post-operative follow-up care',
+    ],
+  },
+  {
+    id: 'laparoscopic-myomectomy',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Laparoscopic Myomectomy',
+    shortDescription:
+      'Removal of fibroids while keeping the uterus, important for women who still want to have children.',
+    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    imageAlt:
+      'Precision laparoscopic suite for uterus-preserving fibroid surgery',
+    iconName: 'microscope',
+    overview:
+      'Removal of fibroids while keeping the uterus, important for women who still want to have children. Precision keyhole techniques preserve uterine integrity while relieving fibroid symptoms.',
+    whatToExpect: [
+      'Detailed ultrasound or MRI mapping of fibroid size and location',
+      'Fertility-preserving surgical planning explained clearly',
+      'Guided recovery and future pregnancy timing advice',
+    ],
+  },
+  {
+    id: 'diagnostic-operative-hysteroscopy',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Diagnostic and Operative Hysteroscopy',
+    shortDescription:
+      'A thin camera passed gently through the vagina to look inside the uterus and treat problems like polyps, with no cuts.',
+    image: '/src/assets/images/service_uterine_health.jpg',
+    imageAlt:
+      'Gynaecologist explaining hysteroscopic uterine evaluation and polyp removal',
+    iconName: 'microscope',
+    overview:
+      'A thin camera passed gently through the vagina to look inside the uterus and treat problems like polyps, with no cuts. This incision-free approach offers rapid recovery.',
+    whatToExpect: [
+      'Direct visual evaluation of the uterine cavity with no external incisions',
+      'Same-sitting removal of polyps, fibroids, or adhesions when found',
+      'Quick discharge and minimal downtime',
+    ],
+  },
+  {
+    id: 'ovarian-cystectomy',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Ovarian Cystectomy',
+    shortDescription:
+      'Removal of an ovarian cyst while protecting healthy ovarian tissue.',
+    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    imageAlt:
+      'Minimally invasive laparoscopic suite for ovarian cystectomy',
+    iconName: 'shield-check',
+    overview:
+      'Removal of an ovarian cyst while protecting healthy ovarian tissue. Keyhole surgery carefully removes problematic cysts while preserving ovarian reserve.',
+    whatToExpect: [
+      'Pre-operative ultrasound assessment to see if surgery is truly needed',
+      'Gentle cyst removal designed to protect healthy ovarian tissue',
+      'Clear post-operative recovery guidance',
+    ],
+  },
+  {
+    id: 'endometriosis-surgery',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Endometriosis Surgery',
+    shortDescription:
+      'Finding and removing endometriosis to relieve pain.',
+    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    imageAlt:
+      'High-definition laparoscopic suite for precise endometriosis surgery',
+    iconName: 'heart-pulse',
+    overview:
+      'Finding and removing endometriosis to relieve pain. When medical therapy is not enough, targeted keyhole excision addresses deep lesions and restores comfort.',
+    whatToExpect: [
+      'Comprehensive pain and imaging review prior to surgery',
+      'Careful laparoscopic identification and removal of endometriosis implants',
+      'Long-term symptom prevention and follow-up plan',
+    ],
+  },
+  {
+    id: 'ectopic-pregnancy-management',
+    categoryId: 'minimally-invasive-surgery',
+    categoryLabel: 'Minimally Invasive Gynaecological Surgery',
+    title: 'Ectopic Pregnancy Management',
+    shortDescription:
+      'Urgent, careful treatment when a pregnancy grows outside the uterus.',
+    image: '/src/assets/images/service_general_gynaecology.jpg',
+    imageAlt:
+      'Compassionate, urgent medical consultation for ectopic pregnancy care',
+    iconName: 'shield-check',
+    overview:
+      'Urgent, careful treatment when a pregnancy grows outside the uterus. Both medical and keyhole surgical options are managed promptly with sensitivity and close monitoring.',
+    whatToExpect: [
+      'Prompt ultrasound and hormone level evaluation',
+      'Clear explanation of medical vs. keyhole surgical management',
+      'Compassionate follow-up and future pregnancy guidance',
+    ],
+  },
+
+  // 04. Women's Wellness and Prevention (6 services)
+  {
+    id: 'annual-gynaecological-checkup',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'Annual Gynaecological Checkup',
+    shortDescription:
+      'A yearly review of your reproductive health, tailored to your age.',
+    image: '/src/assets/images/service_preventive_healthcare.jpg',
+    imageAlt:
+      'Physician reviewing annual gynaecological wellness checkup plan with a patient',
+    iconName: 'stethoscope',
+    overview:
+      'A yearly review of your reproductive health, tailored to your age. Regular checkups help catch subtle changes early and keep your baseline wellness on track.',
+    whatToExpect: [
+      'Age-tailored reproductive, breast, and menstrual health review',
+      'Screening schedule check and preventive blood work when needed',
+      'Unhurried time for any health questions',
+    ],
+  },
+  {
+    id: 'cervical-cancer-screening',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'Cervical Cancer Screening',
+    shortDescription:
+      'Pap smear and HPV tests to detect early changes in the cervix.',
+    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
+    imageAlt:
+      'Calm women’s wellness room for cervical cancer screening guidance',
+    iconName: 'shield-check',
+    overview:
+      'Pap smear and HPV tests to detect early changes in the cervix. Routine screening is quick, gentle, and one of the most effective ways to prevent cervical cancer.',
+    whatToExpect: [
+      'Gentle, private Pap smear and/or HPV testing',
+      'Clear explanation of test intervals based on your age',
+      'Prompt, plain-language follow-up on results',
+    ],
+  },
+  {
+    id: 'hpv-vaccination',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'HPV Vaccination',
+    shortDescription:
+      'Protection against the virus that causes most cervical cancers, ideally given at a young age.',
+    image: '/src/assets/images/service_preventive_healthcare.jpg',
+    imageAlt:
+      'Doctor discussing preventive HPV vaccination protection with a patient',
+    iconName: 'sparkles',
+    overview:
+      'Protection against the virus that causes most cervical cancers, ideally given at a young age. Vaccination guidance is tailored to adolescents and eligible adult women.',
+    whatToExpect: [
+      'Clear explanation of vaccine benefits and age-based dosing schedule',
+      'Safe, comfortable vaccination administration',
+      'Reminder plan for follow-up doses',
+    ],
+  },
+  {
+    id: 'premarital-counselling',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'Premarital Counselling',
+    shortDescription:
+      'A private, honest conversation about health, contraception and planning before marriage.',
+    image: '/src/assets/images/service_reproductive_health.jpg',
+    imageAlt:
+      'Private, respectful premarital health counselling session with a female doctor',
+    iconName: 'flower-2',
+    overview:
+      'A private, honest conversation about health, contraception and planning before marriage. Sessions offer clear, judgement-free medical guidance for individuals or couples.',
+    whatToExpect: [
+      'Confidential discussion on reproductive health and contraception',
+      'Pre-marital health, genetic, and vaccination check guidance',
+      'Open answers to questions in a welcoming setting',
+    ],
+  },
+  {
+    id: 'sexual-reproductive-health',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'Sexual and Reproductive Health',
+    shortDescription:
+      'Confidential advice on contraception, infections and other concerns.',
+    image: '/src/assets/images/service_general_gynaecology.jpg',
+    imageAlt:
+      'Confidential sexual and reproductive health consultation in a calm clinic',
+    iconName: 'heart-pulse',
+    overview:
+      'Confidential advice on contraception, infections and other concerns. Every visit prioritizes privacy, respect, and practical medical solutions.',
+    whatToExpect: [
+      'Private, non-judgmental conversation about your concerns',
+      'Evidence-based contraception choices tailored to your needs',
+      'Targeted testing and gentle treatment for infections',
+    ],
+  },
+  {
+    id: 'diet-lifestyle-guidance',
+    categoryId: 'wellness-prevention',
+    categoryLabel: "Women's Wellness and Prevention",
+    title: 'Diet and Lifestyle Guidance',
+    shortDescription:
+      'Practical advice on food, exercise and habits that support hormonal and reproductive health.',
+    image: '/src/assets/images/service_pcos_pcod.jpg',
+    imageAlt:
+      'Holistic diet and lifestyle consultation for women’s hormonal health',
+    iconName: 'sun',
+    overview:
+      'Practical advice on food, exercise and habits that support hormonal and reproductive health. Guidance is realistic, culturally adaptable, and built around your daily routine.',
+    whatToExpect: [
+      'Practical meal, iron, calcium, and protein guidance',
+      'Sustainable movement and sleep habits for hormonal balance',
+      'Realistic adjustments tailored to your work and family routine',
     ],
   },
 ];
@@ -460,51 +919,35 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
 
 export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
-    id: 'patient-centered',
+    id: 'specialist-training',
     number: '01',
-    title: 'Patient-Centered Care',
+    title: 'Specialist Training',
     description:
-      'Every clinical recommendation begins with your symptoms, comfort level, and personal priorities—never a rushed template.',
-    iconName: 'heart-handshake',
-  },
-  {
-    id: 'personalized-consultation',
-    number: '02',
-    title: 'Personalized Consultation',
-    description:
-      'Unhurried appointments designed to review your complete history and answer every question clearly in plain language.',
-    iconName: 'clipboard-list',
-  },
-  {
-    id: 'womens-health-focus',
-    number: '03',
-    title: 'Women’s Health Focus',
-    description:
-      'Dedicated clinical attention across adolescence, reproductive years, maternity, and midlife menopause transitions.',
-    iconName: 'flower',
-  },
-  {
-    id: 'advanced-surgical-approach',
-    number: '04',
-    title: 'Advanced Surgical Approach',
-    description:
-      'Thoughtful application of minimally invasive laparoscopic methods when surgery is clinically indicated.',
+      'MS in Obstetrics & Gynaecology, FMAS certified, with fellowship training in laparoscopy and hysteroscopy.',
     iconName: 'activity',
   },
   {
-    id: 'comfortable-experience',
-    number: '05',
-    title: 'Comfortable Consultation Experience',
+    id: 'research-backed-care',
+    number: '02',
+    title: 'Research-Backed Care',
     description:
-      'A calm, private clinic setting crafted to ease anxiety and uphold dignity throughout every visit.',
-    iconName: 'armchair',
+      'Published work on endometriosis, pelvic pain, PCOS in pregnancy and perimenopausal bleeding.',
+    iconName: 'clipboard-list',
   },
   {
-    id: 'compassionate-guidance',
-    number: '06',
-    title: 'Compassionate Medical Guidance',
+    id: 'space-to-speak-freely',
+    number: '03',
+    title: 'A Space to Speak Freely',
     description:
-      'Respectful, non-judgmental medical partnership that supports informed decision-making at your own pace.',
+      'Warm, non-judgemental consultations where no question is too personal.',
+    iconName: 'heart-handshake',
+  },
+  {
+    id: 'clear-honest-answers',
+    number: '04',
+    title: 'Clear, Honest Answers',
+    description:
+      'Every diagnosis and every pregnancy milestone explained simply, often with diagrams, before any decision.',
     iconName: 'message-circle-heart',
   },
 ];

@@ -1,22 +1,23 @@
 import { useEffect, useState } from 'react';
 import AboutDoctor from './components/AboutDoctor';
+import CareForEveryStageSection from './components/CareForEveryStageSection';
+import ConditionsSection from './components/ConditionsSection';
 import ContactSection from './components/ContactSection';
+import FAQSection from './components/FAQSection';
+import FirstVisitSection from './components/FirstVisitSection';
 import Footer from './components/Footer';
 import HeroCarousel from './components/HeroCarousel';
 import Navbar from './components/Navbar';
-import PatientEducationSection from './components/PatientEducationSection';
 import ServiceDetailPage from './components/ServiceDetailPage';
 import ServicesSection from './components/ServicesSection';
-import SpecialitiesSection from './components/SpecialitiesSection';
 import WhatsAppButton from './components/WhatsAppButton';
 import WhyChooseSection from './components/WhyChooseSection';
 import { CLINIC_SERVICES, type ServiceItem } from './data/clinicData';
 
 export type IndividualSection =
   | 'about'
-  | 'specialities'
   | 'services'
-  | 'education'
+  | 'faqs'
   | 'contact';
 
 export type ActiveView =
@@ -26,9 +27,8 @@ export type ActiveView =
 
 const INDIVIDUAL_SECTIONS: ReadonlySet<string> = new Set([
   'about',
-  'specialities',
   'services',
-  'education',
+  'faqs',
   'contact',
 ]);
 
@@ -120,12 +120,14 @@ export default function App() {
           />
         ) : activeView.kind === 'section' ? (
           <>
-            {activeView.section === 'about' && <AboutDoctor />}
-            {activeView.section === 'specialities' && <SpecialitiesSection isStandalone />}
+            {activeView.section === 'about' && <AboutDoctor isStandalone />}
             {activeView.section === 'services' && (
-              <ServicesSection onSelectServiceDetail={handleOpenServiceDetail} />
+              <ServicesSection
+                onSelectServiceDetail={handleOpenServiceDetail}
+                onBookService={handleSelectServiceForAppointment}
+              />
             )}
-            {activeView.section === 'education' && <PatientEducationSection />}
+            {activeView.section === 'faqs' && <FAQSection isStandalone />}
             {activeView.section === 'contact' && (
               <ContactSection preselectedService={preselectedService} />
             )}
@@ -133,11 +135,16 @@ export default function App() {
         ) : (
           <>
             <HeroCarousel />
+            <CareForEveryStageSection />
             <AboutDoctor />
-            <SpecialitiesSection />
-            <ServicesSection onSelectServiceDetail={handleOpenServiceDetail} />
-            <PatientEducationSection />
+            <ServicesSection
+              onSelectServiceDetail={handleOpenServiceDetail}
+              onBookService={handleSelectServiceForAppointment}
+            />
             <WhyChooseSection />
+            <ConditionsSection />
+            <FirstVisitSection />
+            <FAQSection />
             <ContactSection preselectedService={preselectedService} />
           </>
         )}

@@ -12,9 +12,8 @@ export default function Footer() {
   const quickLinks = [
     { label: 'Home', href: '#home' },
     { label: 'About Us', href: '#about' },
-    { label: 'Our Specialities', href: '#specialities' },
     { label: 'Our Services', href: '#services' },
-    { label: 'Patient Education', href: '#education' },
+    { label: 'FAQs', href: '#faqs' },
     { label: 'Contact Us', href: '#contact' },
   ];
 

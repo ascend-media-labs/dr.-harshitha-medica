@@ -174,7 +174,7 @@ export default function ServiceDetailPage({
               onClick={onBackToServices}
               className="text-xs sm:text-sm font-medium text-[#542713] hover:text-[#3B1A0B] transition-colors cursor-pointer"
             >
-              View All 9 Services →
+              View All {CLINIC_SERVICES.length} Services →
             </button>
           </div>
 

@@ -338,9 +338,9 @@ function renderAnimatedIllustration(iconName: SpecialityItem['iconName'], index:
 }
 
 const SPECIALITY_SERVICE_LINKS: Record<string, string> = {
-  'gynaecology-care': '#service/general-gynaecology',
-  'pregnancy-care': '#service/pregnancy-care',
-  'laparoscopic-surgery': '#service/laparoscopic-surgery',
+  'gynaecology-care': '#services',
+  'pregnancy-care': '#services',
+  'laparoscopic-surgery': '#services',
 };
 
 export default function SpecialitiesSection({

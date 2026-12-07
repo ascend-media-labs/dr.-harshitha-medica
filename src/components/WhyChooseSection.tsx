@@ -31,23 +31,23 @@ export default function WhyChooseSection() {
   return (
     <section
       id="approach"
-      className="py-2.5 sm:py-3 lg:py-4 bg-[#FFFFFF] border-b border-[#542713]/10"
+      className="py-3 sm:py-4 lg:py-5 bg-[#FDFBF2] border-b border-[#542713]/10"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="mb-2.5 sm:mb-3">
-          <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
-            Clinical Philosophy
-          </p>
+        <div className="mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
+            <span>Why Patients Choose Her</span>
+          </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
-            Why Choose Dr. Harshitha
+            Care You Can Trust.
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
-            Every aspect of our practice is built around thoughtful listening, respectful privacy,
-            and clear medical guidance.
+            Credentials and approach, building trust.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {WHY_CHOOSE_ITEMS.map((item) => (
             <article
               key={item.id}
@@ -74,7 +74,7 @@ export default function WhyChooseSection() {
                     className="my-2.5 h-[1px] w-full bg-gradient-to-r from-[#C9B393]/80 via-[#C9B393]/40 to-transparent"
                   />
 
-                  <p className="relative z-10 text-xs sm:text-sm text-[#542713]/85 leading-relaxed">
+                  <p className="relative z-10 text-xs sm:text-sm text-[#542713]/85 leading-relaxed text-justify">
                     {item.description}
                   </p>
 

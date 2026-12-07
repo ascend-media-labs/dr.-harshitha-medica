@@ -5,9 +5,8 @@ import { LOGO_PATH } from '../data/clinicData';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'specialities', label: 'Our Specialities', href: '#specialities' },
-  { id: 'services', label: 'Our Services', href: '#services' },
-  { id: 'education', label: 'Patient Education', href: '#education' },
+  { id: 'services', label: 'Services', href: '#services' },
+  { id: 'faqs', label: 'FAQs', href: '#faqs' },
 ];
 
 interface NavbarProps {
