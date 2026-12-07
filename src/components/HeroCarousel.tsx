@@ -106,7 +106,7 @@ export default function HeroCarousel() {
           </svg>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-12 px-5 pb-10 pt-6 sm:px-8 sm:pt-8 lg:min-h-[calc(100svh-84px-64px)] lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-12 lg:pt-6">
+        <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-10 lg:pt-6">
           {/* Copy */}
           <motion.div style={{ y: copyY, opacity: copyOpacity }} className="lg:col-span-7">
             <motion.div
@@ -126,23 +126,6 @@ export default function HeroCarousel() {
                   delay={0.65}
                   wordClassName="italic text-gradient-clay pr-2"
                 />
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 300 24"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-2 left-0 h-3 w-full sm:h-4"
-                  fill="none"
-                >
-                  <motion.path
-                    d="M4 16 C 70 4, 150 22, 296 8"
-                    stroke="#C9A96E"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.2, delay: 1.2, ease: EASE }}
-                  />
-                </svg>
               </span>
             </h1>
 
@@ -200,20 +183,16 @@ export default function HeroCarousel() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.4 }}
-              className="mt-12 grid max-w-xl grid-cols-3 divide-x divide-line border-t border-line pt-6"
+              className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-line border-t border-line pt-4"
             >
               {STATS.map((stat) => (
-                <div key={stat.label} className="px-3 first:pl-0 sm:px-5">
-                  <dt className="sr-only">{stat.label}</dt>
+                <div key={stat.label} className="flex flex-col-reverse px-3 first:pl-0 sm:px-5">
+                  <dt className="mt-1.5 text-[11px] leading-snug text-taupe sm:text-xs">
+                    {stat.label}
+                  </dt>
                   <dd className="font-serif text-3xl font-medium text-cocoa sm:text-[2.6rem] leading-none">
                     <CountUp to={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                   </dd>
-                  <p
-                    aria-hidden="true"
-                    className="mt-2 text-[11px] leading-snug text-taupe sm:text-xs"
-                  >
-                    {stat.label}
-                  </p>
                 </div>
               ))}
             </motion.dl>

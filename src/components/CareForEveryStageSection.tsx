@@ -72,6 +72,7 @@ export default function CareForEveryStageSection() {
           eyebrow="Care for Every Stage"
           title="Whatever brings you here,"
           accent="you’re welcome."
+          singleLine
           description="Whether you’re expecting a baby, hoping to start a family, or simply have a question about your health, you deserve a doctor who listens, explains things simply and makes you feel at ease."
           action={
             <a href="#contact" className={buttonClass('dark', 'md')}>

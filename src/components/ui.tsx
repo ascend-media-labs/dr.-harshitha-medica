@@ -153,6 +153,7 @@ export function SectionHeader({
   tone = 'light',
   action,
   className = '',
+  singleLine = false,
 }: {
   eyebrow: string;
   title: string;
@@ -162,6 +163,8 @@ export function SectionHeader({
   tone?: 'light' | 'dark';
   action?: ReactNode;
   className?: string;
+  /** Keep the title on one line at every width (scales the font to fit). */
+  singleLine?: boolean;
 }) {
   const centered = align === 'center';
   const titleColor = tone === 'dark' ? 'text-cream' : 'text-cocoa';
@@ -169,10 +172,10 @@ export function SectionHeader({
   return (
     <div
       className={`mb-7 sm:mb-9 flex flex-col gap-6 ${
-        centered ? 'items-center text-center' : 'lg:flex-row lg:items-end lg:justify-between'
+        centered ? 'items-center text-center' : singleLine ? '' : 'lg:flex-row lg:items-end lg:justify-between'
       } ${className}`}
     >
-      <div className={centered ? 'max-w-3xl' : 'max-w-3xl'}>
+      <div className={singleLine ? 'min-w-0' : 'max-w-3xl'}>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -182,7 +185,7 @@ export function SectionHeader({
           <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
         </motion.div>
         <h2
-          className={`mt-5 font-serif text-[clamp(2.1rem,4.4vw,3.6rem)] font-medium leading-[1.04] ${titleColor}`}
+          className={`mt-5 font-serif font-medium leading-[1.04] ${singleLine ? "whitespace-nowrap text-[clamp(1.1rem,5.1vw,3.4rem)]" : "text-[clamp(2.1rem,4.4vw,3.6rem)]"} ${titleColor}`}
         >
           <AnimatedWords text={title} />
           {accent && (
