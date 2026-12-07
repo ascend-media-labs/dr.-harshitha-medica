@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Baby, ChevronDown, HeartPulse, Stethoscope } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 
 type FaqCategoryId = 'pregnancy' | 'gynaecology' | 'visiting';
 
@@ -271,13 +272,23 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                           />
                         </button>
 
-                        {isOpen && (
-                          <div className="px-4 sm:px-5 pb-4 pt-0.5 pl-11 sm:pl-12 border-t border-[#D8AE88]/35">
-                            <p className="pt-2.5 text-xs sm:text-sm text-[#5E3B2E]/85 leading-relaxed text-justify">
-                              {item.answer}
-                            </p>
-                          </div>
-                        )}
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.24, ease: 'easeOut' }}
+                              className="overflow-hidden"
+                            >
+                              <div className="px-4 sm:px-5 pb-4 pt-0.5 pl-11 sm:pl-12 border-t border-[#D8AE88]/35">
+                                <p className="pt-2.5 text-xs sm:text-sm text-[#5E3B2E]/85 leading-relaxed text-justify">
+                                  {item.answer}
+                                </p>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                     );
                   })}

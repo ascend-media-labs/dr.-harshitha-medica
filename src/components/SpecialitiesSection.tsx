@@ -382,9 +382,9 @@ export default function SpecialitiesSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.12, ease: 'easeOut' }}
-                whileHover={{ y: -4 }}
-                className="relative flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FCF6EE] to-[#F8ECE0] border border-[#542713]/14 shadow-[0_6px_24px_rgba(84,39,19,0.05)] hover:shadow-[0_16px_36px_rgba(84,39,19,0.11)] hover:border-[#8E4E34]/35 transition-shadow duration-300 group overflow-hidden"
+                className="group h-full"
               >
+                <div className="relative h-full flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FCF6EE] to-[#F8ECE0] border border-[#542713]/14 shadow-[0_6px_24px_rgba(84,39,19,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_16px_36px_rgba(84,39,19,0.11)] group-hover:border-[#8E4E34]/35 transition-all duration-300 overflow-hidden">
                 {/* Top-Right Subtle Editorial Number */}
                 <span className="absolute top-3 right-3.5 text-[10px] font-semibold tabular-nums tracking-wider text-[#8E4E34]/60">
                   {cardNumber}
@@ -412,6 +412,7 @@ export default function SpecialitiesSection({
                     <span>Learn More</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </a>
+                </div>
                 </div>
               </motion.article>
             );

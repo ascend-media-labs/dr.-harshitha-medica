@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Award,
@@ -21,15 +22,23 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
   return (
     <section
       id="about"
-      className={`scroll-mt-[70px] lg:scroll-mt-[82px] bg-[#FFFFFF] border-b border-[#542713]/10 ${
-        isStandalone ? 'py-5 sm:py-6 lg:py-8' : 'py-3 sm:py-4 lg:py-5'
+      className={`scroll-mt-[72px] lg:scroll-mt-[84px] bg-[#FFFFFF] border-b border-[#542713]/10 ${
+        isStandalone
+          ? 'py-5 sm:py-6 lg:py-8'
+          : 'py-2.5 sm:py-3 lg:py-4 lg:min-h-[calc(100svh-84px)] lg:flex lg:items-center'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Top 50/50 Portrait + Personal Journey & Key Credentials */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7 lg:gap-9 items-stretch">
           {/* Left Column: Doctor Portrait */}
-          <div className="flex flex-col">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col"
+          >
             <div className="relative w-full h-[300px] sm:h-[360px] md:h-auto md:flex-1 rounded-2xl overflow-hidden border border-[#C9B393]/60 bg-[#F7F2E4] shadow-[0_10px_28px_rgba(84,39,19,0.08)]">
               {!imageError ? (
                 <img
@@ -49,22 +58,28 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             <p className="mt-1.5 text-[11px] text-[#6E4B3A] leading-snug shrink-0">
               {DOCTOR_PROFILE.portraitPlaceholderNote}
             </p>
-          </div>
+          </motion.div>
 
           {/* Right Column: Personal Story, Qualifications Summary & CTAs */}
-          <div className="flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-center"
+          >
+            <div className="inline-flex items-center gap-2 self-start px-3 py-0.5 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-[11px] font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-1.5">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
               <span>About Dr. Harshitha</span>
             </div>
-            <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
+            <h2 className="font-serif text-[clamp(1.75rem,2.2vw,2.25rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
               {DOCTOR_PROFILE.name}
             </h2>
-            <p className="text-xs sm:text-sm font-medium text-[#8E4E34] mt-0.5 mb-2 sm:whitespace-nowrap">
+            <p className="text-xs sm:text-[13px] font-medium text-[#8E4E34] mt-0.5 mb-1.5 sm:whitespace-nowrap">
               {DOCTOR_PROFILE.specialty}
             </p>
 
-            <div className="space-y-1.5 text-xs sm:text-[13px] lg:text-[13.5px] text-[#542713]/90 leading-relaxed">
+            <div className="space-y-1.5 text-xs sm:text-[13px] text-[#542713]/90 leading-[1.52]">
               <p>
                 {DOCTOR_PROFILE.introduction} {DOCTOR_PROFILE.gynaecologyExpertise}
               </p>
@@ -74,7 +89,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </div>
 
             {/* Key Credentials Summary Grid */}
-            <dl className="mt-3 pt-3 border-t border-[#542713]/12 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+            <dl className="mt-2.5 pt-2.5 border-t border-[#542713]/12 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
               {DOCTOR_PROFILE.editableCredentials.map((item) => (
                 <div key={item.label}>
                   <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#8E4E34]">
@@ -87,17 +102,17 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               ))}
             </dl>
 
-            <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center gap-2">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center min-h-[38px] px-4 sm:px-5 py-1.5 rounded-full bg-[#3B1A0B] text-[#FDFBF2] text-xs sm:text-sm font-medium hover:bg-[#542713] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[36px] px-3.5 xl:px-4 py-1.5 rounded-full bg-[#3B1A0B] text-[#FDFBF2] text-xs font-medium hover:bg-[#542713] transition-colors whitespace-nowrap shrink-0"
               >
                 Schedule a Consultation
               </a>
               {!isStandalone && (
                 <a
                   href="#about"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 sm:px-5 py-1.5 rounded-full border border-[#C9B393]/80 bg-[#FBF7EE] text-[#3B1A0B] text-xs sm:text-sm font-semibold hover:bg-[#F3E5CE] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3.5 xl:px-4 py-1.5 rounded-full border border-[#C9B393]/80 bg-[#FBF7EE] text-[#3B1A0B] text-xs font-semibold hover:bg-[#F3E5CE] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Read Her Full Credentials</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -105,12 +120,12 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               )}
               <a
                 href="#services"
-                className="inline-flex items-center justify-center min-h-[38px] px-4 sm:px-5 py-1.5 rounded-full border border-[#542713]/25 text-[#542713] text-xs sm:text-sm font-medium hover:bg-[#FDFBF2] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center min-h-[36px] px-3.5 xl:px-4 py-1.5 rounded-full border border-[#542713]/25 text-[#542713] text-xs font-medium hover:bg-[#FDFBF2] transition-colors whitespace-nowrap shrink-0"
               >
                 View Clinical Services
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Full Credentials Timeline & Academic Profile (shown on standalone About page or compactly accessible) */}

@@ -6,6 +6,7 @@ import {
   HeartHandshake,
   MessageCircleHeart,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { WHY_CHOOSE_ITEMS, type WhyChooseItem } from '../data/clinicData';
 
 function renderWhyIcon(iconName: WhyChooseItem['iconName']) {
@@ -48,11 +49,16 @@ export default function WhyChooseSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-          {WHY_CHOOSE_ITEMS.map((item) => (
-            <article
+          {WHY_CHOOSE_ITEMS.map((item, index) => (
+            <motion.article
               key={item.id}
-              className="flex flex-col rounded-2xl p-2 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE1] to-[#EFE2CE] border border-[#C9B393]/55 shadow-[0_6px_22px_rgba(84,39,19,0.05)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(84,39,19,0.12)] hover:border-[#C9B393] transition-all duration-300 group"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="group h-full"
             >
+              <div className="h-full flex flex-col rounded-2xl p-2 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE1] to-[#EFE2CE] border border-[#C9B393]/55 shadow-[0_6px_22px_rgba(84,39,19,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_16px_34px_rgba(84,39,19,0.12)] group-hover:border-[#C9B393] transition-all duration-300">
               <div className="flex-1 rounded-xl border border-[#C9B393]/65 p-1 flex flex-col">
                 <div className="relative flex-1 rounded-lg border border-[#C9B393]/40 bg-[#FFFDF9]/75 p-4 sm:p-5 flex flex-col overflow-hidden">
                   <div className="flex items-center justify-between mb-3.5">
@@ -87,7 +93,8 @@ export default function WhyChooseSection() {
                   </span>
                 </div>
               </div>
-            </article>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

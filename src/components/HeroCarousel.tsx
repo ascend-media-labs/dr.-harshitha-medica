@@ -1,35 +1,16 @@
 import { useState } from 'react';
-import {
-  ArrowRight,
-  Award,
-  HeartHandshake,
-  MapPin,
-  ShieldCheck,
-} from 'lucide-react';
-import { CLINIC_CONTACT, DOCTOR_PROFILE } from '../data/clinicData';
+import { ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { CLINIC_CONTACT } from '../data/clinicData';
 import Modal from './Modal';
 
 const TRUST_HIGHLIGHTS = [
-  {
-    icon: Award,
-    title: 'MBBS, MS (OBG), FMAS',
-    subtitle: 'Qualified OBGYN & Laparoscopic Surgeon',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Unhurried Consultations',
-    subtitle: 'Private, judgement-free listening',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Medicines First Approach',
-    subtitle: 'Keyhole surgery only when needed',
-  },
-  {
-    icon: MapPin,
-    title: 'Hyderabad Care',
-    subtitle: 'Every woman, heard and cared for',
-  },
+  'MBBS, MS (OBG), FMAS',
+  'Pregnancy Care Through All Nine Months',
+  'Normal Delivery & VBAC',
+  'Endometriosis & Fibroid Care',
+  'Minimally Invasive Laparoscopic Surgery',
+  'English, Telugu, Hindi & Marathi',
 ];
 
 export default function HeroCarousel() {
@@ -40,68 +21,185 @@ export default function HeroCarousel() {
       <section
         id="home"
         aria-label="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon"
-        className="relative w-full bg-[#FAF6EF] border-b border-[#D8AE88]/55 overflow-hidden"
+        className="relative w-full lg:h-[calc(100svh-84px)] lg:min-h-[480px] flex flex-col justify-between bg-[#FAF6EF] border-b border-[#D8AE88]/55 overflow-hidden"
       >
-        {/* Subtle Architectural Clinic Photo Texture + Warm Atmospheric Gradient */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-          <img
-            src="/src/assets/images/hero_clinic_interior_1796454543091.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center opacity-[0.14]"
+        {/* Animated OBGYN & Laparoscopic Background Layer */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+          {/* Soft Ambient Glows */}
+          <motion.div
+            animate={{ scale: [1, 1.08, 1], opacity: [0.45, 0.7, 0.45] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#EADCC8]/75 blur-3xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6EF] via-[#FAF6EF]/90 to-[#EADCC8]/75" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6EF]/70 via-transparent to-[#EADCC8]/45" />
-          {/* Soft Ambient Glow Orbs */}
-          <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#EADCC8]/70 blur-3xl" />
-          <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-[#D8AE88]/35 blur-3xl" />
-          {/* Subtle Architectural Inset Frame */}
-          <div className="hidden sm:block absolute inset-3 lg:inset-4 rounded-2xl border border-[#D8AE88]/45" />
-          {/* Delicate Botanical Background Accent */}
+          <motion.div
+            animate={{ scale: [1.05, 0.95, 1.05], opacity: [0.35, 0.6, 0.35] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -bottom-16 right-[8%] w-[440px] h-[440px] rounded-full bg-[#D8AE88]/35 blur-3xl"
+          />
+
+          {/* Large Soft Warm Aura Arcs Behind Portrait & Center-Right (matching reference) */}
           <svg
-            viewBox="0 0 200 180"
-            className="hidden lg:block absolute top-4 right-4 w-56 h-52 text-[#B4654A]/[0.09]"
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="xMidYMid slice"
+            className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
             fill="none"
           >
-            <path
-              d="M196 8C152 26 116 54 84 96M146 32C142 14 152 4 170 4C164 18 156 28 146 32ZM118 54C108 36 116 18 134 14C134 32 128 44 118 54ZM156 50C174 42 190 50 194 64C176 68 164 62 156 50ZM102 74C84 68 70 74 66 88C84 92 94 86 102 74ZM130 78C148 74 162 84 164 98C146 100 136 92 130 78Z"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            {/* Sweeping large circular arc behind doctor */}
+            <circle cx="1090" cy="310" r="245" stroke="#D8AE88" strokeOpacity="0.32" strokeWidth="1.2" />
+            <circle cx="1090" cy="310" r="185" stroke="#D8AE88" strokeOpacity="0.22" strokeWidth="1" />
+            <circle cx="1090" cy="310" r="310" stroke="#D8AE88" strokeOpacity="0.18" strokeWidth="1" />
           </svg>
+
+          {/* Animated Flowing OBGYN Silk Ribbons — Fading In Smoothly After the Left Text */}
+          <div
+            className="hidden lg:block absolute left-0 right-0 top-[53%] -translate-y-1/2 h-48 pointer-events-none"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,0.45) 45%, black 56%, black 100%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,0.45) 45%, black 56%, black 100%)',
+            }}
+          >
+            <svg
+              viewBox="0 0 1440 200"
+              preserveAspectRatio="none"
+              className="w-full h-full"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="silkRibbonPrimary" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#D8AE88" stopOpacity="0" />
+                  <stop offset="38%" stopColor="#C99A78" stopOpacity="0.55" />
+                  <stop offset="70%" stopColor="#B4654A" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#C99A78" stopOpacity="0.45" />
+                </linearGradient>
+                <linearGradient id="silkRibbonSecondary" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#EADCC8" stopOpacity="0" />
+                  <stop offset="40%" stopColor="#D8AE88" stopOpacity="0.42" />
+                  <stop offset="75%" stopColor="#D8AE88" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#EADCC8" stopOpacity="0.35" />
+                </linearGradient>
+              </defs>
+
+              {/* Soft ambient upper silk curve */}
+              <motion.path
+                d="M 460 112 C 640 72, 780 146, 980 102 C 1150 64, 1300 118, 1440 92"
+                stroke="url(#silkRibbonSecondary)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                animate={{
+                  d: [
+                    'M 460 112 C 640 72, 780 146, 980 102 C 1150 64, 1300 118, 1440 92',
+                    'M 460 106 C 640 138, 780 76, 980 110 C 1150 138, 1300 76, 1440 102',
+                    'M 460 112 C 640 72, 780 146, 980 102 C 1150 64, 1300 118, 1440 92',
+                  ],
+                }}
+                transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+              />
+
+              {/* Primary graceful silk wave */}
+              <motion.path
+                d="M 420 118 C 610 152, 790 76, 990 114 C 1170 148, 1310 74, 1440 104"
+                stroke="url(#silkRibbonPrimary)"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                animate={{
+                  d: [
+                    'M 420 118 C 610 152, 790 76, 990 114 C 1170 148, 1310 74, 1440 104',
+                    'M 420 122 C 610 88, 790 142, 990 106 C 1170 76, 1310 132, 1440 98',
+                    'M 420 118 C 610 152, 790 76, 990 114 C 1170 148, 1310 74, 1440 104',
+                  ],
+                }}
+                transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+              />
+
+              {/* Subtle animated terracotta shimmer sweep along the wave */}
+              <motion.path
+                d="M 420 118 C 610 152, 790 76, 990 114 C 1170 148, 1310 74, 1440 104"
+                stroke="#B4654A"
+                strokeOpacity="0.48"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeDasharray="200 1100"
+                animate={{ strokeDashoffset: [1300, 0] }}
+                transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
+              />
+            </svg>
+          </div>
+
+          {/* Medallion 1 (Left-Center): Laparoscopic Surgery Editorial Illustration */}
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden lg:flex absolute left-[50%] xl:left-[51.5%] top-[37%] -translate-y-1/2 w-24 h-24 xl:w-28 xl:h-28 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-4"
+          >
+            <img
+              src="/assets/hero_laparoscopy_line.png"
+              alt=""
+              className="w-full h-full object-contain opacity-85 mix-blend-multiply select-none"
+            />
+          </motion.div>
+
+          {/* Medallion 2 (Center-Right, beside Doctor): Pregnant Mother Editorial Illustration */}
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+            className="hidden lg:flex absolute left-[58.5%] xl:left-[59.5%] top-[39%] -translate-y-1/2 w-36 h-36 xl:w-44 xl:h-44 rounded-full bg-gradient-to-br from-[#FBF5EC]/85 to-[#F3E1CA]/70 border border-[#D8AE88]/45 items-center justify-center shadow-[0_12px_34px_rgba(180,101,74,0.09)] p-4 xl:p-5"
+          >
+            <img
+              src="/assets/hero_maternal_line.png"
+              alt=""
+              className="w-full h-full object-contain opacity-90 mix-blend-multiply select-none"
+            />
+          </motion.div>
+
+          {/* Medallion 3 (Far Right, beside Doctor): Female Reproductive / Uterus Editorial Illustration */}
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
+            className="hidden xl:flex absolute right-[3.5%] top-[38%] -translate-y-1/2 w-28 h-28 xl:w-32 xl:h-32 rounded-full bg-gradient-to-br from-[#FBF5EC]/90 to-[#F3E2CE]/65 border border-[#D8AE88]/40 items-center justify-center shadow-[0_10px_28px_rgba(180,101,74,0.08)] p-5"
+          >
+            <img
+              src="/assets/hero_uterus_line.png"
+              alt=""
+              className="w-full h-full object-contain opacity-85 mix-blend-multiply select-none"
+            />
+          </motion.div>
         </div>
 
-        {/* Main Hero Split */}
-        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10 xl:px-12 py-6 sm:py-8 lg:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        {/* Main Hero Split: Left Copy + Right Transparent Cutout Portrait */}
+        <div className="relative z-10 w-full flex-1 min-h-0 flex items-center px-5 sm:px-8 lg:px-10 xl:px-12 pt-4 sm:pt-5 lg:pt-4">
+          <div className="w-full h-full min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
             {/* Left Column: Editorial Copy, Doctor Lockup & CTAs */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#F3E5CE]/80 border border-[#C9B393]/70 text-xs font-medium tracking-[0.2em] uppercase text-[#542713] mb-3 shadow-xs">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[#8E4E34]"
-                />
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="lg:col-span-7 flex flex-col justify-center pb-4 sm:pb-5 lg:pb-6"
+            >
+              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2.5">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
                 <span>OBGYN &amp; Laparoscopic Surgeon · Hyderabad</span>
               </div>
 
-              <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4.5rem)] font-normal text-[#3B1A0B] leading-[1.06] tracking-[-0.015em] mb-3">
-                Care that feels like{' '}
-                <span className="italic font-normal text-[#6E3A24]">comfort.</span>
+              <h1 className="font-serif text-[clamp(2.25rem,4vw,4rem)] font-normal text-[#5E3B2E] leading-[1.05] tracking-[-0.015em] mb-2.5">
+                Care that feels like
+                <br />
+                <span className="italic font-normal text-[#B4654A]">comfort.</span>
               </h1>
 
-              <p className="text-base sm:text-[17px] text-[#542713]/85 leading-[1.6] max-w-2xl mb-4">
+              <p className="text-sm sm:text-base text-[#5E3B2E]/85 leading-[1.55] max-w-2xl mb-3">
                 Gentle, honest care for your pregnancy, your periods and every stage in
                 between, from a doctor you can talk to openly.
               </p>
 
               {/* Doctor Identity & Tagline Lockup */}
-              <div className="mb-5 pl-3.5 border-l-2 border-[#C9A96E] space-y-0.5">
-                <p className="text-sm sm:text-base font-medium text-[#3B1A0B]">
+              <div className="mb-4 pl-3.5 border-l-2 border-[#B4654A] space-y-0.5">
+                <p className="text-sm sm:text-base font-medium text-[#5E3B2E]">
                   Dr. P. Harshitha ·{' '}
-                  <span className="font-normal text-[#6E4B3A]">MBBS, MS (OBG), FMAS</span>
+                  <span className="font-normal text-[#5E3B2E]/80">
+                    MBBS, MS (OBG), FMAS
+                  </span>
                 </p>
-                <p className="font-serif italic text-xl sm:text-2xl text-[#6E3A24]">
+                <p className="font-serif italic text-lg sm:text-xl text-[#B4654A]">
                   &ldquo;Every woman, heard and honestly cared for.&rdquo;
                 </p>
               </div>
@@ -110,7 +208,7 @@ export default function HeroCarousel() {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#3B1A0B] border border-[#C9A96E]/60 text-[#FDFBF2] text-sm font-semibold shadow-[0_6px_18px_rgba(59,26,11,0.20)] hover:bg-[#542713] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-6 py-2 rounded-full bg-gradient-to-r from-[#B4654A] to-[#9E533A] text-[#FAF6EF] text-sm font-medium shadow-[0_6px_18px_rgba(180,101,74,0.28)] hover:from-[#9E533A] hover:to-[#88442E] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
                 >
                   <span>Book an appointment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -119,7 +217,7 @@ export default function HeroCarousel() {
                 <button
                   type="button"
                   onClick={() => setWhatsAppOpen(true)}
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2 rounded-full bg-gradient-to-r from-white to-[#FAF6EF] border border-[#25D366]/45 text-[#3B1A0B] text-sm font-semibold shadow-[0_6px_18px_rgba(37,211,102,0.14)] hover:border-[#25D366] hover:shadow-[0_10px_24px_rgba(37,211,102,0.22)] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-full bg-white/90 border border-[#D8AE88] text-[#5E3B2E] text-sm font-medium shadow-sm hover:bg-white hover:border-[#25D366] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" aria-hidden="true">
                     <circle cx="12" cy="12" r="11" fill="#25D366" />
@@ -131,66 +229,51 @@ export default function HeroCarousel() {
                   <span>Chat on WhatsApp</span>
                 </button>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Right Column: Professional Doctor Photograph */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="rounded-2xl p-2 bg-white/80 border border-[#C9B393]/70 shadow-[0_14px_38px_rgba(84,39,19,0.10)]">
-                <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.6] max-h-[380px] w-full rounded-xl overflow-hidden bg-[#F7F2E4]">
-                  <img
-                    src={DOCTOR_PROFILE.portraitImage}
-                    alt="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon in Hyderabad"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#241007]/55 via-transparent to-transparent"
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2.5 rounded-xl bg-[#FDFBF2]/92 backdrop-blur-md border border-[#C9B393]/60 shadow-sm flex items-center justify-between gap-2">
-                    <div>
-                      <p className="font-serif text-sm sm:text-base font-semibold text-[#3B1A0B] leading-tight">
-                        Dr. P. Harshitha
-                      </p>
-                      <p className="text-[11px] text-[#6E4B3A] leading-tight mt-0.5">
-                        MBBS, MS (OBG), FMAS · Hyderabad
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[#3B1A0B] text-[#FDFBF2] text-[10px] font-semibold uppercase tracking-wider shrink-0">
-                      OBGYN
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* Right Column: Transparent PNG Doctor Cutout Anchored to Bottom */}
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+              className="lg:col-span-5 h-full min-h-0 flex justify-center lg:justify-center lg:-translate-x-4 xl:-translate-x-8 items-end self-end"
+            >
+              <img
+                src="/assets/doctor_hero_cutout.png"
+                alt="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon, MBBS, MS (OBG), FMAS"
+                className="w-auto max-h-[300px] sm:max-h-[360px] lg:max-h-[min(430px,calc(100svh-165px))] object-contain object-bottom drop-shadow-[0_14px_28px_rgba(94,59,46,0.16)] select-none block"
+              />
+            </motion.div>
           </div>
         </div>
 
-        {/* Premium Trust-Highlight Strip Below Hero */}
-        <div className="relative z-10 w-full bg-gradient-to-r from-[#4A2210] via-[#542713] to-[#3B1A0B] border-t border-[#C9A96E]/35 text-[#FDFBF2]">
-          <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-12 py-3.5 sm:py-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-              {TRUST_HIGHLIGHTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-center gap-3 px-3 py-2 rounded-xl bg-[#FDFBF2]/[0.06] border border-[#FDFBF2]/10"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-[#FDFBF2]/12 border border-[#C9A96E]/35 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 text-[#EFE8D8]" />
+        {/* Sleek Auto-Scrolling Trust-Highlight Strip Along Bottom Edge Inside Hero */}
+        <div className="relative z-20 shrink-0 w-full h-14 sm:h-16 flex items-center bg-[#FAF6EF]/75 backdrop-blur-xl border-t border-[#D8AE88]/70 shadow-[0_-4px_20px_rgba(94,59,46,0.06)] overflow-hidden group">
+          {/* Subtle Left & Right Edge Blur Fade */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 bg-gradient-to-r from-[#FAF6EF]/95 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 bg-gradient-to-l from-[#FAF6EF]/95 to-transparent"
+          />
+
+          <div className="w-full flex items-center">
+            <div className="animate-hero-marquee items-center text-sm sm:text-[15px] leading-normal font-medium text-[#5E3B2E]">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0">
+                  {TRUST_HIGHLIGHTS.map((item) => (
+                    <div key={`${dup}-${item}`} className="flex items-center gap-2.5 whitespace-nowrap py-1">
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full bg-[#B4654A] shrink-0"
+                      />
+                      <span>{item}</span>
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug truncate">
-                        {item.title}
-                      </p>
-                      <p className="text-[11px] text-[#EFE8D8]/80 leading-snug truncate">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -221,7 +304,7 @@ export default function HeroCarousel() {
             <a
               href="#contact"
               onClick={() => setWhatsAppOpen(false)}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-[#3B1A0B] text-[#FDFBF2] text-sm font-medium hover:bg-[#542713] transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-[#B4654A] text-[#FAF6EF] text-sm font-medium hover:bg-[#9E533A] transition-colors"
             >
               Book an appointment
             </a>

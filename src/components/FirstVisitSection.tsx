@@ -5,6 +5,7 @@ import {
   Stethoscope,
   Users,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 
 const FIRST_VISIT_STEPS = [
   {
@@ -61,13 +62,18 @@ export default function FirstVisitSection() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 relative z-10">
-            {FIRST_VISIT_STEPS.map((step) => {
+            {FIRST_VISIT_STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
-                <article
+                <motion.article
                   key={step.number}
-                  className="flex flex-col rounded-2xl p-5 sm:p-6 bg-white border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(94,59,46,0.10)] hover:border-[#B4654A]/50 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="group h-full"
                 >
+                  <div className="h-full flex flex-col rounded-2xl p-5 sm:p-6 bg-white border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_14px_32px_rgba(94,59,46,0.10)] group-hover:border-[#B4654A]/50 transition-all duration-300">
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="w-12 h-12 rounded-full bg-[#EADCC8] border-2 border-white shadow-[0_4px_12px_rgba(180,101,74,0.18)] flex items-center justify-center group-hover:bg-[#B4654A] transition-colors duration-300">
                       <Icon className="w-5 h-5 stroke-[1.7] text-[#B4654A] group-hover:text-[#FAF6EF] transition-colors duration-300" />
@@ -84,7 +90,8 @@ export default function FirstVisitSection() {
                   <p className="text-xs sm:text-sm text-[#5E3B2E]/85 leading-relaxed text-justify">
                     {step.description}
                   </p>
-                </article>
+                  </div>
+                </motion.article>
               );
             })}
           </div>

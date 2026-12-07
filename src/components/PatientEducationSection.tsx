@@ -110,8 +110,9 @@ export default function PatientEducationSection() {
               <article
                 key={article.id}
                 onClick={() => setActiveArticle(article)}
-                className="flex flex-col rounded-2xl p-2 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE1] to-[#EFE2CE] border border-[#C9B393]/55 shadow-[0_6px_22px_rgba(84,39,19,0.05)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(84,39,19,0.12)] hover:border-[#C9B393] transition-all duration-300 group cursor-pointer"
+                className="group h-full cursor-pointer"
               >
+                <div className="h-full flex flex-col rounded-2xl p-2 bg-gradient-to-br from-[#FBF7EE] via-[#F7EFE1] to-[#EFE2CE] border border-[#C9B393]/55 shadow-[0_6px_22px_rgba(84,39,19,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_16px_34px_rgba(84,39,19,0.12)] group-hover:border-[#C9B393] transition-all duration-300">
                 <div className="flex-1 rounded-xl border border-[#C9B393]/65 p-1 flex flex-col">
                   <div className="flex flex-col flex-1 rounded-lg border border-[#C9B393]/40 bg-[#FFFDF9]/70 p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -156,6 +157,7 @@ export default function PatientEducationSection() {
                       </button>
                     </div>
                   </div>
+                </div>
                 </div>
               </article>
             );

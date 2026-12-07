@@ -1,4 +1,5 @@
 import { ArrowRight, HeartPulse } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   CLINIC_SERVICES,
   SERVICE_CATEGORIES,
@@ -9,6 +10,7 @@ import { CategoryHeaderIcon, ServiceLineIcon } from './ServiceIcons';
 
 interface ServicesSectionProps {
   onSelectServiceDetail: (service: ServiceItem) => void;
+  onSelectCategoryDetail?: (categoryId: ServiceCategoryId) => void;
   onBookService?: (serviceTitle: string) => void;
 }
 
@@ -36,6 +38,7 @@ const CATEGORY_IMAGES: Record<
 
 export default function ServicesSection({
   onSelectServiceDetail,
+  onSelectCategoryDetail,
   onBookService,
 }: ServicesSectionProps) {
   return (
@@ -63,7 +66,7 @@ export default function ServicesSection({
 
         {/* 2x2 Category Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
-          {SERVICE_CATEGORIES.map((category) => {
+          {SERVICE_CATEGORIES.map((category, catIndex) => {
             const categoryServices = CLINIC_SERVICES.filter(
               (s) => s.categoryId === category.id
             );
@@ -71,12 +74,16 @@ export default function ServicesSection({
             const primaryService = categoryServices[0];
 
             return (
-              <article
+              <motion.article
                 key={category.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: catIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#D8AE88]/65 shadow-[0_8px_28px_rgba(94,59,46,0.06)] hover:shadow-[0_14px_36px_rgba(94,59,46,0.11)] transition-shadow duration-300"
               >
                 {/* Top Category Banner with Blended Right-Side Image */}
-                <div className="relative bg-gradient-to-r from-[#EADCC8]/75 via-[#FAF6EF] to-[#FAF6EF] border-b border-[#D8AE88]/45 min-h-[145px] sm:min-h-[160px] flex items-center overflow-hidden">
+                <div className="relative bg-gradient-to-r from-[#EADCC8]/75 via-[#FAF6EF] to-[#FAF6EF] border-b border-[#D8AE88]/45 min-h-[160px] sm:h-[190px] lg:h-[200px] flex items-center overflow-hidden">
                   {/* Right-Side Blended Photo */}
                   <div className="hidden sm:block absolute inset-y-0 right-0 w-[46%] pointer-events-none">
                     <img
@@ -135,16 +142,20 @@ export default function ServicesSection({
 
                 {/* Card Footer Buttons */}
                 <div className="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 pt-2 bg-[#FAF6EF]/45 flex flex-wrap items-center gap-3">
-                  {primaryService && (
-                    <button
-                      type="button"
-                      onClick={() => onSelectServiceDetail(primaryService)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs font-semibold shadow-sm hover:bg-[#9E533A] transition-colors cursor-pointer"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onSelectCategoryDetail) {
+                        onSelectCategoryDetail(category.id);
+                      } else if (primaryService) {
+                        onSelectServiceDetail(primaryService);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#B4654A] text-[#FAF6EF] text-xs font-semibold shadow-sm hover:bg-[#9E533A] transition-colors cursor-pointer"
+                  >
+                    <span>Learn More</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
 
                   {onBookService ? (
                     <button
@@ -163,7 +174,7 @@ export default function ServicesSection({
                     </a>
                   )}
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

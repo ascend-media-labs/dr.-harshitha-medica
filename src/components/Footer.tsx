@@ -2,19 +2,18 @@ import { useState, type ReactNode } from 'react';
 import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import {
   CLINIC_CONTACT,
-  CLINIC_SERVICES,
   LOGO_PATH,
+  SERVICE_CATEGORIES,
 } from '../data/clinicData';
 
 export default function Footer() {
   const [socialNotice, setSocialNotice] = useState<string | null>(null);
 
   const quickLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Our Services', href: '#services' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
     { label: 'FAQs', href: '#faqs' },
-    { label: 'Contact Us', href: '#contact' },
+    { label: 'Book', href: '#contact' },
   ];
 
   const socialItems: Array<{
@@ -160,7 +159,7 @@ export default function Footer() {
               href="#contact"
               className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FDFBF2] text-[#542713] text-xs sm:text-sm font-semibold shadow-sm hover:bg-white transition-colors"
             >
-              <span>Book Appointment</span>
+              <span>Book an appointment</span>
               <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
             </a>
             <button
@@ -191,11 +190,15 @@ export default function Footer() {
               />
             </a>
 
-            <p className="text-xs sm:text-sm text-[#EFE8D8]/85 leading-relaxed max-w-sm">
-              Dedicated to women&apos;s health with personalized care, minimally invasive
-              laparoscopic expertise, and compassionate medical guidance across every stage of
-              life.
-            </p>
+            <div className="space-y-1.5 text-xs sm:text-sm text-[#EFE8D8]/90 leading-relaxed max-w-md">
+              <p className="font-medium text-white">
+                Dr. P. Harshitha &middot; MBBS, MS (OBG), FMAS &middot; Obstetrician &amp;
+                Gynaecologist, Laparoscopic &amp; Hysteroscopic Surgeon
+              </p>
+              <p className="text-xs text-[#EFE8D8]/80 tabular-nums">
+                Telangana State Medical Council Reg. No. TSMC/FMR/32523
+              </p>
+            </div>
 
             <div className="pt-1">
               <p className="text-[11px] font-medium tracking-wider uppercase text-[#EFE8D8]/70 mb-2.5">
@@ -239,19 +242,19 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Clinical Services (Direct Links to Service Detail Pages) */}
+          {/* Clinical Services (4 Main Speciality Categories) */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-white mb-3.5 pb-2 border-b border-[#FDFBF2]/12">
               Clinical Services
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-[#EFE8D8]/80">
-              {CLINIC_SERVICES.slice(0, 6).map((service) => (
-                <li key={service.id}>
+              {SERVICE_CATEGORIES.map((category) => (
+                <li key={category.id}>
                   <a
-                    href={`#service/${service.id}`}
+                    href={`#category/${category.id}`}
                     className="hover:text-white hover:translate-x-0.5 transition-all duration-150 inline-block py-0.5"
                   >
-                    {service.title}
+                    {category.title}
                   </a>
                 </li>
               ))}
@@ -261,26 +264,35 @@ export default function Footer() {
           {/* Clinic Info & Hours */}
           <div className="lg:col-span-3">
             <h3 className="font-serif text-lg font-semibold text-white mb-3.5 pb-2 border-b border-[#FDFBF2]/12">
-              Clinic &amp; Hours
+              Consulting &amp; Hours
             </h3>
             <ul className="space-y-3 text-xs sm:text-sm text-[#EFE8D8]/85">
               <li className="flex items-start gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-[#FDFBF2]/10 flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-3.5 h-3.5 text-[#EFE8D8]" />
                 </span>
-                <span className="leading-snug">{CLINIC_CONTACT.addressLine2}</span>
+                <span className="leading-snug">
+                  Consulting at {CLINIC_CONTACT.addressLine1}, {CLINIC_CONTACT.addressLine2}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-[#FDFBF2]/10 flex items-center justify-center shrink-0 mt-0.5">
                   <Phone className="w-3.5 h-3.5 text-[#EFE8D8]" />
                 </span>
-                <span className="tabular-nums leading-snug">{CLINIC_CONTACT.phone}</span>
+                <a
+                  href={CLINIC_CONTACT.telHref}
+                  className="tabular-nums leading-snug hover:text-white transition-colors"
+                >
+                  Appointments: {CLINIC_CONTACT.phone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-[#FDFBF2]/10 flex items-center justify-center shrink-0 mt-0.5">
                   <Mail className="w-3.5 h-3.5 text-[#EFE8D8]" />
                 </span>
-                <span className="break-all leading-snug">{CLINIC_CONTACT.email}</span>
+                <span className="leading-snug text-[#EFE8D8]/75">
+                  Email: {CLINIC_CONTACT.email}
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="w-7 h-7 rounded-lg bg-[#FDFBF2]/10 flex items-center justify-center shrink-0 mt-0.5">
@@ -294,12 +306,10 @@ export default function Footer() {
 
         {/* Bottom Copyright & Disclaimer Bar */}
         <div className="mt-5 pt-4 border-t border-[#FDFBF2]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#EFE8D8]/75">
+          <p>&copy; 2026 Dr. Harshitha. All rights reserved.</p>
           <p>
-            &copy; {new Date().getFullYear()} Dr. Harshitha Medical. All rights reserved.
-          </p>
-          <p>
-            Information on this website is for patient education only and does not replace an
-            in-person medical consultation.
+            Medical disclaimer: Information on this website is for patient education only and does
+            not replace an in-person medical consultation.
           </p>
         </div>
       </div>

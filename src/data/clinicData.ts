@@ -96,6 +96,7 @@ export interface WhyChooseItem {
 }
 
 export const LOGO_PATH = '/assets/Dr._Harshitha_Medical_Logo_5eeff980.png';
+export const MONOGRAM_PATH = '/assets/Dr._Harshitha_Monogram.png';
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -953,13 +954,17 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
 ];
 
 export const CLINIC_CONTACT = {
-  addressLine1: '[Clinic Name & Suite / Building Placeholder]',
-  addressLine2: '[Street Address, Area, City – PIN Code Placeholder]',
-  phone: '[+91 XXXXX XXXXX]',
-  whatsappNumber: '[+91 XXXXX XXXXX]',
-  email: '[appointments@drharshithamedical.example]',
-  hours: '[Mon – Sat · 10:00 AM – 1:30 PM & 5:00 PM – 8:00 PM]',
-  sundayNote: '[Sunday: By Prior Appointment / Closed Placeholder]',
+  addressLine1: 'KIMS Cuddles',
+  addressLine2: 'Kondapur, Hyderabad',
+  phone: '+91 78931 21329',
+  whatsappNumber: '+91 78931 21329',
+  whatsappHref: 'https://wa.me/917893121329',
+  telHref: 'tel:+917893121329',
+  email: 'To be created',
+  hours: 'Monday to Saturday, 10 am – 6 pm',
+  sundayNote: 'Evening OPD: To be added once finalised',
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=KIMS+Cuddles+Kondapur+Hyderabad&output=embed',
 };
 
 export const CLINIC_SPECIALITIES: SpecialityItem[] = [

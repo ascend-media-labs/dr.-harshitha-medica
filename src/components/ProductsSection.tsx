@@ -51,8 +51,9 @@ export default function ProductsSection() {
             {CLINIC_PRODUCTS.map((product) => (
               <article
                 key={product.id}
-                className="flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+                className="group h-full"
               >
+                <div className="h-full flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
                 <div className="aspect-[16/10] bg-[#F7F2E4] overflow-hidden">
                   <img
                     src={product.image}
@@ -77,6 +78,7 @@ export default function ProductsSection() {
                     View Details
                   </button>
                 </div>
+                </div>
               </article>
             ))}
           </div>
@@ -85,8 +87,9 @@ export default function ProductsSection() {
             {PRODUCT_SLOT_TEMPLATES.map((slot, index) => (
               <article
                 key={slot.id}
-                className="flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+                className="group h-full"
               >
+                <div className="h-full flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
                 {/* Clean Editorial Visual Placeholder */}
                 <div className="aspect-[16/8] bg-[#F7F2E4] border-b border-[#542713]/10 flex flex-col items-center justify-center p-3 text-center">
                   <div className="w-10 h-10 rounded-full border border-[#542713]/20 bg-white flex items-center justify-center mb-1.5 text-[#542713]">
@@ -117,6 +120,7 @@ export default function ProductsSection() {
                   >
                     View Details
                   </button>
+                </div>
                 </div>
               </article>
             ))}

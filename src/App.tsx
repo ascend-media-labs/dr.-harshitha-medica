@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import AboutDoctor from './components/AboutDoctor';
 import CareForEveryStageSection from './components/CareForEveryStageSection';
+import CategoryDetailPage from './components/CategoryDetailPage';
 import ConditionsSection from './components/ConditionsSection';
 import ContactSection from './components/ContactSection';
 import FAQSection from './components/FAQSection';
@@ -12,7 +14,12 @@ import ServiceDetailPage from './components/ServiceDetailPage';
 import ServicesSection from './components/ServicesSection';
 import WhatsAppButton from './components/WhatsAppButton';
 import WhyChooseSection from './components/WhyChooseSection';
-import { CLINIC_SERVICES, type ServiceItem } from './data/clinicData';
+import {
+  CLINIC_SERVICES,
+  SERVICE_CATEGORIES,
+  type ServiceCategoryId,
+  type ServiceItem,
+} from './data/clinicData';
 
 export type IndividualSection =
   | 'about'
@@ -23,6 +30,7 @@ export type IndividualSection =
 export type ActiveView =
   | { kind: 'home' }
   | { kind: 'section'; section: IndividualSection }
+  | { kind: 'categoryDetail'; categoryId: ServiceCategoryId }
   | { kind: 'serviceDetail'; serviceId: string };
 
 const INDIVIDUAL_SECTIONS: ReadonlySet<string> = new Set([
@@ -34,6 +42,12 @@ const INDIVIDUAL_SECTIONS: ReadonlySet<string> = new Set([
 
 function getViewFromHash(): ActiveView {
   const hash = window.location.hash;
+  if (hash.startsWith('#category/')) {
+    const id = hash.slice('#category/'.length) as ServiceCategoryId;
+    if (SERVICE_CATEGORIES.some((c) => c.id === id)) {
+      return { kind: 'categoryDetail', categoryId: id };
+    }
+  }
   if (hash.startsWith('#service/')) {
     const id = hash.slice('#service/'.length);
     if (CLINIC_SERVICES.some((s) => s.id === id)) {
@@ -79,6 +93,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCategoryDetail = (categoryId: ServiceCategoryId) => {
+    window.location.hash = `#category/${categoryId}`;
+    setActiveView({ kind: 'categoryDetail', categoryId });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleBackToServices = () => {
     window.location.hash = '#services';
     setActiveView({ kind: 'section', section: 'services' });
@@ -95,7 +115,7 @@ export default function App() {
   const navbarActiveTab =
     activeView.kind === 'home'
       ? null
-      : activeView.kind === 'serviceDetail'
+      : activeView.kind === 'serviceDetail' || activeView.kind === 'categoryDetail'
       ? 'services'
       : activeView.section;
 
@@ -111,43 +131,70 @@ export default function App() {
       <Navbar forcedActiveTab={navbarActiveTab} />
 
       <main id="main-content" className="flex-1 overflow-x-clip">
-        {activeService ? (
-          <ServiceDetailPage
-            service={activeService}
-            onBackToServices={handleBackToServices}
-            onBookConsultation={handleSelectServiceForAppointment}
-            onSelectOtherService={handleOpenServiceDetail}
-          />
-        ) : activeView.kind === 'section' ? (
-          <>
-            {activeView.section === 'about' && <AboutDoctor isStandalone />}
-            {activeView.section === 'services' && (
-              <ServicesSection
-                onSelectServiceDetail={handleOpenServiceDetail}
-                onBookService={handleSelectServiceForAppointment}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={
+              activeService
+                ? `service-${activeService.id}`
+                : activeView.kind === 'categoryDetail'
+                ? `category-${activeView.categoryId}`
+                : activeView.kind === 'section'
+                ? `section-${activeView.section}`
+                : 'home'
+            }
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeService ? (
+              <ServiceDetailPage
+                service={activeService}
+                onBackToServices={handleBackToServices}
+                onBookConsultation={handleSelectServiceForAppointment}
+                onSelectOtherService={handleOpenServiceDetail}
               />
+            ) : activeView.kind === 'categoryDetail' ? (
+              <CategoryDetailPage
+                categoryId={activeView.categoryId}
+                onBackToServices={handleBackToServices}
+                onBookConsultation={handleSelectServiceForAppointment}
+                onSelectServiceDetail={handleOpenServiceDetail}
+              />
+            ) : activeView.kind === 'section' ? (
+              <>
+                {activeView.section === 'about' && <AboutDoctor isStandalone />}
+                {activeView.section === 'services' && (
+                  <ServicesSection
+                    onSelectServiceDetail={handleOpenServiceDetail}
+                    onSelectCategoryDetail={handleOpenCategoryDetail}
+                    onBookService={handleSelectServiceForAppointment}
+                  />
+                )}
+                {activeView.section === 'faqs' && <FAQSection isStandalone />}
+                {activeView.section === 'contact' && (
+                  <ContactSection preselectedService={preselectedService} />
+                )}
+              </>
+            ) : (
+              <>
+                <HeroCarousel />
+                <CareForEveryStageSection />
+                <AboutDoctor />
+                <ServicesSection
+                  onSelectServiceDetail={handleOpenServiceDetail}
+                  onSelectCategoryDetail={handleOpenCategoryDetail}
+                  onBookService={handleSelectServiceForAppointment}
+                />
+                <WhyChooseSection />
+                <ConditionsSection />
+                <FirstVisitSection />
+                <FAQSection />
+                <ContactSection preselectedService={preselectedService} />
+              </>
             )}
-            {activeView.section === 'faqs' && <FAQSection isStandalone />}
-            {activeView.section === 'contact' && (
-              <ContactSection preselectedService={preselectedService} />
-            )}
-          </>
-        ) : (
-          <>
-            <HeroCarousel />
-            <CareForEveryStageSection />
-            <AboutDoctor />
-            <ServicesSection
-              onSelectServiceDetail={handleOpenServiceDetail}
-              onBookService={handleSelectServiceForAppointment}
-            />
-            <WhyChooseSection />
-            <ConditionsSection />
-            <FirstVisitSection />
-            <FAQSection />
-            <ContactSection preselectedService={preselectedService} />
-          </>
-        )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer />

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Baby, CalendarHeart, Flower2, HeartPulse } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface ConditionLink {
   label: string;
@@ -112,11 +113,15 @@ export default function ConditionsSection() {
 
         {/* 4 Category Condition Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-          {CONDITION_GROUPS.map((group) => {
+          {CONDITION_GROUPS.map((group, index) => {
             const Icon = group.icon;
             return (
-              <article
+              <motion.article
                 key={group.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#FAF6EF] via-[#FAF6EF] to-[#EADCC8]/55 border border-[#D8AE88]/65 shadow-[0_6px_22px_rgba(94,59,46,0.05)] hover:border-[#B4654A]/45 transition-colors duration-200 flex flex-col"
               >
                 <div className="flex items-center justify-between gap-3 mb-3.5 pb-2.5 border-b border-[#D8AE88]/45">
@@ -145,7 +150,7 @@ export default function ConditionsSection() {
                     </a>
                   ))}
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

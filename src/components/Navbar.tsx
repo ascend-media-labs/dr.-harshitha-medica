@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { LOGO_PATH } from '../data/clinicData';
+import { Menu, X } from 'lucide-react';
+import { MONOGRAM_PATH } from '../data/clinicData';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
@@ -68,31 +68,34 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-t-2 border-t-[#542713] transition-all duration-300 backdrop-blur-md ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#FDFBF2]/95 border-b border-b-[#542713]/15 shadow-[0_10px_28px_-4px_rgba(84,39,19,0.14)]'
-          : 'bg-[#FDFBF2]/85 border-b border-b-[#542713]/10 shadow-[0_4px_16px_-2px_rgba(84,39,19,0.08)]'
+          ? 'bg-[#FAF6EF]/75 backdrop-blur-xl border-b border-[#D8AE88]/60 shadow-[0_8px_28px_-4px_rgba(94,59,46,0.12)]'
+          : 'bg-[#FAF6EF]/85 backdrop-blur-md border-b border-transparent'
       }`}
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 h-[64px] lg:h-[76px] flex items-center justify-between gap-3 lg:gap-6">
-        {/* Zone 1: Brand Logo */}
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 h-[72px] lg:h-[84px] flex items-center justify-between gap-4">
+        {/* Left Zone: Separate Monogram Mark + Horizontal Doctor Name */}
         <a
           href="#home"
           onClick={() => handleLinkClick('home')}
-          className="shrink-0 flex items-center focus-visible:rounded-md transition-opacity duration-200 hover:opacity-90"
-          aria-label="Dr. Harshitha Medical Home"
+          className="shrink-0 flex items-center gap-2.5 sm:gap-3.5 focus-visible:rounded-md transition-opacity duration-200 hover:opacity-90"
+          aria-label="Dr. P. Harshitha Home"
         >
           <img
-            src={LOGO_PATH}
-            alt="Dr. Harshitha — Gynaecologist & Laparoscopic Surgeon"
-            className="h-11 sm:h-12 lg:h-[52px] w-auto object-contain block"
+            src={MONOGRAM_PATH}
+            alt="Dr. Harshitha Monogram"
+            className="h-11 sm:h-12 lg:h-14 w-auto object-contain block shrink-0"
           />
+          <span className="font-serif text-2xl sm:text-[26px] lg:text-[30px] font-medium text-[#542713] tracking-[-0.01em] whitespace-nowrap leading-none">
+            Dr. P. Harshitha
+          </span>
         </a>
 
-        {/* Zone 2: Centered Glassmorphic Pill Desktop Navigation */}
+        {/* Center Zone: Balanced Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-[#542713]/[0.05] backdrop-blur-xl border border-[#542713]/12 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)]"
+          className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -101,27 +104,32 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 onClick={() => handleLinkClick(item.id)}
-                className={`px-3 xl:px-4 py-1.5 rounded-full text-[13px] xl:text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 ${
+                className={`group relative py-1.5 text-base xl:text-[17px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#FDFBF2]/45 backdrop-blur-md text-[#542713] border border-white/70 shadow-[0_6px_16px_-2px_rgba(84,39,19,0.16),inset_0_1px_1px_rgba(255,255,255,0.85)]'
-                    : 'text-[#6E4B3A] border border-transparent hover:text-[#542713] hover:bg-[#FDFBF2]/25 hover:backdrop-blur-sm'
+                    ? 'text-[#542713]'
+                    : 'text-[#6E4B3A] hover:text-[#542713]'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#B4654A] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: Primary Appointment CTA + Mobile Menu Toggle */}
+        {/* Right Zone: Pill CTA + Mobile Toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
             onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs lg:text-sm font-medium rounded-full bg-[#542713] text-[#FDFBF2] shadow-[0_4px_14px_rgba(84,39,19,0.20)] hover:bg-[#3B1A0B] hover:shadow-[0_6px_20px_rgba(84,39,19,0.28)] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-6 lg:px-7 py-3 text-sm lg:text-base font-medium rounded-full bg-gradient-to-r from-[#B4654A] to-[#9E533A] text-[#FAF6EF] shadow-[0_4px_14px_rgba(180,101,74,0.28)] hover:from-[#9E533A] hover:to-[#88442E] hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0"
           >
-            <span>Book Appointment</span>
-            <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+            Meet Dr. Harshitha
           </a>
 
           <button
@@ -130,7 +138,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#542713]/15 text-[#542713] bg-white shadow-sm hover:bg-[#F7F2E4] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D8AE88]/70 text-[#542713] bg-white shadow-sm hover:bg-[#EADCC8]/50 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -141,7 +149,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden bg-[#FDFBF2]/98 backdrop-blur-md border-t border-[#542713]/12 px-4 sm:px-6 py-4 shadow-[0_12px_30px_rgba(84,39,19,0.12)]"
+          className="lg:hidden bg-[#FAF6EF]/98 backdrop-blur-md border-t border-[#D8AE88]/40 px-4 sm:px-6 py-4 shadow-[0_12px_30px_rgba(94,59,46,0.12)]"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
@@ -153,14 +161,14 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
                   onClick={() => handleLinkClick(item.id)}
                   className={`min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'bg-[#FDFBF2]/50 backdrop-blur-md text-[#542713] border border-white/70 shadow-[0_4px_14px_rgba(84,39,19,0.07),inset_0_1px_1px_rgba(255,255,255,0.8)]'
-                      : 'text-[#6E4B3A] hover:bg-[#F7F2E4]/60 hover:text-[#542713]'
+                      ? 'bg-[#EADCC8]/70 text-[#542713] border-l-2 border-[#B4654A]'
+                      : 'text-[#6E4B3A] hover:bg-[#EADCC8]/40 hover:text-[#542713]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
                     <span
-                      className="w-2 h-2 rounded-full bg-[#542713]"
+                      className="w-2 h-2 rounded-full bg-[#B4654A]"
                       aria-hidden="true"
                     />
                   )}
@@ -170,10 +178,9 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
             <a
               href="#contact"
               onClick={() => handleLinkClick('contact')}
-              className="mt-2 min-h-[44px] px-5 py-3 rounded-full bg-[#542713] text-[#FDFBF2] text-sm font-medium inline-flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#3B1A0B] transition-colors"
+              className="mt-2 min-h-[44px] px-5 py-3 rounded-full bg-gradient-to-r from-[#B4654A] to-[#9E533A] text-[#FAF6EF] text-sm font-medium inline-flex items-center justify-center shadow-sm hover:from-[#9E533A] hover:to-[#88442E] transition-colors"
             >
-              <span>Book Appointment</span>
-              <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+              Meet Dr. Harshitha
             </a>
           </nav>
         </div>
