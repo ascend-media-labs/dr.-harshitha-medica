@@ -35,11 +35,11 @@ export default function WhyChooseSection() {
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="mb-3 sm:mb-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
             <span>Why Patients Choose Her</span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
+          <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
             Care You Can Trust.
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">

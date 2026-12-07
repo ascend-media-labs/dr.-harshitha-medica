@@ -53,11 +53,11 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
 
           {/* Right Column: Personal Story, Qualifications Summary & CTAs */}
           <div className="flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
               <span>About Dr. Harshitha</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
+            <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
               {DOCTOR_PROFILE.name}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-[#8E4E34] mt-0.5 mb-2 sm:whitespace-nowrap">

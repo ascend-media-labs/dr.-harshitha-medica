@@ -77,7 +77,7 @@ export default function HeroCarousel() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left Column: Editorial Copy, Doctor Lockup & CTAs */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#F3E5CE]/80 border border-[#C9B393]/70 text-[11px] sm:text-xs font-semibold tracking-wide text-[#542713] mb-3 shadow-xs">
+              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#F3E5CE]/80 border border-[#C9B393]/70 text-xs font-medium tracking-[0.2em] uppercase text-[#542713] mb-3 shadow-xs">
                 <span
                   aria-hidden="true"
                   className="w-1.5 h-1.5 rounded-full bg-[#8E4E34]"
@@ -85,23 +85,23 @@ export default function HeroCarousel() {
                 <span>OBGYN &amp; Laparoscopic Surgeon · Hyderabad</span>
               </div>
 
-              <h1 className="font-serif text-[clamp(2.1rem,4.3vw,3.75rem)] font-semibold text-[#3B1A0B] leading-[1.06] tracking-[-0.015em] mb-3">
+              <h1 className="font-serif text-[clamp(2.5rem,4.5vw,4.5rem)] font-normal text-[#3B1A0B] leading-[1.06] tracking-[-0.015em] mb-3">
                 Care that feels like{' '}
-                <span className="italic font-medium text-[#6E3A24]">comfort.</span>
+                <span className="italic font-normal text-[#6E3A24]">comfort.</span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-[17px] text-[#542713]/85 leading-relaxed max-w-2xl mb-4">
+              <p className="text-base sm:text-[17px] text-[#542713]/85 leading-[1.6] max-w-2xl mb-4">
                 Gentle, honest care for your pregnancy, your periods and every stage in
                 between, from a doctor you can talk to openly.
               </p>
 
               {/* Doctor Identity & Tagline Lockup */}
               <div className="mb-5 pl-3.5 border-l-2 border-[#C9A96E] space-y-0.5">
-                <p className="text-sm sm:text-base font-semibold text-[#3B1A0B]">
+                <p className="text-sm sm:text-base font-medium text-[#3B1A0B]">
                   Dr. P. Harshitha ·{' '}
-                  <span className="font-medium text-[#6E4B3A]">MBBS, MS (OBG), FMAS</span>
+                  <span className="font-normal text-[#6E4B3A]">MBBS, MS (OBG), FMAS</span>
                 </p>
-                <p className="font-serif italic text-sm sm:text-base text-[#6E4B3A]">
+                <p className="font-serif italic text-xl sm:text-2xl text-[#6E3A24]">
                   &ldquo;Every woman, heard and honestly cared for.&rdquo;
                 </p>
               </div>

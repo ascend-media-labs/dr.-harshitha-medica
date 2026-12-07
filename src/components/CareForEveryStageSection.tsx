@@ -380,11 +380,11 @@ export default function CareForEveryStageSection() {
         <div className="mb-4 sm:mb-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-semibold tracking-[0.12em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EADCC8]/85 border border-[#D8AE88]/80 text-xs font-medium tracking-[0.2em] uppercase text-[#5E3B2E] shadow-2xs mb-2">
                 <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#B4654A]" />
                 <span>Care for Every Stage</span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
+              <h2 className="font-serif text-[clamp(2rem,2.5vw,2.5rem)] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
                 Whatever brings you here, you&apos;re welcome.
               </h2>
             </div>
