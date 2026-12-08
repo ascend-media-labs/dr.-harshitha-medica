@@ -199,7 +199,7 @@ export default function HeroCarousel() {
           </motion.div>
 
           {/* Portrait */}
-          <div className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[470px] lg:-translate-x-4 xl:-translate-x-8">
+          <div className="relative order-first mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:order-none lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[470px] lg:-translate-x-4 xl:-translate-x-8">
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
