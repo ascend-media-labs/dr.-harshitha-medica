@@ -118,7 +118,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="mt-5 space-y-3 text-left text-[15px] sm:text-justify leading-relaxed text-taupe [hyphens:auto]">
+              <div className="mt-5 space-y-3 text-justify text-[15px] leading-relaxed text-taupe [hyphens:auto]">
                 <p>
                   {DOCTOR_PROFILE.introduction} {DOCTOR_PROFILE.gynaecologyExpertise}
                 </p>

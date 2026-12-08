@@ -72,6 +72,16 @@
     text-wrap: pretty;
   }
 
+  /* Justify body copy site-wide (all screen sizes). Centred blocks keep their centring.
+     Hyphenation keeps word gaps even on narrow phone columns. */
+  :where(p, blockquote):not(.text-center, .text-center *, .text-right) {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+  }
+
   img {
     user-select: none;
   }
@@ -249,4 +259,21 @@
 @media (hover: none) {
   /* Touch screens have no hover: show the gold fill once in view */
   .footer-signature-fill { clip-path: inset(0 0 0 0); opacity: 0.35; }
+}
+
+/* iOS Safari zooms into any focused field under 16px. Keep fields at 16px on
+   phones so tapping an input never zooms the page (pinch-zoom still works). */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
 }
