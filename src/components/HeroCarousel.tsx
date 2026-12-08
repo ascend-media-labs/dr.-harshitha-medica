@@ -106,7 +106,7 @@ export default function HeroCarousel() {
           </svg>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-10 lg:pt-6">
+        <div className="relative mx-auto grid w-full max-w-[1280px] xl:max-w-[1440px] xl:px-12 2xl:max-w-[1600px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-10 lg:pt-6">
           {/* Copy */}
           <motion.div style={{ y: copyY, opacity: copyOpacity }} className="lg:col-span-7">
             <motion.div

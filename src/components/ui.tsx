@@ -31,7 +31,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 ${className}`}>
+    <div className={`mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 xl:max-w-[1440px] xl:px-12 2xl:max-w-[1600px] ${className}`}>
       {children}
     </div>
   );

@@ -76,7 +76,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-4 rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-premium)] ${
+          className={`mx-auto flex max-w-[1280px] xl:max-w-[1440px] 2xl:max-w-[1600px] items-center justify-between gap-4 rounded-full border px-3 sm:px-4 transition-all duration-500 ease-[var(--ease-premium)] ${
             isScrolled || mobileMenuOpen
               ? 'h-[64px] border-white/70 bg-cream/80 shadow-[0_18px_50px_-18px_rgba(84,39,19,0.35)] backdrop-blur-xl'
               : 'h-[72px] border-transparent bg-cream/40 backdrop-blur-md'
