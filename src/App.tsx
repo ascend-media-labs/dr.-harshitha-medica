@@ -182,6 +182,7 @@ export default function App() {
                 <CareForEveryStageSection />
                 <AboutDoctor />
                 <ServicesSection
+                  compact
                   onSelectServiceDetail={handleOpenServiceDetail}
                   onSelectCategoryDetail={handleOpenCategoryDetail}
                   onBookService={handleSelectServiceForAppointment}

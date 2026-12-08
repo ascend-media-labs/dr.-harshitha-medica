@@ -22,6 +22,8 @@ interface ServicesSectionProps {
   onSelectServiceDetail: (service: ServiceItem) => void;
   onSelectCategoryDetail?: (categoryId: ServiceCategoryId) => void;
   onBookService?: (serviceTitle: string) => void;
+  /** Home page: four compact cards in one row that open each category page. */
+  compact?: boolean;
 }
 
 export const CATEGORY_IMAGES: Record<ServiceCategoryId, { src: string; alt: string }> = {
@@ -47,7 +49,11 @@ export default function ServicesSection({
   onSelectServiceDetail,
   onSelectCategoryDetail,
   onBookService,
+  compact = false,
 }: ServicesSectionProps) {
+  if (compact) {
+    return <CompactServices onSelectCategoryDetail={onSelectCategoryDetail} onSelectServiceDetail={onSelectServiceDetail} />;
+  }
   return (
     <section id="services" className="relative overflow-hidden bg-sand/60 py-10 sm:py-12 lg:py-14">
       <Container>
@@ -189,6 +195,98 @@ export default function ServicesSection({
             </div>
           </div>
         </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+function CompactServices({
+  onSelectCategoryDetail,
+  onSelectServiceDetail,
+}: Pick<ServicesSectionProps, 'onSelectCategoryDetail' | 'onSelectServiceDetail'>) {
+  return (
+    <section id="services" className="relative overflow-hidden bg-sand/60 py-10 sm:py-12 lg:py-14">
+      <Container>
+        <SectionHeader
+          eyebrow="Our Services"
+          title="Comprehensive"
+          accent="women’s healthcare."
+          description="From periods to pregnancy, surgery to wellness — expert, compassionate care at every stage of your journey."
+          action={
+            <a href="#services" className={buttonClass('outline', 'md')}>
+              View all services
+              <ButtonArrow />
+            </a>
+          }
+        />
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+        >
+          {SERVICE_CATEGORIES.map((category) => {
+            const count = CLINIC_SERVICES.filter((s) => s.categoryId === category.id).length;
+            const img = CATEGORY_IMAGES[category.id];
+            const open = () => {
+              if (onSelectCategoryDetail) onSelectCategoryDetail(category.id);
+              else {
+                const first = CLINIC_SERVICES.find((s) => s.categoryId === category.id);
+                if (first) onSelectServiceDetail(first);
+              }
+            };
+            return (
+              <motion.button
+                key={category.id}
+                type="button"
+                onClick={open}
+                aria-label={`Explore ${category.title}: ${count} services`}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
+                }}
+                className="group relative flex w-[72vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-line bg-white text-left shadow-[0_18px_50px_-36px_rgba(84,39,19,0.45)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-36px_rgba(84,39,19,0.55)] cursor-pointer sm:w-[42vw] lg:w-auto lg:max-w-none"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-[1.08]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cocoa-deep/80 via-cocoa-deep/10 to-transparent" />
+                  <span className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-cream/90 backdrop-blur-sm">
+                    <CategoryHeaderIcon categoryId={category.id} />
+                  </span>
+                  <span className="absolute right-4 top-3 font-serif text-3xl font-light italic text-cream/85">
+                    {category.number}
+                  </span>
+                  <span className="absolute bottom-3 left-4 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-medium text-cocoa backdrop-blur-sm">
+                    {count} services
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-serif text-[1.35rem] font-medium leading-tight text-cocoa">
+                    {category.title}
+                  </h3>
+                  <div className="mt-2 flex-1">
+                    <p className="line-clamp-3 text-[13px] leading-relaxed text-taupe">{category.intro}</p>
+                  </div>
+                  <span className="mt-4 flex items-center justify-between border-t border-line pt-3.5 text-sm font-medium text-cocoa">
+                    Explore details
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-sand text-clay transition-all duration-500 group-hover:rotate-45 group-hover:bg-clay group-hover:text-cream">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </span>
+                </div>
+              </motion.button>
+            );
+          })}
+        </motion.div>
       </Container>
     </section>
   );

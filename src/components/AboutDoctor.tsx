@@ -37,24 +37,24 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
   return (
     <section
       id="about"
-      className={`relative overflow-hidden bg-white ${
-        isStandalone ? 'pb-10 pt-4 sm:pb-12 sm:pt-6' : 'py-10 sm:py-12 lg:py-14'
+      className={`relative overflow-clip bg-white ${
+        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'pb-10 pt-6 sm:pb-12 sm:pt-8 lg:pb-14 lg:pt-8'
       }`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-blush/50 blur-3xl"
       />
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-16">
+      <Container className="relative">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Portrait */}
-          <Reveal x={-30} y={0} className="relative mx-auto w-full max-w-[480px] lg:col-span-5 lg:h-full lg:max-w-none">
-            <div className="relative lg:h-full">
+          <Reveal x={-30} y={0} className="relative mx-auto w-full max-w-[420px] lg:sticky lg:top-24 lg:col-span-5 lg:max-w-none lg:self-start">
+            <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -right-5 h-full w-full rounded-[36px] border border-gold/60"
+                className="absolute -bottom-4 -right-4 h-full w-full rounded-[32px] border border-gold/60"
               />
-              <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[520px] rounded-[36px] bg-sand shadow-[0_40px_80px_-30px_rgba(84,39,19,0.45)]">
+              <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:h-[min(calc(100svh-8rem),600px)] rounded-[32px] bg-sand shadow-[0_40px_80px_-30px_rgba(84,39,19,0.45)]">
                 {!imageError ? (
                   <motion.img
                     initial={{ scale: 1.15 }}
@@ -84,7 +84,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
-                className="absolute -left-4 top-8 grid h-28 w-28 place-items-center rounded-full bg-cocoa text-center text-cream shadow-[0_20px_40px_-12px_rgba(46,20,8,0.6)] sm:-left-8 sm:h-32 sm:w-32"
+                className="absolute -left-3 top-6 grid h-24 w-24 place-items-center rounded-full bg-cocoa text-center text-cream shadow-[0_20px_40px_-12px_rgba(46,20,8,0.6)] sm:-left-6 sm:h-28 sm:w-28"
               >
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow">
                   <defs>
@@ -94,7 +94,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                     <textPath href="#badge-circle">MBBS · MS (OBG) · FMAS ·</textPath>
                   </text>
                 </svg>
-                <Award className="h-8 w-8 text-gold" />
+                <Award className="h-7 w-7 text-gold" />
               </motion.div>
             </div>
           </Reveal>
@@ -104,7 +104,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             <Reveal>
               <Eyebrow>About Dr. Harshitha</Eyebrow>
             </Reveal>
-            <h2 className="mt-5 font-serif text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.02] text-cocoa">
+            <h2 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.05] text-cocoa">
               {isStandalone ? (
                 <AnimatedWords text={DOCTOR_PROFILE.name} immediate />
               ) : (
@@ -112,13 +112,13 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               )}
             </h2>
             <Reveal delay={0.1}>
-              <p className="mt-3 text-sm font-medium uppercase tracking-[0.16em] text-clay">
+              <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-clay sm:text-[13px]">
                 {DOCTOR_PROFILE.specialty}
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="mt-7 space-y-4 text-[17px] leading-relaxed text-taupe">
+              <div className="mt-5 space-y-3 text-left text-[15px] sm:text-justify leading-relaxed text-taupe [hyphens:auto]">
                 <p>
                   {DOCTOR_PROFILE.introduction} {DOCTOR_PROFILE.gynaecologyExpertise}
                 </p>
@@ -127,7 +127,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </Reveal>
 
             <Reveal delay={0.2}>
-              <blockquote className="mt-7 rounded-2xl bg-sand/70 px-6 py-5 font-serif text-xl italic leading-snug text-cocoa sm:text-2xl">
+              <blockquote className="mt-5 rounded-2xl border-l-2 border-gold bg-sand/70 px-5 py-4 font-serif text-lg italic leading-snug text-cocoa sm:text-xl">
                 &ldquo;{DOCTOR_PROFILE.carePhilosophy}&rdquo;
               </blockquote>
             </Reveal>
@@ -137,7 +137,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
-              className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2"
+              className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
               {DOCTOR_PROFILE.editableCredentials.map((item, i) => {
                 const Icon = CREDENTIAL_ICONS[i % CREDENTIAL_ICONS.length];
@@ -145,16 +145,16 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                   <motion.div
                     key={item.label}
                     variants={fadeUpChild}
-                    className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors duration-300 hover:border-clay/40"
+                    className="flex items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition-colors duration-300 hover:border-clay/40"
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blush/70 text-clay">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blush/70 text-clay">
                       <Icon className="h-[18px] w-[18px]" />
                     </span>
                     <div>
                       <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-taupe">
                         {item.label}
                       </dt>
-                      <dd className="mt-1 text-sm font-medium leading-snug text-cocoa">
+                      <dd className="mt-0.5 text-[13px] font-medium leading-snug text-cocoa">
                         {item.value}
                       </dd>
                     </div>
@@ -164,25 +164,26 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </motion.dl>
 
             <Reveal delay={0.1}>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="#contact" className={buttonClass('dark', 'md')}>
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                <a href="#contact" className={buttonClass('dark', 'sm')}>
                   Schedule a consultation
                   <ButtonArrow />
                 </a>
                 {!isStandalone && (
-                  <a href="#about" className={buttonClass('outline', 'md')}>
+                  <a href="#about" className={buttonClass('outline', 'sm')}>
                     Read full credentials
                   </a>
                 )}
-                <a href="#services" className={buttonClass('outline', 'md')}>
+                <a href="#services" className={buttonClass('outline', 'sm')}>
                   View clinical services
                 </a>
               </div>
             </Reveal>
+
+            {isStandalone && <FullCredentials />}
           </div>
         </div>
 
-        {isStandalone && <FullCredentials />}
       </Container>
     </section>
   );
@@ -240,21 +241,23 @@ function InfoCard({
   title,
   children,
   delay = 0,
+  className = '',
 }: {
   icon: ReactNode;
   title: string;
   children: ReactNode;
   delay?: number;
+  className?: string;
 }) {
   return (
-    <Reveal delay={delay} className="h-full">
+    <Reveal delay={delay} className={`h-full ${className}`}>
       <div
         onMouseMove={handleSpotlight}
-        className="spotlight h-full rounded-[28px] border border-line bg-white p-7 sm:p-8 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(84,39,19,0.3)]"
+        className="spotlight h-full rounded-[24px] border border-line bg-white p-5 sm:p-6 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(84,39,19,0.3)]"
       >
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-4 flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-cocoa text-gold">{icon}</span>
-          <h3 className="font-serif text-2xl font-medium text-cocoa">{title}</h3>
+          <h3 className="font-serif text-xl font-medium text-cocoa">{title}</h3>
         </div>
         {children}
       </div>
@@ -264,8 +267,8 @@ function InfoCard({
 
 function FullCredentials() {
   return (
-    <div className="mt-10 space-y-6 sm:mt-12">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div className="mt-8 space-y-4">
+      <div className="grid grid-cols-1 gap-4">
         <InfoCard icon={<GraduationCap className="h-5 w-5" />} title="Qualifications">
           <Timeline
             items={DOCTOR_PROFILE.qualifications.map((q) => ({
@@ -291,7 +294,7 @@ function FullCredentials() {
         </InfoCard>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <InfoCard icon={<Award className="h-5 w-5" />} title="Specialist Training">
           <BulletList items={DOCTOR_PROFILE.specialistTraining} />
         </InfoCard>
@@ -312,6 +315,7 @@ function FullCredentials() {
         <InfoCard
           icon={<BookOpenCheck className="h-5 w-5" />}
           title="Research & Presentations"
+          className="md:col-span-2"
           delay={0.16}
         >
           <ul className="space-y-3.5 text-[15px] leading-relaxed text-taupe">

@@ -169,6 +169,38 @@ export function SectionHeader({
   const centered = align === 'center';
   const titleColor = tone === 'dark' ? 'text-cream' : 'text-cocoa';
   const descColor = tone === 'dark' ? 'text-cream/70' : 'text-taupe';
+  const actionNode = action ? (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
+      className="shrink-0"
+    >
+      {action}
+    </motion.div>
+  ) : null;
+  const heading = (
+    <h2
+      className={`font-serif font-medium leading-[1.04] ${
+        singleLine
+          ? 'min-w-0 whitespace-nowrap text-[clamp(1.1rem,5.1vw,3.4rem)] lg:text-[clamp(2rem,4.2vw,3.65rem)]'
+          : 'mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)]'
+      } ${titleColor}`}
+    >
+      <AnimatedWords text={title} />
+      {accent && (
+        <>
+          {' '}
+          <AnimatedWords
+            text={accent}
+            delay={0.15}
+            wordClassName={`italic font-normal ${tone === 'dark' ? 'text-gold' : 'text-clay'}`}
+          />
+        </>
+      )}
+    </h2>
+  );
   return (
     <div
       className={`mb-7 sm:mb-9 flex flex-col gap-6 ${
@@ -184,21 +216,14 @@ export function SectionHeader({
         >
           <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
         </motion.div>
-        <h2
-          className={`mt-5 font-serif font-medium leading-[1.04] ${singleLine ? "whitespace-nowrap text-[clamp(1.1rem,5.1vw,3.4rem)]" : "text-[clamp(2.1rem,4.4vw,3.6rem)]"} ${titleColor}`}
-        >
-          <AnimatedWords text={title} />
-          {accent && (
-            <>
-              {' '}
-              <AnimatedWords
-                text={accent}
-                delay={0.15}
-                wordClassName={`italic font-normal ${tone === 'dark' ? 'text-gold' : 'text-clay'}`}
-              />
-            </>
-          )}
-        </h2>
+        {singleLine ? (
+          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+            {heading}
+            {actionNode}
+          </div>
+        ) : (
+          heading
+        )}
         {description && (
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -213,17 +238,7 @@ export function SectionHeader({
           </motion.p>
         )}
       </div>
-      {action && (
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
-          className="shrink-0"
-        >
-          {action}
-        </motion.div>
-      )}
+      {!singleLine && actionNode}
     </div>
   );
 }

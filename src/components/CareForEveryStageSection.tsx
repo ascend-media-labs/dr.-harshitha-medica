@@ -88,7 +88,7 @@ export default function CareForEveryStageSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+          className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 pt-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {CARE_STAGE_CARDS.map((card, index) => (
             <motion.a
@@ -96,43 +96,43 @@ export default function CareForEveryStageSection() {
               href="#contact"
               variants={fadeUpChild}
               onMouseMove={handleSpotlight}
-              className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white/70 p-7 sm:p-8 transition-all duration-500 ease-[var(--ease-premium)] hover:-translate-y-1.5 hover:border-clay/30 hover:bg-white hover:shadow-[0_30px_60px_-28px_rgba(84,39,19,0.35)]"
+              className="spotlight group relative flex w-[46vw] max-w-[200px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-line bg-white/70 p-4 transition-all duration-500 ease-[var(--ease-premium)] hover:-translate-y-1 hover:border-clay/30 hover:bg-white hover:shadow-[0_24px_48px_-26px_rgba(84,39,19,0.35)] sm:w-[30vw] lg:w-auto lg:max-w-none xl:p-5"
             >
               <div className="flex items-start justify-between">
-                <div className="relative grid h-24 w-24 place-items-center">
+                <div className="relative grid h-16 w-16 place-items-center xl:h-[72px] xl:w-[72px]">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-2 rounded-full bg-blush/80 blur-xl transition-all duration-500 group-hover:scale-125 group-hover:bg-tan/60"
+                    className="absolute inset-1.5 rounded-full bg-blush/80 blur-lg transition-all duration-500 group-hover:scale-125 group-hover:bg-tan/60"
                   />
                   <motion.img
                     src={card.iconSrc}
                     alt={card.iconAlt}
-                    animate={{ y: [0, -6, 0] }}
+                    animate={{ y: [0, -4, 0] }}
                     transition={{
                       duration: 4.5,
                       repeat: Infinity,
                       ease: 'easeInOut',
                       delay: index * 0.35,
                     }}
-                    className="relative h-24 w-24 object-contain drop-shadow-[0_14px_20px_rgba(84,39,19,0.22)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+                    className="relative h-16 w-16 max-w-none object-contain drop-shadow-[0_10px_14px_rgba(84,39,19,0.22)] xl:h-[72px] xl:w-[72px] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
                   />
                 </div>
-                <span className="font-serif text-sm italic text-taupe/60">
+                <span className="font-serif text-xs italic text-taupe/60">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
 
-              <h3 className="mt-6 font-serif text-[1.7rem] font-medium leading-tight text-cocoa">
+              <h3 className="mt-3 font-serif text-lg font-medium leading-tight text-cocoa xl:text-xl">
                 {card.title}
               </h3>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-taupe">
+              <p className="mt-1.5 flex-1 text-[13px] leading-snug text-taupe">
                 {card.description}
               </p>
 
-              <div className="mt-7 flex items-center justify-between border-t border-line pt-5">
-                <span className="text-sm font-medium text-cocoa">Talk to Dr. Harshitha</span>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-cocoa transition-all duration-500 group-hover:rotate-45 group-hover:border-clay group-hover:bg-clay group-hover:text-cream">
-                  <ArrowUpRight className="h-4 w-4" />
+              <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+                <span className="text-xs font-medium text-cocoa">Talk to doctor</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-line text-cocoa transition-all duration-500 group-hover:rotate-45 group-hover:border-clay group-hover:bg-clay group-hover:text-cream">
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </motion.a>

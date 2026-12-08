@@ -89,8 +89,8 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
             className="group flex shrink-0 items-center gap-2.5 pl-1"
             aria-label="Dr. P. Harshitha — Home"
           >
-            <span className="relative grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_6px_18px_-6px_rgba(84,39,19,0.35)] ring-1 ring-line transition-transform duration-500 group-hover:rotate-[8deg]">
-              <img src={MONOGRAM_PATH} alt="" className="h-8 w-auto object-contain" />
+            <span className="relative grid shrink-0 place-items-center bg-transparent transition-transform duration-500 group-hover:scale-105">
+              <img src={MONOGRAM_PATH} alt="" className="h-10 w-auto max-w-none object-contain sm:h-11" />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-serif text-[22px] sm:text-2xl font-semibold text-cocoa">
