@@ -33,19 +33,19 @@ const STATS = [
 const MEDALLIONS = [
   {
     src: '/assets/hero_laparoscopy_line.png',
-    className: 'left-[-6%] top-[18%] h-20 w-20 sm:h-24 sm:w-24',
+    className: 'left-[-5%] top-[16%] h-14 w-14 p-2 sm:h-24 sm:w-24 sm:p-3',
     dy: -10,
     delay: 0,
   },
   {
     src: '/assets/hero_maternal_line.png',
-    className: 'right-[-8%] top-[8%] h-24 w-24 sm:h-28 sm:w-28',
+    className: 'right-[-5%] top-[6%] h-16 w-16 p-2 sm:right-[-8%] sm:h-28 sm:w-28 sm:p-3',
     dy: 12,
     delay: 0.8,
   },
   {
     src: '/assets/hero_uterus_line.png',
-    className: 'right-[-4%] bottom-[30%] h-16 w-16 sm:h-20 sm:w-20',
+    className: 'right-[-4%] bottom-[34%] h-12 w-12 p-2 sm:bottom-[30%] sm:h-20 sm:w-20 sm:p-3',
     dy: -8,
     delay: 1.4,
   },
@@ -257,7 +257,7 @@ export default function HeroCarousel() {
                     scale: { duration: 0.8, delay: 1 + m.delay * 0.3, ease: EASE },
                     y: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: m.delay },
                   }}
-                  className={`absolute hidden rounded-full border border-white/80 bg-cream/80 p-3 shadow-[0_18px_40px_-14px_rgba(84,39,19,0.4)] backdrop-blur-md sm:block ${m.className}`}
+                  className={`absolute block rounded-full border border-white/80 bg-cream/80 shadow-[0_18px_40px_-14px_rgba(84,39,19,0.4)] backdrop-blur-md ${m.className}`}
                 >
                   <img src={m.src} alt="" className="h-full w-full object-contain mix-blend-multiply" />
                 </motion.div>
