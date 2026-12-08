@@ -17,7 +17,7 @@ import { CLINIC_CONTACT } from '../data/clinicData';
 import { ButtonArrow, Container, EASE, Reveal, SectionHeader, SoftBlob, buttonClass } from './ui';
 
 const inputClass = (hasError?: boolean) =>
-  `peer w-full min-h-[52px] rounded-2xl border bg-cream/60 px-4 text-[15px] text-cocoa placeholder:text-taupe/50 transition-all duration-300 focus:bg-white focus:outline-none focus:ring-4 ${
+  `peer w-full min-h-[44px] rounded-xl border bg-cream/60 px-3.5 text-sm text-cocoa placeholder:text-taupe/50 transition-all duration-300 focus:bg-white focus:outline-none focus:ring-4 ${
     hasError
       ? 'border-[#B91C1C]/60 bg-[#FEF2F2]/60 focus:border-[#B91C1C] focus:ring-[#B91C1C]/10'
       : 'border-line hover:border-tan focus:border-clay focus:ring-clay/10'
@@ -41,7 +41,7 @@ function Field({
     <div>
       <LabelTag
         {...(id ? { htmlFor: id } : {})}
-        className="mb-2 block text-[13px] font-medium text-cocoa"
+        className="mb-1.5 block text-[12.5px] font-medium text-cocoa"
       >
         {label}
         {optional ? (
@@ -57,7 +57,7 @@ function Field({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-2 flex items-center gap-1.5 overflow-hidden text-[13px] text-[#8C2D19]"
+            className="mt-1 flex items-center gap-1.5 overflow-hidden text-[13px] text-[#8C2D19]"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>{error}</span>
@@ -279,7 +279,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14"
+      className="relative overflow-hidden bg-cream pb-10 pt-6 sm:pb-12 sm:pt-7 lg:pb-14 lg:pt-8"
     >
       <SoftBlob className="-left-40 top-40 h-[480px] w-[480px] opacity-50" color="bg-blush" />
       <Container className="relative">
@@ -287,28 +287,29 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
           eyebrow="Booking & Contact"
           title="Book your"
           accent="consultation."
+          split
           description="Choose a time that suits you, and Dr. Harshitha’s team will confirm your appointment."
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left: details + map */}
           <Reveal x={-20} y={0} className="lg:col-span-5">
             <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-cocoa text-cream">
-              <div className="space-y-6 p-7 sm:p-9">
-                <h3 className="font-serif text-3xl font-medium">Visit the clinic</h3>
+              <div className="space-y-4 p-6 sm:p-7">
+                <h3 className="font-serif text-2xl font-medium">Visit the clinic</h3>
 
-                <ContactRow icon={<MapPin className="h-5 w-5" />} label="Consulting at">
+                <ContactRow icon={<MapPin className="h-4 w-4" />} label="Consulting at">
                   {CLINIC_CONTACT.addressLine1}, {CLINIC_CONTACT.addressLine2}
                 </ContactRow>
 
-                <ContactRow icon={<Clock className="h-5 w-5" />} label="OPD timings">
+                <ContactRow icon={<Clock className="h-4 w-4" />} label="OPD timings">
                   <span className="tabular-nums">{CLINIC_CONTACT.hours}</span>
                   <span className="mt-1 block text-sm text-cream/50">{CLINIC_CONTACT.sundayNote}</span>
                 </ContactRow>
 
-                <ContactRow icon={<Phone className="h-5 w-5" />} label="Phone / WhatsApp">
+                <ContactRow icon={<Phone className="h-4 w-4" />} label="Phone / WhatsApp">
                   <span className="tabular-nums">{CLINIC_CONTACT.phone}</span>
-                  <span className="mt-3 flex flex-wrap gap-2">
+                  <span className="mt-2 flex flex-wrap gap-2">
                     <a href={CLINIC_CONTACT.telHref} className={buttonClass('light', 'sm')}>
                       <Phone className="h-3.5 w-3.5" />
                       Call now
@@ -325,12 +326,12 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                   </span>
                 </ContactRow>
 
-                <ContactRow icon={<Mail className="h-5 w-5" />} label="Email">
+                <ContactRow icon={<Mail className="h-4 w-4" />} label="Email">
                   <span className="italic text-cream/60">{CLINIC_CONTACT.email}</span>
                 </ContactRow>
               </div>
 
-              <div className="relative mt-auto min-h-[240px] flex-1 border-t border-cream/10">
+              <div className="relative mt-auto min-h-[170px] flex-1 border-t border-cream/10">
                 <iframe
                   title="KIMS Cuddles, Kondapur, Hyderabad — Google Map"
                   src={CLINIC_CONTACT.mapEmbedUrl}
@@ -344,7 +345,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
 
           {/* Right: form */}
           <Reveal x={20} y={0} delay={0.1} className="lg:col-span-7">
-            <div className="h-full rounded-[32px] border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(84,39,19,0.45)] sm:p-10">
+            <div className="h-full rounded-[28px] border border-line bg-white p-5 shadow-[0_30px_80px_-50px_rgba(84,39,19,0.45)] sm:p-7">
               <AnimatePresence mode="wait">
                 {submittedSummary ? (
                   <motion.div
@@ -452,9 +453,9 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     transition={{ duration: 0.4 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-5"
+                    className="space-y-3.5"
                   >
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                       <Field id="patient-name" label="Name" error={errors.name}>
                         <input
                           id="patient-name"
@@ -503,7 +504,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                       </Field>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                       <Field id="appointment-date" label="Preferred date" error={errors.date}>
                         <input
                           id="appointment-date"
@@ -528,7 +529,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                         <div
                           role="radiogroup"
                           aria-label="Preferred time"
-                          className="relative grid min-h-[52px] grid-cols-2 gap-1 rounded-2xl border border-line bg-cream/60 p-1"
+                          className="relative grid min-h-[44px] grid-cols-2 gap-1 rounded-xl border border-line bg-cream/60 p-1"
                         >
                           {(['Morning', 'Afternoon'] as const).map((slot) => {
                             const active = values.preferredTime === slot;
@@ -540,14 +541,14 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                                 role="radio"
                                 aria-checked={active}
                                 onClick={() => setValues((prev) => ({ ...prev, preferredTime: slot }))}
-                                className={`relative flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-colors duration-300 cursor-pointer ${
+                                className={`relative flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors duration-300 cursor-pointer ${
                                   active ? 'text-cream' : 'text-cocoa hover:bg-white/70'
                                 }`}
                               >
                                 {active && (
                                   <motion.span
                                     layoutId="time-slot"
-                                    className="absolute inset-0 rounded-xl bg-cocoa"
+                                    className="absolute inset-0 rounded-lg bg-cocoa"
                                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                                   />
                                 )}
@@ -561,7 +562,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     </div>
 
                     <div
-                      className={`grid grid-cols-1 gap-5 ${
+                      className={`grid grid-cols-1 gap-3.5 ${
                         values.reason === 'Pregnancy care' ? 'sm:grid-cols-2' : ''
                       }`}
                     >
@@ -634,20 +635,20 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                       <textarea
                         id="patient-message"
                         name="message"
-                        rows={4}
+                        rows={2}
                         value={values.message}
                         onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
                         placeholder="Any additional details or questions"
-                        className={`${inputClass(false)} resize-y py-3.5`}
+                        className={`${inputClass(false)} resize-y py-2.5`}
                       />
                     </Field>
 
-                    <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
                       <p className="flex items-center gap-2 text-[13px] text-taupe">
                         <ShieldCheck className="h-4 w-4 shrink-0 text-clay" />
                         Your details are private and used only to arrange your appointment.
                       </p>
-                      <button type="submit" className={`${buttonClass('primary', 'lg')} w-full sm:w-auto`}>
+                      <button type="submit" className={`${buttonClass('primary', 'md')} w-full sm:w-auto`}>
                         Request appointment
                         <ButtonArrow />
                       </button>
@@ -674,12 +675,12 @@ function ContactRow({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cream/10 text-gold">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream/10 text-gold">
         {icon}
       </span>
       <div className="min-w-0">
         <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream/50">{label}</p>
-        <div className="mt-1 text-[15px] text-cream/90">{children}</div>
+        <div className="mt-0.5 text-sm text-cream/90">{children}</div>
       </div>
     </div>
   );

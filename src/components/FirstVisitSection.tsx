@@ -27,13 +27,14 @@ const FIRST_VISIT_STEPS = [
 
 export default function FirstVisitSection() {
   return (
-    <section id="first-visit" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
+    <section id="first-visit" className="relative overflow-hidden bg-white pb-8 pt-6 sm:pb-8 sm:pt-7 lg:pb-10 lg:pt-8">
       <Container>
         <SectionHeader
           align="center"
           eyebrow="Your First Visit"
           title="Nervous about your first visit?"
           accent="That’s okay."
+          singleLine
           description="A calm, three-step consultation designed to put you at ease."
         />
 

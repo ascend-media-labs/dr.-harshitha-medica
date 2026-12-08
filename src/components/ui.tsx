@@ -154,6 +154,7 @@ export function SectionHeader({
   action,
   className = '',
   singleLine = false,
+  split = false,
 }: {
   eyebrow: string;
   title: string;
@@ -165,6 +166,8 @@ export function SectionHeader({
   className?: string;
   /** Keep the title on one line at every width (scales the font to fit). */
   singleLine?: boolean;
+  /** Desktop: heading on the left, description on the right (no empty space). */
+  split?: boolean;
 }) {
   const centered = align === 'center';
   const titleColor = tone === 'dark' ? 'text-cream' : 'text-cocoa';
@@ -224,7 +227,7 @@ export function SectionHeader({
         ) : (
           heading
         )}
-        {description && (
+        {description && !split && (
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -238,6 +241,17 @@ export function SectionHeader({
           </motion.p>
         )}
       </div>
+      {split && description && (
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+          className={`text-base leading-relaxed sm:text-lg lg:max-w-md lg:pb-2 ${descColor}`}
+        >
+          {description}
+        </motion.p>
+      )}
       {!singleLine && actionNode}
     </div>
   );

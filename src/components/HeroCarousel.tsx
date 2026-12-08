@@ -133,7 +133,7 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-              className="mt-7 max-w-xl text-lg leading-relaxed text-taupe sm:text-xl"
+              className="mt-7 max-w-2xl text-lg leading-relaxed text-taupe sm:text-xl"
             >
               Gentle, honest care for your pregnancy, your periods and every stage in between, from
               a doctor you can talk to openly.
@@ -183,7 +183,7 @@ export default function HeroCarousel() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.4 }}
-              className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-line border-t border-line pt-4"
+              className="mt-7 grid max-w-2xl grid-cols-3 divide-x divide-line border-t border-line pt-4"
             >
               {STATS.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse px-3 first:pl-0 sm:px-5">
@@ -199,7 +199,7 @@ export default function HeroCarousel() {
           </motion.div>
 
           {/* Portrait */}
-          <div className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-[460px]">
+          <div className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[470px] lg:-translate-x-4 xl:-translate-x-8">
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -225,17 +225,23 @@ export default function Footer() {
           </FooterColumn>
         </div>
 
-        {/* Signature */}
-        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-          <motion.p
+        {/* Signature: faint watermark that fills with a gold sweep on hover */}
+        <div aria-hidden="true" className="select-none overflow-hidden pb-4">
+          <motion.div
             initial={{ y: '40%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.4, ease: EASE }}
-            className="whitespace-nowrap text-center font-serif text-[15.5vw] font-light italic leading-[0.8] text-cream/[0.05] xl:text-[200px]"
+            className="footer-signature group relative mx-auto w-fit cursor-default whitespace-nowrap font-serif text-[15.5vw] font-light italic leading-[0.8] xl:text-[200px]"
           >
-            Dr. P. Harshitha
-          </motion.p>
+            <span className="block text-cream/[0.07] transition-colors duration-700 group-hover:text-cream/[0.04]">
+              Dr. P. Harshitha
+            </span>
+            <span className="footer-signature-fill pointer-events-none absolute inset-0 block">
+              Dr. P. Harshitha
+            </span>
+            <span className="footer-signature-line pointer-events-none absolute inset-x-0 -bottom-3 block h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+          </motion.div>
         </div>
 
         {/* Bottom bar */}

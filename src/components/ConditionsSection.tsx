@@ -75,22 +75,23 @@ export default function ConditionsSection() {
   const active = CONDITION_GROUPS.find((g) => g.id === activeId) ?? CONDITION_GROUPS[0];
 
   return (
-    <section id="conditions" className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14">
+    <section id="conditions" className="relative overflow-hidden bg-cream pb-6 pt-10 sm:pb-8 sm:pt-12 lg:pb-8 lg:pt-14">
       <Container>
         <SectionHeader
           eyebrow="Conditions She Treats"
           title="Conditions"
           accent="we care for."
+          split
           description="Search by what you’re experiencing — each condition links straight to the matching service."
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
           {/* Group selector */}
           <Reveal className="lg:col-span-5">
             <div
               role="tablist"
               aria-label="Condition groups"
-              className="no-scrollbar -mx-5 -my-4 flex gap-3 overflow-x-auto px-5 py-4 sm:mx-0 sm:px-0 lg:mx-0 lg:my-0 lg:flex-col lg:overflow-visible lg:py-0"
+              className="no-scrollbar -mx-5 -my-4 flex gap-3 overflow-x-auto px-5 py-4 sm:mx-0 sm:px-0 lg:mx-0 lg:my-0 lg:flex-col lg:gap-2.5 lg:overflow-visible lg:py-0"
             >
               {CONDITION_GROUPS.map((group) => {
                 const Icon = group.icon;
@@ -102,7 +103,7 @@ export default function ConditionsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveId(group.id)}
-                    className={`relative flex shrink-0 items-center gap-4 rounded-2xl border px-5 py-4 text-left transition-colors duration-300 cursor-pointer lg:w-full lg:px-6 lg:py-5 ${
+                    className={`relative flex shrink-0 items-center gap-4 rounded-2xl border px-4 py-3 text-left transition-colors duration-300 cursor-pointer lg:w-full lg:px-5 lg:py-3 ${
                       isActive
                         ? 'border-transparent text-cream'
                         : 'border-line bg-white/70 text-cocoa hover:border-clay/40'
@@ -116,13 +117,13 @@ export default function ConditionsSection() {
                       />
                     )}
                     <span
-                      className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
+                      className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
                         isActive ? 'bg-gold/20 text-gold' : 'bg-blush/70 text-clay'
                       }`}
                     >
                       <Icon className="h-5 w-5 stroke-[1.6]" />
                     </span>
-                    <span className="relative min-w-0 flex-1 whitespace-nowrap font-serif text-xl font-medium lg:whitespace-normal lg:text-2xl">
+                    <span className="relative min-w-0 flex-1 whitespace-nowrap font-serif text-lg font-medium lg:whitespace-normal lg:text-xl">
                       {group.title}
                     </span>
                     <span
@@ -139,11 +140,11 @@ export default function ConditionsSection() {
           </Reveal>
 
           {/* Condition list */}
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="relative min-h-[360px] overflow-hidden rounded-[32px] border border-line bg-white p-6 sm:p-10">
+          <Reveal delay={0.1} className="lg:col-span-7 lg:h-full">
+            <div className="relative h-full overflow-hidden rounded-[28px] border border-line bg-white p-5 sm:p-7">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -top-10 font-serif text-[12rem] font-light italic leading-none text-blush/60"
+                className="pointer-events-none absolute -right-4 -top-10 font-serif text-[8rem] font-light italic leading-none text-blush/60"
               >
                 {active.number}
               </span>
@@ -159,10 +160,10 @@ export default function ConditionsSection() {
                   <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-clay">
                     {active.number} · Select a condition
                   </p>
-                  <h3 className="mt-2 font-serif text-3xl font-medium text-cocoa sm:text-4xl">
+                  <h3 className="mt-1.5 font-serif text-2xl font-medium text-cocoa sm:text-3xl">
                     {active.title}
                   </h3>
-                  <ul className="mt-8 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                     {active.conditions.map((condition, i) => (
                       <motion.li
                         key={condition.label}
@@ -172,7 +173,7 @@ export default function ConditionsSection() {
                       >
                         <a
                           href={condition.href}
-                          className="group flex items-center justify-between gap-3 border-b border-line py-4 text-[15px] font-medium text-cocoa transition-colors duration-300 hover:text-clay"
+                          className="group flex items-center justify-between gap-3 border-b border-line py-3 text-[15px] font-medium text-cocoa transition-colors duration-300 hover:text-clay"
                         >
                           <span>{condition.label}</span>
                           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sand text-clay transition-all duration-300 group-hover:bg-clay group-hover:text-cream">

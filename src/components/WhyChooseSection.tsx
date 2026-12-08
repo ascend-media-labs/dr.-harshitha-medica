@@ -40,6 +40,7 @@ export default function WhyChooseSection() {
       <Container className="relative">
         <SectionHeader
           tone="dark"
+          split
           eyebrow="Why Patients Choose Her"
           title="Care you can"
           accent="trust."
@@ -58,24 +59,24 @@ export default function WhyChooseSection() {
               key={item.id}
               variants={fadeUpChild}
               onMouseMove={handleSpotlight}
-              className="spotlight group relative flex flex-col bg-cocoa-deep p-8 transition-colors duration-500 hover:bg-[#3a1a0c] sm:p-10"
+              className="spotlight group relative flex flex-col bg-cocoa-deep p-6 transition-colors duration-500 hover:bg-[#3a1a0c] sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-gold/30 text-gold transition-all duration-500 group-hover:scale-110 group-hover:bg-gold group-hover:text-cocoa-deep">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-gold/30 text-gold transition-all duration-500 group-hover:scale-110 group-hover:bg-gold group-hover:text-cocoa-deep">
                   <WhyIcon iconName={item.iconName} />
                 </span>
-                <span className="font-serif text-6xl font-light italic leading-none text-cream/10 transition-colors duration-500 group-hover:text-gold/30">
+                <span className="font-serif text-5xl font-light italic leading-none text-cream/10 transition-colors duration-500 group-hover:text-gold/30">
                   {item.number}
                 </span>
               </div>
-              <h3 className="mt-10 font-serif text-[1.75rem] font-medium leading-tight text-cream">
+              <h3 className="mt-6 font-serif text-2xl font-medium leading-tight text-cream">
                 {item.title}
               </h3>
               <span
                 aria-hidden="true"
                 className="mt-4 block h-px w-10 bg-gold/60 transition-all duration-500 group-hover:w-20"
               />
-              <p className="mt-4 text-[15px] leading-relaxed text-cream/65">{item.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-cream/65">{item.description}</p>
             </motion.article>
           ))}
         </motion.div>

@@ -180,18 +180,18 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
     <section
       id="faqs"
       className={`relative overflow-hidden bg-sand/50 ${
-        isStandalone ? 'pb-10 pt-4 sm:pb-12 sm:pt-6' : 'py-10 sm:py-12 lg:py-14'
+        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'pb-6 pt-6 sm:pb-8 sm:pt-7 lg:pb-8 lg:pt-8'
       }`}
     >
       <Container>
         <div>
-          {/* Header */}
-          <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
+          {/* Header: heading left, description right */}
+          <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div>
               <Reveal>
                 <Eyebrow>FAQs</Eyebrow>
               </Reveal>
-              <h2 className="mt-5 font-serif text-[clamp(2.1rem,4.4vw,3.6rem)] font-medium leading-[1.04] text-cocoa">
+              <h2 className="mt-4 font-serif text-[clamp(2.1rem,4.4vw,3.6rem)] font-medium leading-[1.04] text-cocoa">
                 <AnimatedWords text="Questions," immediate={isStandalone} />{' '}
                 <AnimatedWords
                   text="answered gently."
@@ -200,13 +200,13 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                   wordClassName="italic font-normal text-clay"
                 />
               </h2>
-              <Reveal delay={0.15}>
-                <p className="mt-4 text-lg leading-relaxed text-taupe">
-                  Answers to common questions across pregnancy, gynaecology, and visiting Dr.
-                  Harshitha.
-                </p>
-              </Reveal>
             </div>
+            <Reveal delay={0.15}>
+              <p className="text-base leading-relaxed text-taupe sm:text-lg lg:max-w-md lg:pb-2">
+                Answers to common questions across pregnancy, gynaecology, and visiting Dr.
+                Harshitha.
+              </p>
+            </Reveal>
           </div>
 
           {/* Tabs + accordion */}
@@ -226,7 +226,7 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveCategory(tab.id)}
-                      className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 cursor-pointer ${
+                      className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 cursor-pointer ${
                         isSelected
                           ? 'text-cream'
                           : 'bg-white/70 text-cocoa ring-1 ring-line hover:ring-clay/40'
@@ -258,82 +258,103 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4, ease: EASE }}
-                className="mt-6 space-y-8"
+                className="mt-5 space-y-6"
               >
                 {visibleCategories.map((category) => {
                   const Icon = category.icon;
+                  const renderItem = (item: FAQItem, index: number) => {
+                    const isOpen = openId === item.id;
+                    const num = String(index + 1).padStart(2, '0');
+                    const panelId = `faq-panel-${item.id}`;
+                    return (
+                      <div
+                        key={item.id}
+                        style={{ order: index }}
+                        className={`relative overflow-hidden rounded-2xl border transition-colors duration-300 ${
+                          isOpen
+                            ? 'border-clay/30 bg-white shadow-[0_18px_40px_-28px_rgba(84,39,19,0.45)]'
+                            : 'border-line bg-white/70 hover:border-clay/25 hover:bg-white'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-y-0 left-0 w-[3px] bg-clay transition-transform duration-300 origin-top ${
+                            isOpen ? 'scale-y-100' : 'scale-y-0'
+                          }`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => toggleItem(item.id)}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left cursor-pointer sm:px-5"
+                        >
+                          <span className="flex min-w-0 items-baseline gap-3">
+                            <span className="w-5 shrink-0 font-serif text-sm italic tabular-nums text-clay">
+                              {num}
+                            </span>
+                            <span className="font-serif text-[17px] font-medium leading-snug text-cocoa sm:text-lg">
+                              {item.question}
+                            </span>
+                          </span>
+                          <span
+                            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
+                              isOpen ? 'bg-clay text-cream' : 'bg-sand text-cocoa'
+                            }`}
+                          >
+                            <Plus
+                              className={`h-4 w-4 transition-transform duration-300 ${
+                                isOpen ? 'rotate-45' : ''
+                              }`}
+                            />
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              id={panelId}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.35, ease: EASE }}
+                              className="overflow-hidden"
+                            >
+                              <p className="pb-4 pl-12 pr-5 text-[15px] leading-relaxed text-taupe sm:pl-[3.25rem] sm:pr-14">
+                                {item.answer}
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  };
+                  const indexed = category.items.map((item, index) => ({ item, index }));
+                  const left = indexed.filter((x) => x.index % 2 === 0);
+                  const right = indexed.filter((x) => x.index % 2 === 1);
                   return (
                     <div key={category.id}>
-                      <div className="mb-4 flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-clay ring-1 ring-line">
-                          <Icon className="h-[18px] w-[18px] stroke-[1.6]" />
+                      <div className="mb-3 flex items-center gap-2.5">
+                        <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-clay ring-1 ring-line">
+                          <Icon className="h-4 w-4 stroke-[1.6]" />
                         </span>
-                        <h3 className="font-serif text-2xl font-medium text-cocoa sm:text-3xl">
+                        <h3 className="font-serif text-xl font-medium text-cocoa sm:text-2xl">
                           {category.title}
                         </h3>
+                        <span className="text-xs tabular-nums text-taupe/60">
+                          {category.items.length} questions
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
-                        {category.items.map((item, index) => {
-                          const isOpen = openId === item.id;
-                          const num = String(index + 1).padStart(2, '0');
-                          const panelId = `faq-panel-${item.id}`;
-                          return (
-                            <div
-                              key={item.id}
-                              className={`overflow-hidden rounded-[22px] border transition-all duration-500 ${
-                                isOpen
-                                  ? 'border-clay/30 bg-white shadow-[0_24px_50px_-30px_rgba(84,39,19,0.4)]'
-                                  : 'border-line bg-white/60 hover:bg-white'
-                              }`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() => toggleItem(item.id)}
-                                aria-expanded={isOpen}
-                                aria-controls={panelId}
-                                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left cursor-pointer sm:px-7"
-                              >
-                                <span className="flex min-w-0 items-baseline gap-4">
-                                  <span className="shrink-0 font-serif text-sm italic tabular-nums text-clay">
-                                    {num}
-                                  </span>
-                                  <span className="font-serif text-lg font-medium leading-snug text-cocoa sm:text-xl">
-                                    {item.question}
-                                  </span>
-                                </span>
-                                <span
-                                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-500 ${
-                                    isOpen ? 'rotate-180 bg-clay text-cream' : 'bg-sand text-cocoa'
-                                  }`}
-                                >
-                                  <Plus
-                                    className={`h-4 w-4 transition-transform duration-500 ${
-                                      isOpen ? 'rotate-45' : ''
-                                    }`}
-                                  />
-                                </span>
-                              </button>
-
-                              <AnimatePresence initial={false}>
-                                {isOpen && (
-                                  <motion.div
-                                    id={panelId}
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    transition={{ duration: 0.45, ease: EASE }}
-                                    className="overflow-hidden"
-                                  >
-                                    <p className="px-5 pb-6 pl-[3.25rem] text-[15px] leading-relaxed text-taupe sm:px-7 sm:pl-[4.1rem]">
-                                      {item.answer}
-                                    </p>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-                            </div>
-                          );
-                        })}
+                      {/* Two independent columns on desktop, so opening one card never leaves a gap beside it.
+                          On mobile the columns dissolve (display: contents) and `order` keeps 01, 02, 03… */}
+                      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-start lg:gap-3">
+                        <div className="contents lg:flex lg:flex-1 lg:flex-col lg:gap-2.5">
+                          {left.map(({ item, index }) => renderItem(item, index))}
+                        </div>
+                        <div className="contents lg:flex lg:flex-1 lg:flex-col lg:gap-2.5">
+                          {right.map(({ item, index }) => renderItem(item, index))}
+                        </div>
                       </div>
                     </div>
                   );
@@ -343,8 +364,8 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
           </div>
 
           {/* Still have a question */}
-          <Reveal className="mt-10">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-[28px] bg-cocoa px-6 py-6 text-cream sm:flex-row sm:items-center sm:px-8">
+          <Reveal className="mt-7">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-[28px] bg-cocoa px-6 py-5 text-cream sm:flex-row sm:items-center sm:px-8">
               <div className="flex items-center gap-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
                   <MessageCircleQuestion className="h-6 w-6" />
