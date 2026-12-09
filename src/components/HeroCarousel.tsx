@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Award, MapPin } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { CLINIC_CONTACT } from '../data/clinicData';
@@ -55,6 +55,17 @@ export default function HeroCarousel() {
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
+  // The scroll fade/drift only suits the side-by-side desktop layout. On phones the
+  // copy sits below the photo, so fading it would leave the stats looking dull.
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   return (
     <>
       <section
@@ -100,7 +111,7 @@ export default function HeroCarousel() {
 
         <div className="relative mx-auto grid w-full max-w-[1280px] xl:max-w-[1440px] xl:px-12 2xl:max-w-[1600px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-6 lg:pt-2">
           {/* Copy */}
-          <motion.div style={{ y: copyY, opacity: copyOpacity }} className="lg:col-span-7">
+          <motion.div style={isDesktop ? { y: copyY, opacity: copyOpacity } : undefined} className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
