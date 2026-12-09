@@ -17,9 +17,9 @@ import {
 
 
 const STATS = [
-  { kicker: 'University rank', prefix: 'Top', value: 3, suffix: '', label: 'MBBS finals, D. Y. Patil Medical College' },
-  { kicker: 'All India rank', prefix: 'No.', value: 2, suffix: '', label: 'ICOG endoscopy course, 2025' },
-  { kicker: 'Languages', prefix: '', value: 4, suffix: '', label: 'English, Telugu, Hindi & Marathi' },
+  { kicker: 'University rank', prefix: 'Top', value: 3, ring: 0.9, label: 'MBBS finals, D.\u00A0Y.\u00A0Patil' },
+  { kicker: 'All India rank', prefix: 'No.', value: 2, ring: 0.95, label: 'ICOG endoscopy, 2025' },
+  { kicker: 'Languages', prefix: '', value: 4, ring: 1, label: 'English, Telugu, Hindi, Marathi' },
 ];
 
 const MEDALLIONS = [
@@ -98,7 +98,7 @@ export default function HeroCarousel() {
           </svg>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[1280px] xl:max-w-[1440px] xl:px-12 2xl:max-w-[1600px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-10 lg:pt-6">
+        <div className="relative mx-auto grid w-full max-w-[1280px] xl:max-w-[1440px] xl:px-12 2xl:max-w-[1600px] grid-cols-1 items-center gap-8 px-5 pb-8 pt-6 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-6 lg:pt-2">
           {/* Copy */}
           <motion.div style={{ y: copyY, opacity: copyOpacity }} className="lg:col-span-7">
             <motion.div
@@ -109,7 +109,7 @@ export default function HeroCarousel() {
               <Eyebrow>OBGYN &amp; Laparoscopic Surgeon · Hyderabad</Eyebrow>
             </motion.div>
 
-            <h1 className="mt-6 whitespace-nowrap font-serif text-[8.2vw] font-normal leading-[1.08] sm:text-[clamp(2.25rem,3.9vw,3.6rem)] tracking-[-0.02em] text-cocoa">
+            <h1 className="mt-4 whitespace-nowrap font-serif text-[8.2vw] font-normal leading-[1.08] sm:text-[clamp(2.25rem,3.9vw,3.6rem)] tracking-[-0.02em] text-cocoa">
               <AnimatedWords text="Care that feels like" immediate delay={0.35} />{' '}
               <span className="relative inline-block">
                 <AnimatedWords
@@ -125,7 +125,7 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-              className="mt-7 max-w-2xl text-lg leading-relaxed text-taupe sm:text-xl"
+              className="mt-4 max-w-2xl text-base leading-relaxed text-taupe sm:text-lg"
             >
               Gentle, honest care for your pregnancy, your periods and every stage in between, from
               a doctor you can talk to openly.
@@ -135,14 +135,14 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
-              className="mt-7 flex items-start gap-4 border-l-2 border-gold/70 pl-5"
+              className="mt-5 flex items-start gap-4 border-l-2 border-gold/70 pl-5"
             >
               <div>
                 <p className="text-sm font-medium text-cocoa sm:text-base">
                   Dr. P. Harshitha{' '}
                   <span className="font-normal text-taupe">· MBBS, MS (OBG), FMAS</span>
                 </p>
-                <p className="mt-1 font-serif text-xl italic text-clay sm:text-2xl">
+                <p className="mt-0.5 font-serif text-lg italic text-clay sm:text-xl">
                   &ldquo;Every woman, heard and honestly cared for.&rdquo;
                 </p>
               </div>
@@ -152,10 +152,10 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.2, ease: EASE }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+              className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Magnetic>
-                <a href="#contact" className={`${buttonClass('primary', 'lg')} w-full sm:w-auto`}>
+                <a href="#contact" className={`${buttonClass('primary', 'md')} w-full sm:w-auto`}>
                   Book an appointment
                   <ButtonArrow />
                 </a>
@@ -170,55 +170,74 @@ export default function HeroCarousel() {
               </button>
             </motion.div>
 
-            {/* Stats: one frosted panel, three aligned figures */}
+            {/* Stats: maroon-and-gold medallion cards (reference design), animated */}
             <motion.dl
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
-              className="relative mt-8 grid max-w-2xl grid-cols-3 overflow-hidden rounded-[22px] border border-line bg-white/70 shadow-[0_24px_60px_-40px_rgba(84,39,19,0.45)] backdrop-blur-md"
+              transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
+              className="mt-6 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-3"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
-              />
               {STATS.map((stat, i) => (
-                <motion.div
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 1.45 + i * 0.12, ease: EASE }}
-                  className={`group relative flex flex-col px-3 py-4 transition-colors duration-500 hover:bg-sand/60 sm:px-6 sm:py-5 ${
-                    i > 0 ? 'border-l border-line' : ''
-                  }`}
+                  className="group relative flex flex-col items-center gap-2 rounded-2xl border border-[#E7CFA0]/70 bg-gradient-to-b from-white to-[#FBF8F4] px-2 py-3 text-center shadow-[0_14px_30px_-18px_rgba(110,60,20,0.45),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_40px_-20px_rgba(110,60,20,0.55)] sm:flex-row sm:gap-3 sm:px-3 sm:text-left"
                 >
-                  <dt className="order-1 min-h-[2.6em] text-[9px] font-medium uppercase leading-[1.3] tracking-[0.2em] text-taupe sm:min-h-0 sm:text-[10px]">
-                    {stat.kicker}
-                  </dt>
-                  <dd className="order-2 mt-2 flex items-baseline gap-1.5 font-serif leading-none text-cocoa">
-                    {stat.prefix && (
-                      <span className="text-base italic text-clay sm:text-xl">{stat.prefix}</span>
-                    )}
-                    <span className="text-[2.1rem] font-medium sm:text-5xl">
-                      <CountUp to={stat.value} />
+                  {/* Medallion */}
+                  <motion.dd
+                    initial={{ scale: 0.4, opacity: 0, rotate: -20 }}
+                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 1.45 + i * 0.18 }}
+                    className="relative grid h-12 w-12 shrink-0 place-items-center sm:h-14 sm:w-14"
+                  >
+                    {/* gold ring (static base + drawn highlight) */}
+                    <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_200deg,#F6DC8F,#C08A2E,#F9E7AE,#B07A22,#F6DC8F)] shadow-[0_6px_14px_-4px_rgba(46,20,8,0.55)]" />
+                    <span className="absolute inset-[3px] overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_28%,#7E4329_0%,#542713_48%,#2E1408_100%)] shadow-[inset_0_2px_6px_rgba(255,255,255,0.18),inset_0_-4px_8px_rgba(0,0,0,0.35)]">
+                      {/* sheen sweep on hover */}
+                      <span className="absolute -inset-y-2 -left-full w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-[var(--ease-premium)] group-hover:translate-x-[300%]" />
                     </span>
-                    {stat.suffix && (
-                      <span className="text-base italic text-clay sm:text-xl">{stat.suffix}</span>
-                    )}
-                  </dd>
+                    <svg viewBox="0 0 56 56" aria-hidden="true" className="absolute inset-0 h-full w-full -rotate-90">
+                      <motion.circle
+                        cx="28"
+                        cy="28"
+                        r="26.5"
+                        fill="none"
+                        stroke="#FFF3CC"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0, opacity: 0.9 }}
+                        animate={{ pathLength: 1, opacity: 0.55 }}
+                        transition={{ duration: 1.4, delay: 1.6 + i * 0.18, ease: EASE }}
+                      />
+                    </svg>
+                    <span className="relative flex items-baseline font-serif leading-none text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
+                      {stat.prefix && (
+                        <span className="mr-0.5 text-[10px] italic sm:text-[11px]">{stat.prefix}</span>
+                      )}
+                      <span className="text-[1.45rem] font-medium sm:text-[1.6rem]">
+                        <CountUp to={stat.value} />
+                      </span>
+                    </span>
+                  </motion.dd>
+
+                  {/* gold divider */}
                   <span
                     aria-hidden="true"
-                    className="order-3 mt-3 block h-px w-6 bg-gold transition-all duration-500 group-hover:w-12"
+                    className="hidden h-9 w-px shrink-0 bg-gradient-to-b from-transparent via-[#C9A24A] to-transparent sm:block"
                   />
-                  <dd className="order-4 mt-2 text-[11px] leading-snug text-taupe sm:text-xs">
-                    {stat.label}
-                  </dd>
-                </motion.div>
+
+                  <div className="min-w-0">
+                    <dt className="text-[9px] font-medium uppercase leading-tight tracking-[0.14em] text-cocoa sm:text-[10px]">
+                      {stat.kicker}
+                    </dt>
+                    <p className="mt-1 hidden text-left text-xs leading-snug text-cocoa sm:block [text-align:left]">{stat.label}</p>
+                  </div>
+                </div>
               ))}
             </motion.dl>
           </motion.div>
 
           {/* Portrait */}
-          <div className="relative order-first mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:order-none lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[470px] lg:-translate-x-4 xl:-translate-x-8">
+          <div className="relative order-first mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:order-none lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[min(470px,calc((100svh-150px)*0.8))] lg:-translate-x-4 xl:-translate-x-8">
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
