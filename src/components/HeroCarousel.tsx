@@ -17,9 +17,9 @@ import {
 
 
 const STATS = [
-  { prefix: 'Top ', value: 3, suffix: '', label: 'MBBS university finals rank' },
-  { prefix: 'AIR ', value: 2, suffix: '', label: 'ICOG endoscopy course' },
-  { prefix: '', value: 4, suffix: '', label: 'Languages spoken' },
+  { kicker: 'University rank', prefix: 'Top', value: 3, suffix: '', label: 'MBBS finals, D. Y. Patil Medical College' },
+  { kicker: 'All India rank', prefix: 'No.', value: 2, suffix: '', label: 'ICOG endoscopy course, 2025' },
+  { kicker: 'Languages', prefix: '', value: 4, suffix: '', label: 'English, Telugu, Hindi & Marathi' },
 ];
 
 const MEDALLIONS = [
@@ -170,22 +170,49 @@ export default function HeroCarousel() {
               </button>
             </motion.div>
 
-            {/* Stats */}
+            {/* Stats: one frosted panel, three aligned figures */}
             <motion.dl
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.4 }}
-              className="mt-7 grid max-w-2xl grid-cols-3 divide-x divide-line border-t border-line pt-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
+              className="relative mt-8 grid max-w-2xl grid-cols-3 overflow-hidden rounded-[22px] border border-line bg-white/70 shadow-[0_24px_60px_-40px_rgba(84,39,19,0.45)] backdrop-blur-md"
             >
-              {STATS.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse px-3 first:pl-0 sm:px-5">
-                  <dt className="mt-1.5 text-[11px] leading-snug text-taupe sm:text-xs">
-                    {stat.label}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
+              />
+              {STATS.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 1.45 + i * 0.12, ease: EASE }}
+                  className={`group relative flex flex-col px-3 py-4 transition-colors duration-500 hover:bg-sand/60 sm:px-6 sm:py-5 ${
+                    i > 0 ? 'border-l border-line' : ''
+                  }`}
+                >
+                  <dt className="order-1 min-h-[2.6em] text-[9px] font-medium uppercase leading-[1.3] tracking-[0.2em] text-taupe sm:min-h-0 sm:text-[10px]">
+                    {stat.kicker}
                   </dt>
-                  <dd className="font-serif text-3xl font-medium text-cocoa sm:text-[2.6rem] leading-none">
-                    <CountUp to={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+                  <dd className="order-2 mt-2 flex items-baseline gap-1.5 font-serif leading-none text-cocoa">
+                    {stat.prefix && (
+                      <span className="text-base italic text-clay sm:text-xl">{stat.prefix}</span>
+                    )}
+                    <span className="text-[2.1rem] font-medium sm:text-5xl">
+                      <CountUp to={stat.value} />
+                    </span>
+                    {stat.suffix && (
+                      <span className="text-base italic text-clay sm:text-xl">{stat.suffix}</span>
+                    )}
                   </dd>
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className="order-3 mt-3 block h-px w-6 bg-gold transition-all duration-500 group-hover:w-12"
+                  />
+                  <dd className="order-4 mt-2 text-[11px] leading-snug text-taupe sm:text-xs">
+                    {stat.label}
+                  </dd>
+                </motion.div>
               ))}
             </motion.dl>
           </motion.div>
