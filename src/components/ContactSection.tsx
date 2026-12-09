@@ -185,7 +185,7 @@ export default function ContactSection({ preselectedService, isStandalone = fals
   return (
     <section
       id="contact"
-      className={`relative overflow-hidden bg-cream ${isStandalone ? "pb-10 pt-6 sm:pb-12 sm:pt-7 lg:pb-14 lg:pt-8" : "py-16 sm:py-20 lg:py-24"}`}
+      className={`relative overflow-hidden bg-cream ${isStandalone ? "pb-10 pt-6 sm:pb-12 sm:pt-7 lg:pb-14 lg:pt-8" : "py-6 sm:py-8 lg:py-10"}`}
     >
       <SoftBlob className="-left-40 top-40 h-[480px] w-[480px] opacity-50" color="bg-blush" />
       <Container className="relative">
@@ -226,7 +226,7 @@ export default function ContactSection({ preselectedService, isStandalone = fals
                       rel="noopener noreferrer"
                       className={`${buttonClass('ghost', 'sm')} !border-[#25D366]/50`}
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+                      <MessageCircle className="h-3.5 w-3.5" />
                       WhatsApp
                     </a>
                   </span>
@@ -413,28 +413,6 @@ export default function ContactSection({ preselectedService, isStandalone = fals
                       Book an appointment
                       <ButtonArrow />
                     </button>
-
-                    <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-taupe/70">
-                      <span className="h-px flex-1 bg-line" />
-                      or reach us directly
-                      <span className="h-px flex-1 bg-line" />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <a href={CLINIC_CONTACT.telHref} className={`${buttonClass('dark', 'md')} w-full`}>
-                        <Phone className="h-4 w-4" />
-                        Call now
-                      </a>
-                      <a
-                        href={CLINIC_CONTACT.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${buttonClass('primary', 'md')} w-full`}
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        WhatsApp
-                      </a>
-                    </div>
 
                     <p className="flex items-center gap-2 text-[13px] text-taupe">
                       Your details are private and used only to arrange your appointment.

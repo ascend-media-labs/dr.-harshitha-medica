@@ -32,7 +32,7 @@ export default function WhyChooseSection() {
   return (
     <section
       id="approach"
-      className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-cream py-6 sm:py-8 lg:py-10"
     >
 
       <Container className="relative">

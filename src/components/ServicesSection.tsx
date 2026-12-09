@@ -55,7 +55,7 @@ export default function ServicesSection({
     return <CompactServices onSelectCategoryDetail={onSelectCategoryDetail} onSelectServiceDetail={onSelectServiceDetail} />;
   }
   return (
-    <section id="services" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
+    <section id="services" className="relative overflow-hidden bg-cream py-6 sm:py-8 lg:py-10">
       <Container>
         <SectionHeader
           eyebrow="Our Services"
@@ -201,7 +201,7 @@ function CompactServices({
   onSelectServiceDetail,
 }: Pick<ServicesSectionProps, 'onSelectCategoryDetail' | 'onSelectServiceDetail'>) {
   return (
-    <section id="services" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
+    <section id="services" className="relative overflow-hidden bg-cream py-6 sm:py-8 lg:py-10">
       <Container>
         <SectionHeader
           eyebrow="Our Services"

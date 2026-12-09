@@ -66,7 +66,7 @@ const CARE_STAGE_CARDS: CareStageCard[] = [
 
 export default function CareForEveryStageSection() {
   return (
-    <section id="care-stages" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
+    <section id="care-stages" className="relative overflow-hidden bg-cream py-6 sm:py-8 lg:py-10">
       <Container>
         <SectionHeader
           eyebrow="Care for Every Stage"

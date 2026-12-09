@@ -37,7 +37,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
     <section
       id="about"
       className={`relative overflow-clip bg-cream ${
-        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'py-16 sm:py-20 lg:py-24'
+        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'py-6 sm:py-8 lg:py-10'
       }`}
     >
       <div
