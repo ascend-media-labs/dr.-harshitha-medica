@@ -1,4 +1,4 @@
-import { ArrowUpRight, HeartPulse } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   CLINIC_SERVICES,
@@ -55,7 +55,7 @@ export default function ServicesSection({
     return <CompactServices onSelectCategoryDetail={onSelectCategoryDetail} onSelectServiceDetail={onSelectServiceDetail} />;
   }
   return (
-    <section id="services" className="relative overflow-hidden bg-sand/60 py-10 sm:py-12 lg:py-14">
+    <section id="services" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeader
           eyebrow="Our Services"
@@ -142,8 +142,8 @@ export default function ServicesSection({
                     ))}
                   </ul>
 
-                  <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
-                    <button type="button" onClick={openCategory} className={buttonClass('primary', 'sm')}>
+                  <div className="mt-auto flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
+                    <button type="button" onClick={openCategory} className={buttonClass('outline', 'sm')}>
                       Learn more
                       <ButtonArrow />
                     </button>
@@ -151,12 +151,12 @@ export default function ServicesSection({
                       <button
                         type="button"
                         onClick={() => onBookService(primaryService?.title ?? category.title)}
-                        className={buttonClass('outline', 'sm')}
+                        className={`${buttonClass('primary', 'sm')} order-first`}
                       >
                         Book an appointment
                       </button>
                     ) : (
-                      <a href="#contact" className={buttonClass('outline', 'sm')}>
+                      <a href="#contact" className={`${buttonClass('primary', 'sm')} order-first`}>
                         Book an appointment
                       </a>
                     )}
@@ -171,19 +171,15 @@ export default function ServicesSection({
         <Reveal className="mt-10 sm:mt-14">
           <div
             onMouseMove={handleSpotlight}
-            className="spotlight relative overflow-hidden rounded-[32px] bg-cocoa px-6 py-10 sm:px-12 sm:py-12"
+            className="spotlight relative overflow-hidden rounded-[28px] border border-line bg-white px-6 py-10 sm:px-12 sm:py-12"
           >
-            <SoftBlob className="-right-20 -top-20 h-72 w-72 opacity-30" color="bg-clay" />
             <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div className="flex items-start gap-5">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">
-                  <HeartPulse className="h-6 w-6" />
-                </span>
                 <div>
-                  <h3 className="font-serif text-3xl font-medium italic text-cream sm:text-4xl">
+                  <h3 className="font-serif text-3xl font-medium italic text-cocoa sm:text-4xl">
                     Your health. Our priority.
                   </h3>
-                  <p className="mt-2 max-w-lg text-cream/70">
+                  <p className="mt-2 max-w-lg text-taupe">
                     Personalised, compassionate care — because every woman deserves the best.
                   </p>
                 </div>
@@ -205,7 +201,7 @@ function CompactServices({
   onSelectServiceDetail,
 }: Pick<ServicesSectionProps, 'onSelectCategoryDetail' | 'onSelectServiceDetail'>) {
   return (
-    <section id="services" className="relative overflow-hidden bg-sand/60 py-10 sm:py-12 lg:py-14">
+    <section id="services" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeader
           eyebrow="Our Services"

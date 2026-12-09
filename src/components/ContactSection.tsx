@@ -7,10 +7,8 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Moon,
   Phone,
   ShieldCheck,
-  Sun,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_CONTACT } from '../data/clinicData';
@@ -70,37 +68,19 @@ function Field({
 
 interface ContactSectionProps {
   preselectedService: string;
+  /** The Contact page: keep it compact so the whole form fits on one screen. */
+  isStandalone?: boolean;
 }
-
-const REASON_OPTIONS = [
-  'Pregnancy care',
-  'Periods & PCOS',
-  'Surgery consultation',
-  'Menopause',
-  'Checkup or screening',
-  'Premarital counselling',
-  'Other',
-] as const;
-
-type PreferredTimeSlot = 'Morning' | 'Afternoon';
 
 interface FormValues {
   name: string;
   phone: string;
   date: string;
-  preferredTime: PreferredTimeSlot;
-  reason: string;
-  weeksPregnant: string;
-  message: string;
 }
 
-interface FormErrors {
-  name?: string;
-  phone?: string;
-  date?: string;
-  preferredTime?: string;
-  weeksPregnant?: string;
-}
+type FormErrors = Partial<Record<keyof FormValues, string>>;
+
+const EMPTY_FORM: FormValues = { name: '', phone: '', date: '' };
 
 function getTodayIsoDate(): string {
   const now = new Date();
@@ -110,100 +90,35 @@ function getTodayIsoDate(): string {
   return `${year}-${month}-${day}`;
 }
 
-function mapServiceToReason(serviceTitle: string): string {
-  const lower = serviceTitle.toLowerCase();
-  if (!lower) return '';
-  if (lower.includes('pregnan') || lower.includes('antenatal') || lower.includes('delivery') || lower.includes('vbac') || lower.includes('postnatal')) {
-    return 'Pregnancy care';
-  }
-  if (lower.includes('pcos') || lower.includes('period') || lower.includes('endometriosis') || lower.includes('fibroid') || lower.includes('hormon')) {
-    return 'Periods & PCOS';
-  }
-  if (lower.includes('laparoscop') || lower.includes('hysteroscop') || lower.includes('surgery') || lower.includes('cystectomy')) {
-    return 'Surgery consultation';
-  }
-  if (lower.includes('menopause')) {
-    return 'Menopause';
-  }
-  if (lower.includes('checkup') || lower.includes('screening') || lower.includes('vaccin')) {
-    return 'Checkup or screening';
-  }
-  if (lower.includes('premarital')) {
-    return 'Premarital counselling';
-  }
-  return 'Other';
-}
-
-export default function ContactSection({ preselectedService }: ContactSectionProps) {
-  const [values, setValues] = useState<FormValues>({
-    name: '',
-    phone: '',
-    date: '',
-    preferredTime: 'Morning',
-    reason: mapServiceToReason(preselectedService),
-    weeksPregnant: '',
-    message: '',
-  });
-
+export default function ContactSection({ preselectedService, isStandalone = false }: ContactSectionProps) {
+  const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedSummary, setSubmittedSummary] = useState<FormValues | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (preselectedService) {
-      setValues((prev) => ({
-        ...prev,
-        reason: mapServiceToReason(preselectedService),
-      }));
-      setSubmittedSummary(null);
-    }
+    if (preselectedService) setSubmittedSummary(null);
   }, [preselectedService]);
 
-  const validateField = (field: keyof FormErrors, form: FormValues): string | undefined => {
+  const validateField = (field: keyof FormValues, form: FormValues): string | undefined => {
     switch (field) {
       case 'name': {
         const trimmed = form.name.trim();
-        if (!trimmed || trimmed.length < 2) {
-          return 'Please enter your full name (at least 2 letters).';
-        }
-        if (!/^[A-Za-z][A-Za-z\s.'-]{1,}$/.test(trimmed)) {
+        if (!trimmed || trimmed.length < 2) return 'Please enter your full name (at least 2 letters).';
+        if (!/^[A-Za-z][A-Za-z\s.'-]{1,}$/.test(trimmed))
           return 'Name must contain letters only (no numbers or symbols).';
-        }
         return undefined;
       }
       case 'phone': {
         const digitsOnly = form.phone.replace(/\D/g, '');
-        if (!form.phone.trim() || digitsOnly.length < 10 || digitsOnly.length > 15) {
+        if (!form.phone.trim() || digitsOnly.length < 10 || digitsOnly.length > 15)
           return 'Please enter a valid 10 to 15 digit phone number.';
-        }
-        if (/^(\d)\1+$/.test(digitsOnly)) {
-          return 'Please enter a valid phone number.';
-        }
+        if (/^(\d)\1+$/.test(digitsOnly)) return 'Please enter a valid phone number.';
         return undefined;
       }
       case 'date': {
-        const today = getTodayIsoDate();
-        if (!form.date) {
-          return 'Please choose a preferred date.';
-        }
-        if (form.date < today) {
-          return 'Preferred date cannot be in the past.';
-        }
-        return undefined;
-      }
-      case 'preferredTime': {
-        if (!form.preferredTime) {
-          return 'Please select Morning or Afternoon.';
-        }
-        return undefined;
-      }
-      case 'weeksPregnant': {
-        if (form.reason === 'Pregnancy care' && form.weeksPregnant.trim()) {
-          const weeks = Number(form.weeksPregnant.trim());
-          if (!Number.isInteger(weeks) || weeks < 1 || weeks > 42) {
-            return 'Enter pregnancy weeks between 1 and 42.';
-          }
-        }
+        if (!form.date) return 'Please choose a preferred date.';
+        if (form.date < getTodayIsoDate()) return 'Preferred date cannot be in the past.';
         return undefined;
       }
     }
@@ -211,23 +126,27 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
 
   const validate = (form: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
-    (['name', 'phone', 'date', 'preferredTime', 'weeksPregnant'] as const).forEach((field) => {
+    (['name', 'phone', 'date'] as const).forEach((field) => {
       const error = validateField(field, form);
       if (error) nextErrors[field] = error;
     });
     return nextErrors;
   };
 
-  const handleBlur = (field: keyof FormErrors) => {
-    const error = validateField(field, values);
-    setErrors((prev) => ({ ...prev, [field]: error }));
+  const updateField = (field: keyof FormValues, value: string) => {
+    const next = { ...values, [field]: value };
+    setValues(next);
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: validateField(field, next) }));
+  };
+
+  const handleBlur = (field: keyof FormValues) => {
+    setErrors((prev) => ({ ...prev, [field]: validateField(field, values) }));
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(values);
     setErrors(validationErrors);
-
     if (Object.keys(validationErrors).length === 0) {
       setSubmittedSummary({ ...values });
       setCopied(false);
@@ -240,12 +159,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
       `Name: ${summary.name}`,
       `Phone: ${summary.phone}`,
       `Preferred Date: ${summary.date}`,
-      `Preferred Time: ${summary.preferredTime}`,
-      summary.reason ? `Reason for Visit: ${summary.reason}` : '',
-      summary.reason === 'Pregnancy care' && summary.weeksPregnant
-        ? `Weeks Pregnant: ${summary.weeksPregnant} weeks`
-        : '',
-      summary.message ? `Message: ${summary.message}` : '',
+      preselectedService ? `Regarding: ${preselectedService}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -264,22 +178,14 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
     setSubmittedSummary(null);
     setErrors({});
     setCopied(false);
-    setValues({
-      name: '',
-      phone: '',
-      date: '',
-      preferredTime: 'Morning',
-      reason: '',
-      weeksPregnant: '',
-      message: '',
-    });
+    setValues(EMPTY_FORM);
   };
 
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-cream pb-10 pt-6 sm:pb-12 sm:pt-7 lg:pb-14 lg:pt-8"
+      className={`relative overflow-hidden bg-cream ${isStandalone ? "pb-10 pt-6 sm:pb-12 sm:pt-7 lg:pb-14 lg:pt-8" : "py-16 sm:py-20 lg:py-24"}`}
     >
       <SoftBlob className="-left-40 top-40 h-[480px] w-[480px] opacity-50" color="bg-blush" />
       <Container className="relative">
@@ -294,7 +200,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left: details + map */}
           <Reveal x={-20} y={0} className="lg:col-span-5">
-            <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-cocoa text-cream">
+            <div className="flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white text-cocoa">
               <div className="space-y-4 p-6 sm:p-7">
                 <h3 className="font-serif text-2xl font-medium">Visit the clinic</h3>
 
@@ -304,7 +210,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
 
                 <ContactRow icon={<Clock className="h-4 w-4" />} label="OPD timings">
                   <span className="tabular-nums">{CLINIC_CONTACT.hours}</span>
-                  <span className="mt-1 block text-sm text-cream/50">{CLINIC_CONTACT.sundayNote}</span>
+                  <span className="mt-1 block text-sm text-taupe">{CLINIC_CONTACT.sundayNote}</span>
                 </ContactRow>
 
                 <ContactRow icon={<Phone className="h-4 w-4" />} label="Phone / WhatsApp">
@@ -327,11 +233,11 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                 </ContactRow>
 
                 <ContactRow icon={<Mail className="h-4 w-4" />} label="Email">
-                  <span className="italic text-cream/60">{CLINIC_CONTACT.email}</span>
+                  <span className="italic text-taupe">{CLINIC_CONTACT.email}</span>
                 </ContactRow>
               </div>
 
-              <div className="relative mt-auto min-h-[170px] flex-1 border-t border-cream/10">
+              <div className="relative mt-auto min-h-[170px] flex-1 border-t border-line">
                 <iframe
                   title="KIMS Cuddles, Kondapur, Hyderabad — Google Map"
                   src={CLINIC_CONTACT.mapEmbedUrl}
@@ -390,21 +296,8 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                       <SummaryItem label="Name" value={submittedSummary.name} />
                       <SummaryItem label="Phone number" value={submittedSummary.phone} />
                       <SummaryItem label="Preferred date" value={submittedSummary.date} />
-                      <SummaryItem label="Preferred time" value={submittedSummary.preferredTime} />
-                      {submittedSummary.reason && (
-                        <SummaryItem label="Reason for visit" value={submittedSummary.reason} />
-                      )}
-                      {submittedSummary.reason === 'Pregnancy care' &&
-                        submittedSummary.weeksPregnant && (
-                          <SummaryItem
-                            label="Weeks pregnant"
-                            value={`${submittedSummary.weeksPregnant} weeks`}
-                          />
-                        )}
-                      {submittedSummary.message && (
-                        <div className="sm:col-span-2">
-                          <SummaryItem label="Message" value={submittedSummary.message} />
-                        </div>
+                      {preselectedService && (
+                        <SummaryItem label="Regarding" value={preselectedService} />
                       )}
                     </dl>
 
@@ -415,7 +308,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${buttonClass('primary', 'md')} !bg-[#25D366] hover:!bg-[#1EBE5D] !shadow-[0_10px_30px_-10px_rgba(37,211,102,0.7)]`}
+                        className={`${buttonClass('primary', 'md')}`}
                       >
                         <MessageCircle className="h-4 w-4" />
                         Send on WhatsApp
@@ -453,32 +346,37 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     transition={{ duration: 0.4 }}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="space-y-3.5"
+                    className="space-y-4"
                   >
-                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      <Field id="patient-name" label="Name" error={errors.name}>
-                        <input
-                          id="patient-name"
-                          name="name"
-                          type="text"
-                          autoComplete="name"
-                          maxLength={80}
-                          value={values.name}
-                          onChange={(e) => {
-                            const sanitized = e.target.value.replace(/[^A-Za-z\s.'-]/g, '');
-                            const nextValues = { ...values, name: sanitized };
-                            setValues(nextValues);
-                            if (errors.name) {
-                              setErrors((prev) => ({ ...prev, name: validateField('name', nextValues) }));
-                            }
-                          }}
-                          onBlur={() => handleBlur('name')}
-                          placeholder="Your full name"
-                          aria-invalid={Boolean(errors.name)}
-                          className={inputClass(Boolean(errors.name))}
-                        />
-                      </Field>
+                    <div>
+                      <h3 className="font-serif text-2xl font-medium text-cocoa">Request a call back</h3>
+                      <p className="mt-1 text-sm text-taupe">
+                        Three quick details and the team will call or WhatsApp you to confirm.
+                      </p>
+                      {preselectedService && (
+                        <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-sand px-3 py-1 text-xs font-medium text-cocoa">
+                          Regarding: {preselectedService}
+                        </p>
+                      )}
+                    </div>
 
+                    <Field id="patient-name" label="Name" error={errors.name}>
+                      <input
+                        id="patient-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        maxLength={80}
+                        value={values.name}
+                        onChange={(e) => updateField('name', e.target.value.replace(/[^A-Za-z\s.'-]/g, ''))}
+                        onBlur={() => handleBlur('name')}
+                        placeholder="Your full name"
+                        aria-invalid={Boolean(errors.name)}
+                        className={inputClass(Boolean(errors.name))}
+                      />
+                    </Field>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Field id="patient-phone" label="Phone number" error={errors.phone}>
                         <input
                           id="patient-phone"
@@ -488,23 +386,14 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                           autoComplete="tel"
                           maxLength={16}
                           value={values.phone}
-                          onChange={(e) => {
-                            const sanitized = e.target.value.replace(/[^\d+\s-]/g, '');
-                            const nextValues = { ...values, phone: sanitized };
-                            setValues(nextValues);
-                            if (errors.phone) {
-                              setErrors((prev) => ({ ...prev, phone: validateField('phone', nextValues) }));
-                            }
-                          }}
+                          onChange={(e) => updateField('phone', e.target.value.replace(/[^\d+\s-]/g, ''))}
                           onBlur={() => handleBlur('phone')}
                           placeholder="+91 78931 21329"
                           aria-invalid={Boolean(errors.phone)}
                           className={`${inputClass(Boolean(errors.phone))} tabular-nums`}
                         />
                       </Field>
-                    </div>
 
-                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                       <Field id="appointment-date" label="Preferred date" error={errors.date}>
                         <input
                           id="appointment-date"
@@ -512,147 +401,44 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                           type="date"
                           min={getTodayIsoDate()}
                           value={values.date}
-                          onChange={(e) => {
-                            const nextValues = { ...values, date: e.target.value };
-                            setValues(nextValues);
-                            if (errors.date) {
-                              setErrors((prev) => ({ ...prev, date: validateField('date', nextValues) }));
-                            }
-                          }}
+                          onChange={(e) => updateField('date', e.target.value)}
                           onBlur={() => handleBlur('date')}
                           aria-invalid={Boolean(errors.date)}
                           className={`${inputClass(Boolean(errors.date))} tabular-nums`}
                         />
                       </Field>
-
-                      <Field label="Preferred time" error={errors.preferredTime}>
-                        <div
-                          role="radiogroup"
-                          aria-label="Preferred time"
-                          className="relative grid min-h-[44px] grid-cols-2 gap-1 rounded-xl border border-line bg-cream/60 p-1"
-                        >
-                          {(['Morning', 'Afternoon'] as const).map((slot) => {
-                            const active = values.preferredTime === slot;
-                            const SlotIcon = slot === 'Morning' ? Sun : Moon;
-                            return (
-                              <button
-                                key={slot}
-                                type="button"
-                                role="radio"
-                                aria-checked={active}
-                                onClick={() => setValues((prev) => ({ ...prev, preferredTime: slot }))}
-                                className={`relative flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors duration-300 cursor-pointer ${
-                                  active ? 'text-cream' : 'text-cocoa hover:bg-white/70'
-                                }`}
-                              >
-                                {active && (
-                                  <motion.span
-                                    layoutId="time-slot"
-                                    className="absolute inset-0 rounded-lg bg-cocoa"
-                                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                                  />
-                                )}
-                                <SlotIcon className="relative h-4 w-4" />
-                                <span className="relative">{slot}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </Field>
                     </div>
 
-                    <div
-                      className={`grid grid-cols-1 gap-3.5 ${
-                        values.reason === 'Pregnancy care' ? 'sm:grid-cols-2' : ''
-                      }`}
-                    >
-                      <Field id="reason-for-visit" label="Reason for visit" optional>
-                        <select
-                          id="reason-for-visit"
-                          name="reason"
-                          value={values.reason}
-                          onChange={(e) => {
-                            const nextReason = e.target.value;
-                            setValues((prev) => ({
-                              ...prev,
-                              reason: nextReason,
-                              weeksPregnant: nextReason === 'Pregnancy care' ? prev.weeksPregnant : '',
-                            }));
-                            if (nextReason !== 'Pregnancy care' && errors.weeksPregnant) {
-                              setErrors((prev) => ({ ...prev, weeksPregnant: undefined }));
-                            }
-                          }}
-                          className={`${inputClass(false)} cursor-pointer appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4654A' stroke-width='1.8'><path d='M6 9l6 6 6-6'/></svg>")] bg-[length:18px] bg-[right_1rem_center] bg-no-repeat pr-11`}
-                        >
-                          <option value="">Select a reason</option>
-                          {REASON_OPTIONS.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      </Field>
+                    <button type="submit" className={`${buttonClass('primary', 'md')} w-full`}>
+                      Book an appointment
+                      <ButtonArrow />
+                    </button>
 
-                      <AnimatePresence>
-                        {values.reason === 'Pregnancy care' && (
-                          <motion.div
-                            initial={{ opacity: 0, y: -8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.35, ease: EASE }}
-                          >
-                            <Field id="weeks-pregnant" label="Weeks pregnant" optional error={errors.weeksPregnant}>
-                              <input
-                                id="weeks-pregnant"
-                                name="weeksPregnant"
-                                type="text"
-                                inputMode="numeric"
-                                maxLength={2}
-                                value={values.weeksPregnant}
-                                onChange={(e) => {
-                                  const digits = e.target.value.replace(/\D/g, '');
-                                  const nextValues = { ...values, weeksPregnant: digits };
-                                  setValues(nextValues);
-                                  if (errors.weeksPregnant) {
-                                    setErrors((prev) => ({
-                                      ...prev,
-                                      weeksPregnant: validateField('weeksPregnant', nextValues),
-                                    }));
-                                  }
-                                }}
-                                onBlur={() => handleBlur('weeksPregnant')}
-                                placeholder="e.g., 16"
-                                aria-invalid={Boolean(errors.weeksPregnant)}
-                                className={`${inputClass(Boolean(errors.weeksPregnant))} tabular-nums`}
-                              />
-                            </Field>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                    <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-taupe/70">
+                      <span className="h-px flex-1 bg-line" />
+                      or reach us directly
+                      <span className="h-px flex-1 bg-line" />
                     </div>
 
-                    <Field id="patient-message" label="Message" optional>
-                      <textarea
-                        id="patient-message"
-                        name="message"
-                        rows={2}
-                        value={values.message}
-                        onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
-                        placeholder="Any additional details or questions"
-                        className={`${inputClass(false)} resize-y py-2.5`}
-                      />
-                    </Field>
-
-                    <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="flex items-center gap-2 text-[13px] text-taupe">
-                        <ShieldCheck className="h-4 w-4 shrink-0 text-clay" />
-                        Your details are private and used only to arrange your appointment.
-                      </p>
-                      <button type="submit" className={`${buttonClass('primary', 'md')} w-full sm:w-auto`}>
-                        Request appointment
-                        <ButtonArrow />
-                      </button>
+                    <div className="grid grid-cols-2 gap-3">
+                      <a href={CLINIC_CONTACT.telHref} className={`${buttonClass('dark', 'md')} w-full`}>
+                        <Phone className="h-4 w-4" />
+                        Call now
+                      </a>
+                      <a
+                        href={CLINIC_CONTACT.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${buttonClass('primary', 'md')} w-full`}
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        WhatsApp
+                      </a>
                     </div>
+
+                    <p className="flex items-center gap-2 text-[13px] text-taupe">
+                      Your details are private and used only to arrange your appointment.
+                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>
@@ -675,12 +461,12 @@ function ContactRow({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream/10 text-gold">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sand text-taupe">
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream/50">{label}</p>
-        <div className="mt-0.5 text-sm text-cream/90">{children}</div>
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">{label}</p>
+        <div className="mt-0.5 text-sm text-cocoa">{children}</div>
       </div>
     </div>
   );

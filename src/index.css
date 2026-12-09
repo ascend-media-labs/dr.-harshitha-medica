@@ -7,12 +7,17 @@
   /* Brand palette */
   --color-cream: #FDFBF2;
   --color-cream-soft: #F7F2E4;
-  --color-sand: #F4EBDD;
-  --color-blush: #EADCC8;
-  --color-tan: #D8AE88;
-  --color-gold: #C9A96E;
-  --color-clay: #B4654A;
-  --color-clay-dark: #9A5238;
+  /* The one accent colour: used for buttons only */
+  --color-accent: #B4654A;
+  --color-accent-dark: #9A5238;
+
+  /* Everything else is neutral (the old accent names now map to warm neutrals) */
+  --color-sand: #F5F1EB;
+  --color-blush: #EEE8E0;
+  --color-tan: #DED5C9;
+  --color-gold: #B9AC9C;
+  --color-clay: #7A6457;
+  --color-clay-dark: #5E4C42;
   --color-cocoa: #542713;
   --color-cocoa-deep: #2E1408;
   --color-taupe: #6E4B3A;
@@ -111,7 +116,7 @@
     border-radius: inherit;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(180, 101, 74, 0.12),
+      rgba(122, 100, 87, 0.08),
       transparent 45%
     );
     opacity: 0;
@@ -171,10 +176,7 @@
   }
 
   .text-gradient-clay {
-    background: linear-gradient(100deg, #B4654A 0%, #C9845F 45%, #9A5238 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-clay);
   }
 
   .hairline {

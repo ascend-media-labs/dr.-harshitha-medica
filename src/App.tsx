@@ -3,10 +3,8 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AboutDoctor from './components/AboutDoctor';
 import CareForEveryStageSection from './components/CareForEveryStageSection';
 import CategoryDetailPage from './components/CategoryDetailPage';
-import ConditionsSection from './components/ConditionsSection';
 import ContactSection from './components/ContactSection';
 import FAQSection from './components/FAQSection';
-import FirstVisitSection from './components/FirstVisitSection';
 import Footer from './components/Footer';
 import HeroCarousel from './components/HeroCarousel';
 import Navbar from './components/Navbar';
@@ -121,7 +119,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-cream text-cocoa">
+      <div className="min-h-screen flex flex-col bg-cream pb-[76px] text-cocoa md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-cocoa focus:text-cream focus:text-sm"
@@ -173,7 +171,7 @@ export default function App() {
                 )}
                 {activeView.section === 'faqs' && <FAQSection isStandalone />}
                 {activeView.section === 'contact' && (
-                  <ContactSection preselectedService={preselectedService} />
+                  <ContactSection preselectedService={preselectedService} isStandalone />
                 )}
               </>
             ) : (
@@ -188,8 +186,6 @@ export default function App() {
                   onBookService={handleSelectServiceForAppointment}
                 />
                 <WhyChooseSection />
-                <ConditionsSection />
-                <FirstVisitSection />
                 <FAQSection />
                 <ContactSection preselectedService={preselectedService} />
               </>

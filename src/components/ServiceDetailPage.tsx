@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarCheck, Clock, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, FileText, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CLINIC_CONTACT, CLINIC_SERVICES, type ServiceItem } from '../data/clinicData';
 import PageBreadcrumb from './PageBreadcrumb';
@@ -74,8 +74,7 @@ export default function ServiceDetailPage({
                   onClick={() => onBookConsultation(service.title)}
                   className={buttonClass('primary', 'lg')}
                 >
-                  <CalendarCheck className="h-4 w-4" />
-                  Book this consultation
+                  Book an appointment
                 </button>
                 <button type="button" onClick={onBackToServices} className={buttonClass('outline', 'lg')}>
                   View all services
@@ -113,7 +112,7 @@ export default function ServiceDetailPage({
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
                     With Dr. P. Harshitha
                   </span>
-                  <span className="block text-sm font-semibold text-cocoa">MBBS, MS (OBG), FMAS</span>
+                  <span className="block text-sm font-medium text-cocoa">MBBS, MS (OBG), FMAS</span>
                 </span>
               </motion.div>
             </div>
@@ -174,22 +173,21 @@ export default function ServiceDetailPage({
             {/* Sticky booking card */}
             <div className="lg:col-span-5">
               <Reveal delay={0.15} className="lg:sticky lg:top-28">
-                <div className="relative overflow-hidden rounded-[32px] bg-cocoa p-8 text-cream sm:p-10">
-                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-clay/40 blur-3xl" />
-                  <p className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+                <div className="relative overflow-hidden rounded-[28px] border border-line bg-white p-8 text-cocoa sm:p-10">
+                  <p className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-taupe">
                     Ready to schedule?
                   </p>
                   <h3 className="relative mt-3 font-serif text-3xl font-medium leading-tight">
                     Book a private consultation
-                    <span className="mt-1 block italic text-gold">{service.title}</span>
+                    <span className="mt-1 block italic text-clay">{service.title}</span>
                   </h3>
-                  <ul className="relative mt-7 space-y-4 text-[15px] text-cream/80">
+                  <ul className="relative mt-7 space-y-4 text-[15px] text-taupe">
                     <li className="flex items-center gap-3">
-                      <Clock className="h-4 w-4 text-gold" />
+                      <Clock className="h-4 w-4 text-taupe" />
                       {CLINIC_CONTACT.hours}
                     </li>
                     <li className="flex items-center gap-3">
-                      <FileText className="h-4 w-4 text-gold" />
+                      <FileText className="h-4 w-4 text-taupe" />
                       Bring previous reports &amp; scans
                     </li>
                   </ul>
@@ -198,12 +196,12 @@ export default function ServiceDetailPage({
                     onClick={() => onBookConsultation(service.title)}
                     className={`${buttonClass('light', 'lg')} relative mt-8 w-full`}
                   >
-                    Request appointment
+                    Book an appointment
                     <ButtonArrow />
                   </button>
                   <a
                     href={CLINIC_CONTACT.telHref}
-                    className="relative mt-4 block text-center text-sm tabular-nums text-cream/60 hover:text-cream"
+                    className="relative mt-4 block text-center text-sm tabular-nums text-taupe hover:text-cocoa"
                   >
                     or call {CLINIC_CONTACT.phone}
                   </a>

@@ -26,29 +26,29 @@ function UterusVector({ className = 'w-5 h-5' }: { className?: string }) {
       {/* Symmetrical Uterus Body & Cervix */}
       <path
         d="M8.5 8.2C10.4 7 13.6 7 15.5 8.2C15.9 11.2 14.3 14.4 13.1 16.4V20H10.9V16.4C9.7 14.4 8.1 11.2 8.5 8.2Z"
-        stroke="#B4654A"
+        stroke="#7A6457"
         strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="#B4654A"
+        fill="#7A6457"
         fillOpacity="0.08"
       />
       {/* Fallopian Tubes */}
       <path
         d="M8.5 8.2C6.4 6.8 4 7.2 3.2 9.2"
-        stroke="#B4654A"
+        stroke="#7A6457"
         strokeWidth="1.65"
         strokeLinecap="round"
       />
       <path
         d="M15.5 8.2C17.6 6.8 20 7.2 20.8 9.2"
-        stroke="#B4654A"
+        stroke="#7A6457"
         strokeWidth="1.65"
         strokeLinecap="round"
       />
       {/* Ovaries */}
-      <circle cx="4.5" cy="11.5" r="1.8" stroke="#B4654A" strokeWidth="1.55" />
-      <circle cx="19.5" cy="11.5" r="1.8" stroke="#B4654A" strokeWidth="1.55" />
+      <circle cx="4.5" cy="11.5" r="1.8" stroke="#7A6457" strokeWidth="1.55" />
+      <circle cx="19.5" cy="11.5" r="1.8" stroke="#7A6457" strokeWidth="1.55" />
     </svg>
   );
 }
@@ -57,21 +57,21 @@ function PregnantCareVector({ className = 'w-5 h-5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
       {/* Head */}
-      <circle cx="11.5" cy="5.5" r="2.2" stroke="#B4654A" strokeWidth="1.65" />
+      <circle cx="11.5" cy="5.5" r="2.2" stroke="#7A6457" strokeWidth="1.65" />
       {/* Graceful Maternal Silhouette */}
       <path
         d="M9.2 10.2C8.3 12.2 8.2 15.2 8.6 19.5H13.8C15.6 17.6 16.5 15.6 16 13.4C15.5 11.4 13.8 10.1 12.4 9.5"
-        stroke="#B4654A"
+        stroke="#7A6457"
         strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="#B4654A"
+        fill="#7A6457"
         fillOpacity="0.07"
       />
       {/* Cradling Arm */}
       <path
         d="M10.4 12.5C10.8 14.3 12.2 15.5 14.4 15.8"
-        stroke="#B4654A"
+        stroke="#7A6457"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -89,14 +89,14 @@ function LaparoscopeVector({ className = 'w-5 h-5' }: { className?: string }) {
           width="5"
           height="4.5"
           rx="1.25"
-          stroke="#B4654A"
+          stroke="#7A6457"
           strokeWidth="1.65"
-          fill="#B4654A"
+          fill="#7A6457"
           fillOpacity="0.08"
         />
         <path
           d="M8.5 12H20.5M11.5 9.75V14.25M13.5 14.25V17.5"
-          stroke="#B4654A"
+          stroke="#7A6457"
           strokeWidth="1.65"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -115,12 +115,12 @@ export function CategoryHeaderIcon({ categoryId }: { categoryId: ServiceCategory
     case 'minimally-invasive-surgery':
       return <LaparoscopeVector className="w-7 h-7" />;
     case 'wellness-prevention':
-      return <Flower2 className="w-6 h-6 text-[#B4654A]" strokeWidth={1.65} aria-hidden="true" />;
+      return <Flower2 className="w-6 h-6 text-[#7A6457]" strokeWidth={1.65} aria-hidden="true" />;
   }
 }
 
 export function ServiceLineIcon({ serviceId }: { serviceId: string }) {
-  const cls = 'w-[18px] h-[18px] text-[#B4654A]';
+  const cls = 'w-[18px] h-[18px] text-[#7A6457]';
 
   switch (serviceId) {
     case 'pcos-pcod-care':

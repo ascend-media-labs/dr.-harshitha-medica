@@ -50,28 +50,12 @@ export function Eyebrow({
   tone?: 'light' | 'dark';
   className?: string;
 }) {
-  const toneClass =
-    tone === 'dark'
-      ? 'text-gold border-gold/35 bg-white/[0.04]'
-      : 'text-clay border-clay/25 bg-white/70';
+  const toneClass = tone === 'dark' ? 'text-cream/60' : 'text-taupe';
   return (
     <span
-      className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] backdrop-blur-sm ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] ${toneClass} ${className}`}
     >
-      <span className="relative flex h-1.5 w-1.5">
-        <span
-          aria-hidden="true"
-          className={`absolute inline-flex h-full w-full rounded-full animate-ping-soft ${
-            tone === 'dark' ? 'bg-gold' : 'bg-clay'
-          }`}
-        />
-        <span
-          aria-hidden="true"
-          className={`relative inline-flex h-1.5 w-1.5 rounded-full ${
-            tone === 'dark' ? 'bg-gold' : 'bg-clay'
-          }`}
-        />
-      </span>
+      <span aria-hidden="true" className="h-px w-6 bg-current opacity-50" />
       {children}
     </span>
   );
@@ -425,14 +409,18 @@ const BUTTON_SIZES = {
   lg: 'min-h-[54px] px-7 text-[15px]',
 };
 
+// One button style everywhere (accent fill). 'outline' renders as a quiet text link
+// so secondary actions never compete with the main 'Book an appointment' button.
+const ONE_BUTTON =
+  'btn-shine bg-accent text-cream shadow-[0_10px_28px_-12px_rgba(180,101,74,0.6)] hover:bg-accent-dark hover:-translate-y-0.5';
+const TEXT_LINK =
+  '!min-h-0 !px-0 !rounded-none text-cocoa underline decoration-cocoa/25 underline-offset-[6px] hover:decoration-cocoa';
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    'btn-shine bg-clay text-cream shadow-[0_10px_30px_-10px_rgba(180,101,74,0.7)] hover:bg-clay-dark hover:shadow-[0_16px_36px_-10px_rgba(180,101,74,0.75)] hover:-translate-y-0.5',
-  dark: 'btn-shine bg-cocoa text-cream shadow-[0_10px_30px_-12px_rgba(46,20,8,0.7)] hover:bg-cocoa-deep hover:-translate-y-0.5',
-  outline:
-    'border border-cocoa/20 bg-white/60 text-cocoa backdrop-blur-sm hover:border-clay/60 hover:bg-white hover:-translate-y-0.5',
-  light: 'btn-shine bg-cream text-cocoa hover:bg-white hover:-translate-y-0.5',
-  ghost: 'border border-cream/25 text-cream hover:bg-cream/10 hover:border-cream/50',
+  primary: ONE_BUTTON,
+  dark: ONE_BUTTON,
+  light: ONE_BUTTON,
+  ghost: ONE_BUTTON,
+  outline: TEXT_LINK,
 };
 
 export function buttonClass(variant: ButtonVariant = 'primary', size: keyof typeof BUTTON_SIZES = 'md') {

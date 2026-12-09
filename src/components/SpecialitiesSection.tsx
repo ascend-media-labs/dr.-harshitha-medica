@@ -361,7 +361,7 @@ export default function SpecialitiesSection({
           <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
             Core Pillars of Practice
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight sm:whitespace-nowrap">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-medium text-[#542713] leading-tight sm:whitespace-nowrap">
             Our Specialities
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
@@ -386,7 +386,7 @@ export default function SpecialitiesSection({
               >
                 <div className="relative h-full flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FCF6EE] to-[#F8ECE0] border border-[#542713]/14 shadow-[0_6px_24px_rgba(84,39,19,0.05)] group-hover:-translate-y-1 group-hover:shadow-[0_16px_36px_rgba(84,39,19,0.11)] group-hover:border-[#8E4E34]/35 transition-all duration-300 overflow-hidden">
                 {/* Top-Right Subtle Editorial Number */}
-                <span className="absolute top-3 right-3.5 text-[10px] font-semibold tabular-nums tracking-wider text-[#8E4E34]/60">
+                <span className="absolute top-3 right-3.5 text-[10px] font-medium tabular-nums tracking-wider text-[#8E4E34]/60">
                   {cardNumber}
                 </span>
 
@@ -397,7 +397,7 @@ export default function SpecialitiesSection({
 
                 {/* Right Column: Title, Concise Summary & Learn More Pill */}
                 <div className="flex flex-col flex-1 min-w-0">
-                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#542713] leading-snug mb-1 lg:whitespace-nowrap">
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-[#542713] leading-snug mb-1 lg:whitespace-nowrap">
                     {item.title}
                   </h3>
 
@@ -407,7 +407,7 @@ export default function SpecialitiesSection({
 
                   <a
                     href={detailHref}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#542713]/12 text-xs font-semibold text-[#542713] shadow-sm group-hover:bg-[#542713] group-hover:text-[#FDFBF2] group-hover:border-[#542713] transition-colors duration-200 self-start"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#542713]/12 text-xs font-medium text-[#542713] shadow-sm group-hover:bg-[#542713] group-hover:text-[#FDFBF2] group-hover:border-[#542713] transition-colors duration-200 self-start"
                   >
                     <span>Learn More</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -426,7 +426,7 @@ export default function SpecialitiesSection({
                 key={`${item.id}-highlights`}
                 className="p-4 sm:p-5 rounded-2xl bg-white border border-[#542713]/12 shadow-[0_4px_16px_rgba(84,39,19,0.04)]"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E4E34] mb-2">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#8E4E34] mb-2">
                   {item.title} · Key Focus
                 </p>
                 <ul className="space-y-2 text-xs sm:text-sm text-[#542713]/90">

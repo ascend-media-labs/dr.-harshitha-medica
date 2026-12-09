@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Award, MapPin, Sparkles } from 'lucide-react';
+import { Award, MapPin } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { CLINIC_CONTACT } from '../data/clinicData';
 import Modal from './Modal';
@@ -15,14 +15,6 @@ import {
   buttonClass,
 } from './ui';
 
-const TRUST_HIGHLIGHTS = [
-  'MBBS, MS (OBG), FMAS',
-  'Pregnancy Care Through All Nine Months',
-  'Normal Delivery & VBAC',
-  'Endometriosis & Fibroid Care',
-  'Minimally Invasive Laparoscopic Surgery',
-  'English, Telugu, Hindi & Marathi',
-];
 
 const STATS = [
   { prefix: 'Top ', value: 3, suffix: '', label: 'MBBS university finals rank' },
@@ -69,7 +61,7 @@ export default function HeroCarousel() {
         ref={sectionRef}
         id="home"
         aria-label="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon"
-        className="grain relative -mt-[84px] overflow-hidden bg-gradient-to-b from-cream via-cream to-sand pt-[84px]"
+        className="relative -mt-[84px] overflow-hidden bg-cream pt-[84px]"
       >
         {/* Ambient background */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -87,7 +79,7 @@ export default function HeroCarousel() {
           >
             <motion.path
               d="M-50 640 C 260 520, 480 760, 760 620 S 1240 460, 1500 560"
-              stroke="#D8AE88"
+              stroke="#DED5C9"
               strokeOpacity="0.55"
               strokeWidth="1.2"
               initial={{ pathLength: 0 }}
@@ -96,7 +88,7 @@ export default function HeroCarousel() {
             />
             <motion.path
               d="M-50 700 C 300 600, 520 820, 800 690 S 1260 540, 1500 640"
-              stroke="#B4654A"
+              stroke="#7A6457"
               strokeOpacity="0.25"
               strokeWidth="1"
               initial={{ pathLength: 0 }}
@@ -217,7 +209,7 @@ export default function HeroCarousel() {
                     cx="100"
                     cy="100"
                     r="97"
-                    stroke="#C9A96E"
+                    stroke="#B9AC9C"
                     strokeOpacity="0.55"
                     strokeWidth="0.5"
                     strokeDasharray="2 4"
@@ -281,7 +273,7 @@ export default function HeroCarousel() {
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
                     Fellowship
                   </span>
-                  <span className="block text-sm font-semibold text-cocoa">FMAS · Keyhole Surgery</span>
+                  <span className="block text-sm font-medium text-cocoa">FMAS · Keyhole Surgery</span>
                 </span>
               </motion.div>
 
@@ -303,7 +295,7 @@ export default function HeroCarousel() {
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
                     Consulting at
                   </span>
-                  <span className="block text-sm font-semibold text-cocoa">
+                  <span className="block text-sm font-medium text-cocoa">
                     {CLINIC_CONTACT.addressLine1}
                   </span>
                 </span>
@@ -312,36 +304,6 @@ export default function HeroCarousel() {
           </div>
         </div>
 
-        {/* Marquee strip */}
-        <div className="marquee-group relative border-y border-line/80 bg-cocoa py-4 text-cream">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-cocoa to-transparent sm:w-28"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-cocoa to-transparent sm:w-28"
-          />
-          <div className="marquee-track">
-            {[0, 1].map((dup) => (
-              <ul
-                key={dup}
-                aria-hidden={dup === 1}
-                className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
-              >
-                {TRUST_HIGHLIGHTS.map((item) => (
-                  <li
-                    key={`${dup}-${item}`}
-                    className="flex items-center gap-4 whitespace-nowrap font-serif text-lg italic sm:text-xl"
-                  >
-                    <Sparkles className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
       </section>
 
       <Modal
@@ -369,7 +331,7 @@ export function WhatsAppModalBody({ onClose }: { onClose: () => void }) {
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
             Clinic WhatsApp
           </p>
-          <p className="font-serif text-2xl font-semibold tabular-nums text-cocoa">
+          <p className="font-serif text-2xl font-medium tabular-nums text-cocoa">
             {CLINIC_CONTACT.whatsappNumber}
           </p>
           <p className="text-sm text-taupe">{CLINIC_CONTACT.hours}</p>
@@ -380,7 +342,7 @@ export function WhatsAppModalBody({ onClose }: { onClose: () => void }) {
           href={CLINIC_CONTACT.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${buttonClass('primary', 'md')} !bg-[#25D366] hover:!bg-[#1EBE5D] !shadow-[0_10px_30px_-10px_rgba(37,211,102,0.7)]`}
+          className={`${buttonClass('primary', 'md')}`}
         >
           Open WhatsApp
           <ButtonArrow />

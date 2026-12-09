@@ -2,12 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
   Award,
-  BookOpenCheck,
   BriefcaseMedical,
   GraduationCap,
+  HeartHandshake,
   Languages,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   UserRound,
 } from 'lucide-react';
@@ -37,8 +36,8 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
   return (
     <section
       id="about"
-      className={`relative overflow-clip bg-white ${
-        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'pb-10 pt-6 sm:pb-12 sm:pt-8 lg:pb-14 lg:pt-8'
+      className={`relative overflow-clip bg-cream ${
+        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'py-16 sm:py-20 lg:py-24'
       }`}
     >
       <div
@@ -124,6 +123,9 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 </p>
                 <p>{DOCTOR_PROFILE.laparoscopicExpertise}</p>
               </div>
+              <p className="mt-4 flex items-start gap-2.5 text-[15px] font-medium leading-snug text-cocoa">
+                <span>Trained at Apollo Hospitals, Jubilee Hills and Lifeline Hospital, Kerala.</span>
+              </p>
             </Reveal>
 
             <Reveal delay={0.2}>
@@ -140,18 +142,14 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
               {DOCTOR_PROFILE.editableCredentials.map((item, i) => {
-                const Icon = CREDENTIAL_ICONS[i % CREDENTIAL_ICONS.length];
                 return (
                   <motion.div
                     key={item.label}
                     variants={fadeUpChild}
                     className="flex items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition-colors duration-300 hover:border-clay/40"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blush/70 text-clay">
-                      <Icon className="h-[18px] w-[18px]" />
-                    </span>
                     <div>
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-taupe">
+                      <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-taupe">
                         {item.label}
                       </dt>
                       <dd className="mt-0.5 text-[13px] font-medium leading-snug text-cocoa">
@@ -164,9 +162,18 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </motion.dl>
 
             <Reveal delay={0.1}>
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <p className="mt-5 flex items-start gap-3 rounded-2xl bg-sand/70 px-4 py-3 text-[15px] leading-relaxed text-cocoa">
+                <span>
+                  Nervous about your first visit? That&rsquo;s okay. Everything stays private, and
+                  you&rsquo;re welcome to bring your partner, mother or a friend along.
+                </span>
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a href="#contact" className={buttonClass('dark', 'sm')}>
-                  Schedule a consultation
+                  Book an appointment
                   <ButtonArrow />
                 </a>
                 {!isStandalone && (
@@ -279,19 +286,6 @@ function FullCredentials() {
             }))}
           />
         </InfoCard>
-        <InfoCard
-          icon={<BriefcaseMedical className="h-5 w-5" />}
-          title="Experience & Hospitals"
-          delay={0.1}
-        >
-          <Timeline
-            items={DOCTOR_PROFILE.experienceTimeline.map((e) => ({
-              title: e.role,
-              subtitle: e.hospital,
-              period: e.period,
-            }))}
-          />
-        </InfoCard>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -302,31 +296,16 @@ function FullCredentials() {
         <InfoCard icon={<ShieldCheck className="h-5 w-5" />} title="Memberships" delay={0.08}>
           <BulletList items={DOCTOR_PROFILE.memberships} />
           <div className="mt-6 rounded-2xl bg-sand/70 p-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-clay">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-clay">
               Telangana State Medical Council
             </p>
-            <p className="mt-1 font-serif text-2xl font-semibold tabular-nums text-cocoa">
+            <p className="mt-1 font-serif text-2xl font-medium tabular-nums text-cocoa">
               TSMC/FMR/32523
             </p>
             <p className="mt-2 text-sm text-taupe">Languages: English, Telugu, Hindi, Marathi</p>
           </div>
         </InfoCard>
 
-        <InfoCard
-          icon={<BookOpenCheck className="h-5 w-5" />}
-          title="Research & Presentations"
-          className="md:col-span-2"
-          delay={0.16}
-        >
-          <ul className="space-y-3.5 text-[15px] leading-relaxed text-taupe">
-            {DOCTOR_PROFILE.researchAndPresentations.map((res) => (
-              <li key={res} className="flex items-start gap-3">
-                <Sparkles className="mt-1 h-4 w-4 shrink-0 text-clay" />
-                <span>{res}</span>
-              </li>
-            ))}
-          </ul>
-        </InfoCard>
       </div>
     </div>
   );

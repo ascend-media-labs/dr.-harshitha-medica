@@ -93,7 +93,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
               <img src={MONOGRAM_PATH} alt="" className="h-10 w-auto max-w-none object-contain sm:h-11" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-serif text-[22px] sm:text-2xl font-semibold text-cocoa">
+              <span className="font-serif text-[22px] sm:text-2xl font-medium text-cocoa">
                 Dr. P. Harshitha
               </span>
               <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.22em] text-clay sm:block">
@@ -148,7 +148,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
               className="hidden xl:flex flex-col items-end pr-2 leading-tight"
             >
               <span className="text-[10px] uppercase tracking-[0.2em] text-taupe">Appointments</span>
-              <span className="text-sm font-semibold tabular-nums text-cocoa">{CLINIC_CONTACT.phone}</span>
+              <span className="text-sm font-medium tabular-nums text-cocoa">{CLINIC_CONTACT.phone}</span>
             </a>
             <span className="hidden sm:inline-flex">
               <a
@@ -156,7 +156,7 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
                 onClick={() => handleLinkClick('contact')}
                 className={`${buttonClass('primary', 'sm')} !min-h-[44px] !px-5`}
               >
-                Book a visit
+                Book an appointment
                 <ButtonArrow />
               </a>
             </span>

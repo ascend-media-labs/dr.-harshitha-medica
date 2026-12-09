@@ -28,7 +28,7 @@ export default function ProductsSection() {
             <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
               Products
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-medium text-[#542713] leading-tight">
               Clinic Care Catalogue
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed">
@@ -64,7 +64,7 @@ export default function ProductsSection() {
                 </div>
                 <div className="p-4 sm:p-5 flex flex-col flex-1">
                   <p className="text-xs text-[#6E4B3A] mb-1">{product.category}</p>
-                  <h3 className="font-serif text-xl font-semibold text-[#542713] leading-snug mb-1.5">
+                  <h3 className="font-serif text-xl font-medium text-[#542713] leading-snug mb-1.5">
                     {product.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#6E4B3A] leading-relaxed flex-1 mb-3.5">
@@ -107,7 +107,7 @@ export default function ProductsSection() {
                   <p className="text-[11px] text-[#6E4B3A] mb-1">
                     Clinic Catalogue · Editable Slot
                   </p>
-                  <h3 className="font-serif text-xl font-semibold text-[#542713] leading-snug mb-1.5">
+                  <h3 className="font-serif text-xl font-medium text-[#542713] leading-snug mb-1.5">
                     {slot.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#6E4B3A] leading-relaxed flex-1 mb-3.5">

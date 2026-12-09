@@ -22,7 +22,7 @@ export default function PatientEducationSection() {
           <p className="text-[11px] font-medium tracking-wider uppercase text-[#6E4B3A] mb-1">
             Patient Education
           </p>
-          <h2 className="font-serif text-xl sm:text-2xl lg:text-[2.25rem] font-semibold text-[#542713] leading-tight md:whitespace-nowrap">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[2.25rem] font-medium text-[#542713] leading-tight md:whitespace-nowrap">
             Trusted Health Guides for Informed Decisions
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed lg:whitespace-nowrap">
@@ -53,7 +53,7 @@ export default function PatientEducationSection() {
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#241007]/25 via-transparent to-transparent"
             />
-            <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#FDFBF2]/95 backdrop-blur-md border border-[#C9B393]/45 text-[11px] font-semibold tracking-wider uppercase text-[#3B1A0B] shadow-sm">
+            <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-[#FDFBF2]/95 backdrop-blur-md border border-[#C9B393]/45 text-[11px] font-medium tracking-wider uppercase text-[#3B1A0B] shadow-sm">
               Featured Guide
             </span>
           </div>
@@ -72,7 +72,7 @@ export default function PatientEducationSection() {
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-[28px] lg:text-[31px] font-semibold text-[#3B1A0B] leading-[1.15]">
+                <h3 className="font-serif text-2xl sm:text-[28px] lg:text-[31px] font-medium text-[#3B1A0B] leading-[1.15]">
                   {featuredArticle.title}
                 </h3>
 
@@ -116,15 +116,15 @@ export default function PatientEducationSection() {
                 <div className="flex-1 rounded-xl border border-[#C9B393]/65 p-1 flex flex-col">
                   <div className="flex flex-col flex-1 rounded-lg border border-[#C9B393]/40 bg-[#FFFDF9]/70 p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="px-3 py-0.5 rounded-full bg-[#FBF7EE] border border-[#C9B393]/75 text-[11px] font-semibold text-[#542713] shadow-[0_2px_6px_rgba(84,39,19,0.05)]">
+                      <span className="px-3 py-0.5 rounded-full bg-[#FBF7EE] border border-[#C9B393]/75 text-[11px] font-medium text-[#542713] shadow-[0_2px_6px_rgba(84,39,19,0.05)]">
                         {article.category}
                       </span>
-                      <span className="text-[11px] font-semibold tabular-nums text-[#8E4E34]/80">
+                      <span className="text-[11px] font-medium tabular-nums text-[#8E4E34]/80">
                         {guideNumber}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-[#3B1A0B] leading-snug">
+                    <h3 className="font-serif text-lg sm:text-[19px] font-medium text-[#3B1A0B] leading-snug">
                       {article.title}
                     </h3>
 
@@ -150,7 +150,7 @@ export default function PatientEducationSection() {
                           e.stopPropagation();
                           setActiveArticle(article);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FBF7EE] border border-[#C9B393]/75 text-[#3B1A0B] text-xs font-semibold shadow-xs group-hover:bg-[#3B1A0B] group-hover:text-[#FDFBF2] group-hover:border-[#3B1A0B] transition-colors duration-200 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FBF7EE] border border-[#C9B393]/75 text-[#3B1A0B] text-xs font-medium shadow-xs group-hover:bg-[#3B1A0B] group-hover:text-[#FDFBF2] group-hover:border-[#3B1A0B] transition-colors duration-200 cursor-pointer"
                       >
                         <span>Read Guide</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -194,7 +194,7 @@ export default function PatientEducationSection() {
             </div>
 
             <div className="p-5 rounded-lg bg-white border border-[#542713]/12">
-              <h4 className="font-serif text-xl font-semibold text-[#542713] mb-2.5">
+              <h4 className="font-serif text-xl font-medium text-[#542713] mb-2.5">
                 Key Takeaways
               </h4>
               <ul className="space-y-2 text-sm text-[#542713]/90">

@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageSquareHeart } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   ButtonArrow,
@@ -66,7 +66,7 @@ const CARE_STAGE_CARDS: CareStageCard[] = [
 
 export default function CareForEveryStageSection() {
   return (
-    <section id="care-stages" className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14">
+    <section id="care-stages" className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeader
           eyebrow="Care for Every Stage"
@@ -76,8 +76,7 @@ export default function CareForEveryStageSection() {
           description="Whether you’re expecting a baby, hoping to start a family, or simply have a question about your health, you deserve a doctor who listens, explains things simply and makes you feel at ease."
           action={
             <a href="#contact" className={buttonClass('dark', 'md')}>
-              <MessageSquareHeart className="h-4 w-4 text-gold" />
-              Talk to Dr. Harshitha
+              Book an appointment
               <ButtonArrow />
             </a>
           }

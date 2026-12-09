@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Baby, HeartPulse, MessageCircleQuestion, Plus, Stethoscope } from 'lucide-react';
+import { Baby, HeartPulse, Plus, Stethoscope } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AnimatedWords,
@@ -179,8 +179,8 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
   return (
     <section
       id="faqs"
-      className={`relative overflow-hidden bg-sand/50 ${
-        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'pb-6 pt-6 sm:pb-8 sm:pt-7 lg:pb-8 lg:pt-8'
+      className={`relative overflow-hidden bg-cream ${
+        isStandalone ? 'pb-10 pt-1 sm:pb-12 sm:pt-2' : 'py-16 sm:py-20 lg:py-24'
       }`}
     >
       <Container>
@@ -261,7 +261,6 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                 className="mt-5 space-y-6"
               >
                 {visibleCategories.map((category) => {
-                  const Icon = category.icon;
                   const renderItem = (item: FAQItem, index: number) => {
                     const isOpen = openId === item.id;
                     const num = String(index + 1).padStart(2, '0');
@@ -335,9 +334,6 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
                   return (
                     <div key={category.id}>
                       <div className="mb-3 flex items-center gap-2.5">
-                        <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-clay ring-1 ring-line">
-                          <Icon className="h-4 w-4 stroke-[1.6]" />
-                        </span>
                         <h3 className="font-serif text-xl font-medium text-cocoa sm:text-2xl">
                           {category.title}
                         </h3>
@@ -365,17 +361,14 @@ export default function FAQSection({ isStandalone = false }: FAQSectionProps) {
 
           {/* Still have a question */}
           <Reveal className="mt-7">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-[28px] bg-cocoa px-6 py-5 text-cream sm:flex-row sm:items-center sm:px-8">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-[28px] border border-line bg-white px-6 py-5 text-cocoa sm:flex-row sm:items-center sm:px-8">
               <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
-                  <MessageCircleQuestion className="h-6 w-6" />
-                </span>
                 <p className="font-serif text-2xl leading-snug">
                   Still have a question? No question is too small.
                 </p>
               </div>
               <a href="#contact" className={buttonClass('light', 'md')}>
-                Ask Dr. Harshitha
+                Book an appointment
                 <ButtonArrow />
               </a>
             </div>

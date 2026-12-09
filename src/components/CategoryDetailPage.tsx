@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   CLINIC_SERVICES,
@@ -102,7 +102,6 @@ export default function CategoryDetailPage({
                   onClick={() => onBookConsultation(category.title)}
                   className={buttonClass('light', 'lg')}
                 >
-                  <CalendarCheck className="h-4 w-4" />
                   Book an appointment
                 </button>
                 <button type="button" onClick={onBackToServices} className={buttonClass('ghost', 'lg')}>
@@ -167,11 +166,11 @@ export default function CategoryDetailPage({
                   </ul>
                 )}
 
-                <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row">
+                <div className="mt-auto flex flex-col items-start gap-4 pt-7 sm:flex-row sm:items-center sm:gap-6">
                   <button
                     type="button"
                     onClick={() => onSelectServiceDetail(service)}
-                    className={buttonClass('primary', 'sm')}
+                    className={buttonClass('outline', 'sm')}
                   >
                     Learn more
                     <ButtonArrow />
@@ -179,9 +178,9 @@ export default function CategoryDetailPage({
                   <button
                     type="button"
                     onClick={() => onBookConsultation(service.title)}
-                    className={buttonClass('outline', 'sm')}
+                    className={`${buttonClass('primary', 'sm')} order-first`}
                   >
-                    Book consultation
+                    Book an appointment
                   </button>
                 </div>
               </motion.article>

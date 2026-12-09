@@ -141,7 +141,7 @@ export default function FirstVisitSection() {
                     <motion.span
                       animate={{ scale: isActive ? 1.15 : 1 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-                      className={`absolute -right-2 -top-1 grid h-8 w-8 place-items-center rounded-full text-xs font-semibold tabular-nums ring-1 transition-colors duration-500 ${
+                      className={`absolute -right-2 -top-1 grid h-8 w-8 place-items-center rounded-full text-xs font-medium tabular-nums ring-1 transition-colors duration-500 ${
                         isActive ? 'bg-cocoa text-gold ring-cocoa' : 'bg-cream text-clay ring-line'
                       }`}
                     >
