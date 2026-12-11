@@ -64,7 +64,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                     alt={DOCTOR_PROFILE.portraitAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setImageError(true)}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-contain object-bottom pt-4 drop-shadow-[0_20px_30px_rgba(84,39,19,0.22)]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-taupe">

@@ -125,7 +125,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const DOCTOR_PROFILE = {
   name: 'Dr. P. Harshitha',
   specialty: 'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS',
-  portraitImage: '/src/assets/images/doctor_portrait_editorial_1796454545592.jpg',
+  portraitImage: '/assets/doctor_harshitha_cutout.png',
   portraitAlt: 'Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon in Hyderabad',
   portraitPlaceholderNote:
     'Dr. P. Harshitha · Senior Registrar, KIMS Cuddles, Kondapur, Hyderabad.',

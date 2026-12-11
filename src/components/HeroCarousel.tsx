@@ -288,7 +288,7 @@ export default function HeroCarousel() {
                 </svg>
                 <motion.img
                   style={{ y: portraitY }}
-                  src="/assets/doctor_hero_cutout.png"
+                  src="/assets/doctor_harshitha_cutout.png"
                   alt="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon, MBBS, MS (OBG), FMAS"
                   className="absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_30px_rgba(84,39,19,0.25)]"
                 />
