@@ -36,7 +36,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
         id: 'positive-pregnancy-test',
         question: 'When should I see a doctor after a positive pregnancy test?',
         answer:
-          'As soon as you can, ideally within the first few weeks. An early visit confirms the pregnancy, checks that it’s growing in the right place, and starts the care and supplements that help your baby develop well.',
+          'As early as you can, ideally within the first few weeks, to confirm the pregnancy and begin the right care.',
       },
       {
         id: 'checkups-frequency',
@@ -48,7 +48,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
         id: 'vbac-normal-delivery',
         question: 'Can I have a normal delivery after a C-section?',
         answer:
-          'Many women can. This is called VBAC (vaginal birth after caesarean), attempted through a planned trial of labour (TOLAC). Whether it’s safe for you depends on things like why you had the C-section and how your previous surgery was done. Dr. Harshitha will go through this with you in detail.',
+          'Many women can, through a planned trial of labour (TOLAC / VBAC). Whether it is safe for you depends on your previous delivery, and will be discussed in detail.',
       },
       {
         id: 'high-risk-pregnancy',
@@ -65,15 +65,15 @@ const FAQ_CATEGORIES: FAQCategory[] = [
     items: [
       {
         id: 'period-pain-normal',
-        question: 'Is period pain normal?',
+        question: 'Is severe period pain normal?',
         answer:
-          'Mild cramps are common, but pain that stops you from working, studying or sleeping deserves a check-up. It can be linked to conditions like endometriosis or fibroids, which can be treated.',
+          'Mild cramps are common, but pain that disrupts your day deserves a check-up. It can be linked to treatable conditions such as endometriosis or fibroids.',
       },
       {
         id: 'what-is-endometriosis',
-        question: 'What is endometriosis, and how common is it?',
+        question: 'What is endometriosis?',
         answer:
-          'Endometriosis is when tissue similar to the lining of the uterus grows outside it, often causing painful periods, pelvic pain or pain during intimacy. It’s common, affecting around 1 in 10 women of reproductive age, yet it often takes years to be diagnosed. Medicines manage it well for many women, and keyhole surgery helps when needed.',
+          'A common condition, affecting around 1 in 10 women, where tissue similar to the uterine lining grows outside the uterus and causes pain. It is often diagnosed late, yet it can be managed well.',
       },
       {
         id: 'fibroids-problems',
@@ -89,15 +89,15 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         id: 'laparoscopic-surgery',
-        question: 'What is laparoscopic (keyhole) surgery?',
+        question: 'What is laparoscopic surgery?',
         answer:
-          'It’s surgery done through a few small cuts using a camera and fine instruments, instead of one large cut. Most women have less pain, smaller scars and a quicker recovery than with open surgery.',
+          'Surgery performed through a few small incisions using a camera and fine instruments. It usually means less pain, smaller scars and a faster return to daily life than open surgery.',
       },
       {
         id: 'surgery-for-fibroids-cysts',
-        question: 'Will I always need surgery for fibroids or cysts?',
+        question: 'Do fibroids always need surgery?',
         answer:
-          'No. Many fibroids and cysts only need monitoring or medicines. Surgery is recommended only when it’s the best option for you, and Dr. Harshitha will explain why before any decision.',
+          'No. Many need only monitoring or medicines. Surgery is advised only when it is the best option for you.',
       },
       {
         id: 'laparoscopy-recovery',

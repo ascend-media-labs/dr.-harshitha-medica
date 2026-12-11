@@ -124,35 +124,34 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const DOCTOR_PROFILE = {
   name: 'Dr. P. Harshitha',
-  specialty: 'OBGYN & Laparoscopic Surgeon · MBBS, MS (OBG), FMAS',
+  specialty: 'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS',
   portraitImage: '/src/assets/images/doctor_portrait_editorial_1796454545592.jpg',
   portraitAlt: 'Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon in Hyderabad',
   portraitPlaceholderNote:
     'Dr. P. Harshitha · Senior Registrar, KIMS Cuddles, Kondapur, Hyderabad.',
   introduction:
-    'From ranking in the top 3 in her MBBS university finals at Dr. D. Y. Patil Medical College, Pune, to completing her MS in Obstetrics & Gynaecology and earning her Fellowship in Minimal Access Surgery (FMAS), Dr. P. Harshitha’s medical journey has been guided by clinical rigour and deep empathy for women.',
-  gynaecologyExpertise:
-    'She went on to achieve All India 2nd rank in the ICOG endoscopy course, complete a Fellowship in Gynaecological Endoscopy at Lifeline Hospital in Adoor, Kerala, and train in laparoscopic, hysteroscopic, and robotic gynaecological surgery at Apollo Hospitals, Jubilee Hills.',
+    'Dr. P. Harshitha is an obstetrician, gynaecologist and laparoscopic surgeon who consults at KIMS, Kondapur.',
+  gynaecologyExpertise: '',
   laparoscopicExpertise:
-    'Currently serving as Senior Registrar at KIMS Cuddles, Kondapur, she brings together evidence-based medicine—choosing medical management first wherever effective—and minimally invasive keyhole surgery when clinically needed.',
+    'She cares for women through all nine months of pregnancy and every gynaecological concern, from periods and PCOS to endometriosis and fibroids. Her approach is calm and evidence-based: medical management first wherever it works, and minimally invasive surgery only when it is truly needed.',
   carePhilosophy:
     'Every consultation is built around unhurried listening, honest explanations in plain language, and respectful care across every stage of womanhood.',
   editableCredentials: [
     {
-      label: 'Qualifications',
-      value: 'MBBS, MS (OBG), FMAS (AMASI, 2024)',
+      label: 'Academic Recognition',
+      value: 'All India 2nd rank, ICOG endoscopy course (academic wing of FOGSI)',
     },
     {
-      label: 'Medical Registration',
-      value: 'Telangana State Medical Council: TSMC/FMR/32523',
+      label: 'Fellowship',
+      value: 'Fellowship in Gynaecological Endoscopy',
     },
     {
-      label: 'Memberships & Current Role',
-      value: 'Senior Registrar, KIMS Cuddles, Kondapur · FOGSI & IAGE',
+      label: 'Membership',
+      value: 'Member, FOGSI',
     },
     {
       label: 'Languages Spoken',
-      value: 'English, Telugu, Hindi, Marathi',
+      value: 'Consultations in English, Telugu, Hindi and Marathi.',
     },
   ],
   qualifications: [
@@ -920,36 +919,25 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
 
 export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
-    id: 'specialist-training',
+    id: 'heard-never-judged',
     number: '01',
-    title: 'Specialist Training',
-    description:
-      'MS in Obstetrics & Gynaecology, FMAS certified, with fellowship training in laparoscopy and hysteroscopy.',
-    iconName: 'activity',
-  },
-  {
-    id: 'research-backed-care',
-    number: '02',
-    title: 'Research-Backed Care',
-    description:
-      'Published work on endometriosis, pelvic pain, PCOS in pregnancy and perimenopausal bleeding.',
-    iconName: 'clipboard-list',
-  },
-  {
-    id: 'space-to-speak-freely',
-    number: '03',
-    title: 'A Space to Speak Freely',
-    description:
-      'Warm, non-judgemental consultations where no question is too personal.',
+    title: 'Heard, never judged',
+    description: 'A calm, private space for every question.',
     iconName: 'heart-handshake',
   },
   {
-    id: 'clear-honest-answers',
-    number: '04',
-    title: 'Clear, Honest Answers',
-    description:
-      'Every diagnosis and every pregnancy milestone explained simply, often with diagrams, before any decision.',
+    id: 'clear-at-every-step',
+    number: '02',
+    title: 'Clear at every step',
+    description: 'Every diagnosis and decision explained simply.',
     iconName: 'message-circle-heart',
+  },
+  {
+    id: 'honest-evidence-based-care',
+    number: '03',
+    title: 'Honest, evidence-based care',
+    description: 'Medical management first. Surgery only when needed.',
+    iconName: 'clipboard-list',
   },
 ];
 

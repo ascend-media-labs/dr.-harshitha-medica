@@ -117,7 +117,7 @@ export default function HeroCarousel() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
             >
-              <Eyebrow>OBGYN &amp; Laparoscopic Surgeon · Hyderabad</Eyebrow>
+              <Eyebrow>Obstetrician &amp; Gynaecologist · Laparoscopic Surgeon</Eyebrow>
             </motion.div>
 
             <h1 className="mt-4 whitespace-nowrap font-serif text-[8.2vw] font-normal leading-[1.08] sm:text-[clamp(2.25rem,3.9vw,3.6rem)] tracking-[-0.02em] text-cocoa">
@@ -138,8 +138,8 @@ export default function HeroCarousel() {
               transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
               className="mt-4 max-w-2xl text-base leading-relaxed text-taupe sm:text-lg"
             >
-              Gentle, honest care for your pregnancy, your periods and every stage in between, from
-              a doctor you can talk to openly.
+              Thoughtful, honest care for pregnancy, periods and every stage of a woman&apos;s
+              life.
             </motion.p>
 
             <motion.div
@@ -177,7 +177,7 @@ export default function HeroCarousel() {
                 className={`${buttonClass('outline', 'lg')} w-full sm:w-auto`}
               >
                 <WhatsAppGlyph />
-                Chat on WhatsApp
+                WhatsApp
               </button>
             </motion.div>
 

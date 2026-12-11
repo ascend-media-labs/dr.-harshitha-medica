@@ -119,12 +119,13 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             <Reveal delay={0.15}>
               <div className="mt-5 space-y-3 text-justify text-[15px] leading-relaxed text-taupe [hyphens:auto]">
                 <p>
-                  {DOCTOR_PROFILE.introduction} {DOCTOR_PROFILE.gynaecologyExpertise}
+                  {DOCTOR_PROFILE.introduction}
+                  {DOCTOR_PROFILE.gynaecologyExpertise ? ` ${DOCTOR_PROFILE.gynaecologyExpertise}` : ''}
                 </p>
                 <p>{DOCTOR_PROFILE.laparoscopicExpertise}</p>
               </div>
               <p className="mt-4 flex items-start gap-2.5 text-[15px] font-medium leading-snug text-cocoa">
-                <span>Trained at Apollo Hospitals, Jubilee Hills and Lifeline Hospital, Kerala.</span>
+                <span>Consultations in English, Telugu, Hindi and Marathi.</span>
               </p>
             </Reveal>
 
@@ -135,17 +136,16 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </Reveal>
 
             <motion.dl
-              variants={staggerParent}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+              className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
-              {DOCTOR_PROFILE.editableCredentials.map((item, i) => {
+              {DOCTOR_PROFILE.editableCredentials.map((item) => {
                 return (
-                  <motion.div
+                  <div
                     key={item.label}
-                    variants={fadeUpChild}
                     className="flex items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition-colors duration-300 hover:border-clay/40"
                   >
                     <div>
@@ -156,7 +156,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                         {item.value}
                       </dd>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </motion.dl>

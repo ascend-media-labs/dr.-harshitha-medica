@@ -48,8 +48,8 @@ export default function WhyChooseSection() {
           variants={staggerParent}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          viewport={{ once: true, amount: 'some' }}
+          className="grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-3"
         >
           {WHY_CHOOSE_ITEMS.map((item) => (
             <motion.article
