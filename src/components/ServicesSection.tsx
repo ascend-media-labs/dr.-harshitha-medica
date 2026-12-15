@@ -61,7 +61,7 @@ export default function ServicesSection({
           eyebrow="Our Services"
           title="Comprehensive"
           accent="women’s healthcare."
-          description="From periods to pregnancy, surgery to wellness — expert, compassionate care at every stage of your journey."
+          description="From periods to pregnancy, surgery to wellness: expert, compassionate care at every stage of your journey."
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
@@ -180,7 +180,7 @@ export default function ServicesSection({
                     Your health. Our priority.
                   </h3>
                   <p className="mt-2 max-w-lg text-taupe">
-                    Personalised, compassionate care — because every woman deserves the best.
+                    Personalised, compassionate care, because every woman deserves the best.
                   </p>
                 </div>
               </div>
@@ -207,7 +207,7 @@ function CompactServices({
           eyebrow="Our Services"
           title="Comprehensive"
           accent="women’s healthcare."
-          description="From periods to pregnancy, surgery to wellness — expert, compassionate care at every stage of your journey."
+          description="From periods to pregnancy, surgery to wellness: expert, compassionate care at every stage of your journey."
           action={
             <a href="#services" className={buttonClass('outline', 'md')}>
               View all services

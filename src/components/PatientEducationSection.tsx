@@ -15,7 +15,7 @@ export default function PatientEducationSection() {
   return (
     <section
       id="education"
-      className="py-2.5 sm:py-3 lg:py-4 bg-[#FDFBF2] border-b border-[#542713]/10"
+      className="py-2.5 sm:py-3 lg:py-4 bg-cream border-b border-[#542713]/10"
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="mb-2.5 sm:mb-3">
@@ -36,7 +36,7 @@ export default function PatientEducationSection() {
           onClick={() => setActiveArticle(featuredArticle)}
           className="grid grid-cols-1 md:grid-cols-2 items-stretch rounded-2xl overflow-hidden bg-[#F9F4EA] border border-[#C9B393]/55 shadow-[0_8px_30px_rgba(84,39,19,0.08)] hover:shadow-[0_16px_38px_rgba(84,39,19,0.13)] transition-all duration-300 mb-5 group cursor-pointer"
         >
-          <div className="relative h-[240px] sm:h-[280px] md:h-auto md:min-h-[320px] bg-[#F7F2E4] overflow-hidden">
+          <div className="relative h-[240px] sm:h-[280px] md:h-auto md:min-h-[320px] bg-cream-soft overflow-hidden">
             {featuredArticle.image ? (
               <img
                 src={featuredArticle.image}
@@ -177,7 +177,7 @@ export default function PatientEducationSection() {
         {activeArticle && (
           <div className="space-y-5 text-sm sm:text-base text-[#542713]/90 leading-relaxed">
             {activeArticle.image && (
-              <div className="aspect-[16/9] rounded-lg overflow-hidden bg-[#F7F2E4] border border-[#542713]/10">
+              <div className="aspect-[16/9] rounded-lg overflow-hidden bg-cream-soft border border-[#542713]/10">
                 <img
                   src={activeArticle.image}
                   alt={activeArticle.imageAlt ?? activeArticle.title}

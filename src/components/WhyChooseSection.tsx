@@ -41,7 +41,7 @@ export default function WhyChooseSection() {
           eyebrow="Why Patients Choose Her"
           title="Care you can"
           accent="trust."
-          description="Specialist credentials, paired with an approach built on listening — so you always understand your options."
+          description="Specialist credentials, paired with an approach built on listening, so you always understand your options."
         />
 
         <motion.div

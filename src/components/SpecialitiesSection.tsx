@@ -349,7 +349,7 @@ export default function SpecialitiesSection({
   return (
     <section
       id="specialities"
-      className={`bg-[#FDFBF2] border-b border-[#542713]/10 ${
+      className={`bg-cream border-b border-[#542713]/10 ${
         isStandalone
           ? 'py-5 sm:py-6 lg:py-8 min-h-[calc(100svh-66px)] lg:min-h-[calc(100svh-78px)] flex flex-col justify-center'
           : 'py-2.5 sm:py-3 lg:py-4'

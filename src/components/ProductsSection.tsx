@@ -20,7 +20,7 @@ export default function ProductsSection() {
   return (
     <section
       id="products"
-      className="py-6 sm:py-8 lg:py-10 bg-[#FDFBF2] border-b border-[#542713]/10"
+      className="py-6 sm:py-8 lg:py-10 bg-cream border-b border-[#542713]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
@@ -54,7 +54,7 @@ export default function ProductsSection() {
                 className="group h-full"
               >
                 <div className="h-full flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
-                <div className="aspect-[16/10] bg-[#F7F2E4] overflow-hidden">
+                <div className="aspect-[16/10] bg-cream-soft overflow-hidden">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -91,7 +91,7 @@ export default function ProductsSection() {
               >
                 <div className="h-full flex flex-col bg-white border border-[#542713]/12 rounded-xl overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
                 {/* Clean Editorial Visual Placeholder */}
-                <div className="aspect-[16/8] bg-[#F7F2E4] border-b border-[#542713]/10 flex flex-col items-center justify-center p-3 text-center">
+                <div className="aspect-[16/8] bg-cream-soft border-b border-[#542713]/10 flex flex-col items-center justify-center p-3 text-center">
                   <div className="w-10 h-10 rounded-full border border-[#542713]/20 bg-white flex items-center justify-center mb-1.5 text-[#542713]">
                     <PackageOpen className="w-4 h-4 stroke-[1.5]" />
                   </div>
@@ -140,7 +140,7 @@ export default function ProductsSection() {
       >
         {selectedItem?.kind === 'product' ? (
           <div className="space-y-4 text-sm sm:text-base text-[#542713]/90 leading-relaxed">
-            <div className="aspect-[16/9] rounded-lg overflow-hidden bg-[#F7F2E4] border border-[#542713]/10">
+            <div className="aspect-[16/9] rounded-lg overflow-hidden bg-cream-soft border border-[#542713]/10">
               <img
                 src={selectedItem.data.image}
                 alt={selectedItem.data.name}

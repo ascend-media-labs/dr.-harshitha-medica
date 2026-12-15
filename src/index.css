@@ -5,14 +5,14 @@
   --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Brand palette */
-  --color-cream: #FDFBF2;
-  --color-cream-soft: #F7F2E4;
+  --color-cream: #FEFDFA;
+  --color-cream-soft: #FAF7F0;
   /* The one accent colour: used for buttons only */
   --color-accent: #B4654A;
   --color-accent-dark: #9A5238;
 
   /* Everything else is neutral (the old accent names now map to warm neutrals) */
-  --color-sand: #F5F1EB;
+  --color-sand: #F8F5F0;
   --color-blush: #EEE8E0;
   --color-tan: #DED5C9;
   --color-gold: #B9AC9C;
@@ -75,16 +75,6 @@
 
   p {
     text-wrap: pretty;
-  }
-
-  /* Justify body copy site-wide (all screen sizes). Centred blocks keep their centring.
-     Hyphenation keeps word gaps even on narrow phone columns. */
-  :where(p, blockquote):not(.text-center, .text-center *, .text-right) {
-    text-align: justify;
-    text-justify: inter-word;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 6 3 3;
   }
 
   img {

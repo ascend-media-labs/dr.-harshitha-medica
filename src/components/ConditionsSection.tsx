@@ -82,7 +82,7 @@ export default function ConditionsSection() {
           title="Conditions"
           accent="we care for."
           split
-          description="Search by what you’re experiencing — each condition links straight to the matching service."
+          description="Search by what you’re experiencing. Each condition links straight to the matching service."
         />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">

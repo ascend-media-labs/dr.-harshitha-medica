@@ -177,10 +177,10 @@ export const DOCTOR_PROFILE = {
     },
   ],
   specialistTraining: [
-    'Fellowship in Gynaecological Endoscopy — Lifeline Hospital, Adoor, Kerala',
-    'Registrar, Apollo Hospitals, Jubilee Hills — laparoscopic, hysteroscopic and robotic gynaecological surgery (2024)',
-    'ICOG endoscopy course (academic wing of FOGSI) — All India 2nd rank (2025)',
-    'Advanced Life Support in Obstetrics (ALSO) — American Academy of Family Physicians (2023)',
+    'Fellowship in Gynaecological Endoscopy, Lifeline Hospital, Adoor, Kerala',
+    'Registrar, Apollo Hospitals, Jubilee Hills: laparoscopic, hysteroscopic and robotic gynaecological surgery (2024)',
+    'ICOG endoscopy course (academic wing of FOGSI), All India 2nd rank (2025)',
+    'Advanced Life Support in Obstetrics (ALSO), American Academy of Family Physicians (2023)',
     'Certified in obstetric and gynaecological ultrasound basics',
   ],
   experienceTimeline: [
@@ -216,8 +216,8 @@ export const DOCTOR_PROFILE = {
   ],
   researchAndPresentations: [
     'Published research on endometriosis, chronic pelvic pain, PCOS in pregnancy, abnormal uterine bleeding in perimenopausal women, and infection in preterm labour',
-    'Video presentation on safe ureterolysis techniques — APAGE 2024',
-    'Case presentation on robotic removal of a fibroid — ICOG Conference, Ahmedabad 2024',
+    'Video presentation on safe ureterolysis techniques, APAGE 2024',
+    'Case presentation on robotic removal of a fibroid, ICOG Conference, Ahmedabad 2024',
     'Paper and poster presentations at Pune and Maharashtra gynaecology society meetings (2022)',
   ],
 };
@@ -810,7 +810,7 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
     bodyParagraphs: [
       'Many women delay scheduling a gynaecological visit until discomfort becomes disruptive. Establishing a calm, preventive relationship with a specialist allows questions to be addressed before concerns escalate.',
       'Bringing a brief record of your menstrual dates, medications, and specific questions makes every consultation more productive and reassuring.',
-      'Regular check-ins also evolve with you—shifting focus from cycle health in your twenties to family planning, perimenopause, and post-menopausal wellness over time.',
+      'Regular check-ins also evolve with you, shifting focus from cycle health in your twenties to family planning, perimenopause, and post-menopausal wellness over time.',
     ],
   },
   {
@@ -838,7 +838,7 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
     summary:
       'Clear educational context on polycystic ovarian patterns, insulin sensitivity, and sustainable day-to-day management.',
     keyPoints: [
-      'Diagnosis involves clinical criteria—not ultrasound appearance alone.',
+      'Diagnosis involves clinical criteria, not ultrasound appearance alone.',
       'Symptoms vary widely from irregular periods to skin or metabolic changes.',
       'Long-term care combines sustainable nutrition, movement, and tailored medical support.',
     ],
@@ -894,7 +894,7 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
       'Keeping copies of previous reports simplifies ongoing preventive care.',
     ],
     bodyParagraphs: [
-      'Preventive healthcare is quiet by design—it works best when you feel well. Routine screenings such as cervical cytology or HPV testing follow established intervals tailored to your medical profile.',
+      'Preventive healthcare is quiet by design, and it works best when you feel well. Routine screenings such as cervical cytology or HPV testing follow established intervals tailored to your medical profile.',
       'Your doctor can help map out an unhurried, personalized screening calendar so you always know what is due and why.',
     ],
   },
