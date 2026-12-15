@@ -33,7 +33,7 @@ export default function ProductsSection() {
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-[#6E4B3A] leading-relaxed">
               {hasSuppliedCatalogue
-                ? 'Clinic-verified women’s care and recovery essentials recommended directly by Dr. Harshitha Medical.'
+                ? 'Clinic-verified women’s care and recovery essentials recommended directly by Dr. P. Harshitha.'
                 : 'This section is prepared for the clinic’s verified product catalogue. No external or unverified medical products are listed prior to clinic confirmation.'}
             </p>
           </div>

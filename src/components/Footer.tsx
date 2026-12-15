@@ -147,7 +147,7 @@ export default function Footer() {
             <a
               href="#home"
               className="inline-block rounded-2xl bg-cream px-5 py-3 transition-transform duration-300 hover:-translate-y-0.5"
-              aria-label="Dr. Harshitha Medical — Home"
+              aria-label="Dr. P. Harshitha - Home"
             >
               <img
                 src={LOGO_PATH}

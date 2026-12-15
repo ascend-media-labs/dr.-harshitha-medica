@@ -232,7 +232,7 @@ export const PRODUCT_SLOT_TEMPLATES: ProductSlotTemplate[] = [
     slotLabel: 'Catalogue Slot 01',
     name: 'Clinic Wellness Product Placeholder',
     shortDescription:
-      'Reserved for clinic-approved women’s care or hygiene formulations supplied directly by Dr. Harshitha Medical.',
+      'Reserved for clinic-approved women’s care or hygiene formulations supplied directly by Dr. P. Harshitha.',
     details:
       'No medical products are listed prior to clinic verification. Once the clinic provides product names, images, and usage instructions in src/data/clinicData.ts, this editable card displays the verified product automatically.',
   },
