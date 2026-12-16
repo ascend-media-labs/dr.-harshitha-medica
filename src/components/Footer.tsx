@@ -160,8 +160,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="max-w-sm text-[15px] leading-relaxed text-cream/70">
-              Dr. P. Harshitha · MBBS, MS (OBG), FMAS · Obstetrician &amp; Gynaecologist,
-              Laparoscopic &amp; Hysteroscopic Surgeon.
+              Dr. P. Harshitha · MBBS, MS (OBG), FMAS · Obstetrician &amp; Gynaecologist ·
+              Laparoscopic Surgeon.
             </p>
             <p className="text-xs tabular-nums text-cream/45">
               Telangana State Medical Council Reg. No. TSMC/FMR/32523
