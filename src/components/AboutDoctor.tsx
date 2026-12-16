@@ -85,17 +85,20 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
-                className="absolute -left-3 top-6 grid h-24 w-24 place-items-center rounded-full bg-cocoa text-center text-cream shadow-[0_20px_40px_-12px_rgba(46,20,8,0.6)] sm:-left-6 sm:h-28 sm:w-28"
+                className="absolute -left-3 top-6 grid h-28 w-28 place-items-center rounded-full bg-cocoa text-center text-cream shadow-[0_20px_40px_-12px_rgba(46,20,8,0.6)] sm:-left-6 sm:h-32 sm:w-32"
               >
                 <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow">
                   <defs>
                     <path id="badge-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
                   </defs>
-                  <text className="fill-gold text-[8.5px] uppercase tracking-[0.3em]">
-                    <textPath href="#badge-circle">MBBS · MS (OBG) · FMAS ·</textPath>
+                  {/* textLength stretches the text to exactly one lap of the circle (2π × 38 ≈ 238.8), so the ring is full with no gap. */}
+                  <text className="fill-gold text-[6.6px] font-medium uppercase">
+                    <textPath href="#badge-circle" textLength={238.5} lengthAdjust="spacing">
+                      {'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS · '}
+                    </textPath>
                   </text>
                 </svg>
-                <Award className="h-7 w-7 text-gold" />
+                <Award className="h-8 w-8 text-gold" />
               </motion.div>
             </div>
           </Reveal>

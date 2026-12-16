@@ -14,6 +14,7 @@ import {
   fadeUpChild,
   staggerParent,
 } from './ui';
+import { photoFit } from './ServicesSection';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
@@ -96,7 +97,7 @@ export default function ServiceDetailPage({
                   src={service.image}
                   alt={service.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className={`h-full w-full ${photoFit(service.image)}`}
                 />
               </motion.div>
               <motion.div
@@ -252,7 +253,7 @@ export default function ServiceDetailPage({
                     alt={item.imageAlt}
                     referrerPolicy="no-referrer"
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-[1.07]"
+                    className={`h-full w-full ${photoFit(item.image)} transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-[1.07]`}
                   />
                   <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-cocoa opacity-0 transition-all duration-500 group-hover:rotate-45 group-hover:opacity-100">
                     <ArrowUpRight className="h-4 w-4" />

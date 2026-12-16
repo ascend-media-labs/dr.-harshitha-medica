@@ -274,7 +274,7 @@ export default function HeroCarousel() {
               </motion.div>
 
               {/* Arch */}
-              <div className="arch absolute inset-0 overflow-hidden bg-gradient-to-b from-blush via-[#E7CFB4] to-tan shadow-[0_50px_100px_-30px_rgba(84,39,19,0.45)]">
+              <div className="arch absolute inset-0 overflow-hidden bg-gradient-to-b from-blush via-[#F0E5D9] to-[#E7DED3] shadow-[0_50px_100px_-30px_rgba(84,39,19,0.45)]">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.55),transparent_60%)]" />
                 <svg
                   aria-hidden="true"

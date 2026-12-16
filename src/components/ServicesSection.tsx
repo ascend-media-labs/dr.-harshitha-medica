@@ -26,22 +26,27 @@ interface ServicesSectionProps {
   compact?: boolean;
 }
 
+/** Photos fill their frame; cut-out portraits (PNG) are shown whole, standing on the bottom edge. */
+export function photoFit(src: string) {
+  return src.endsWith('.png') ? 'object-contain object-bottom pt-4' : 'object-cover object-[center_25%]';
+}
+
 export const CATEGORY_IMAGES: Record<ServiceCategoryId, { src: string; alt: string }> = {
   'periods-pain-hormones': {
-    src: '/src/assets/images/service_menstrual_health.jpg',
-    alt: 'Doctor discussing menstrual and hormonal care calmly with a patient',
+    src: '/assets/gallery/fibroid-summit-2026.jpg',
+    alt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
   },
   'pregnancy-care': {
-    src: '/src/assets/images/service_pregnancy_care.jpg',
-    alt: 'Expectant mother smiling during a reassuring antenatal consultation',
+    src: '/assets/gallery/newborn-delivery.jpg',
+    alt: 'Dr. P. Harshitha smiling while holding a newborn baby',
   },
   'minimally-invasive-surgery': {
-    src: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    alt: 'Modern minimally invasive laparoscopic surgical suite',
+    src: '/assets/gallery/laparoscopy-3d-monitor.jpg',
+    alt: 'Dr. P. Harshitha performing laparoscopic surgery while watching the 3D monitor',
   },
   'wellness-prevention': {
-    src: '/src/assets/images/service_preventive_healthcare.jpg',
-    alt: 'Physician reviewing preventive wellness and screening plans with a patient',
+    src: '/assets/doctor_harshitha_cutout.png',
+    alt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
   },
 };
 
@@ -95,7 +100,7 @@ export default function ServicesSection({
                     alt={catImage.alt}
                     referrerPolicy="no-referrer"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover/card:scale-[1.06]"
+                    className={`absolute inset-0 h-full w-full bg-sand ${photoFit(catImage.src)} transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover/card:scale-[1.06]`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-cocoa-deep/85 via-cocoa-deep/25 to-transparent" />
                   <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-6">
@@ -251,7 +256,7 @@ function CompactServices({
                     alt={img.alt}
                     referrerPolicy="no-referrer"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-[1.08]"
+                    className={`absolute inset-0 h-full w-full bg-sand ${photoFit(img.src)} transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-[1.08]`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-cocoa-deep/80 via-cocoa-deep/10 to-transparent" />
                   <span className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-cream/90 backdrop-blur-sm">

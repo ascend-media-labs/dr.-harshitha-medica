@@ -101,21 +101,21 @@ export const MONOGRAM_PATH = '/assets/Dr._Harshitha_Monogram.png';
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'clinic-lounge',
-    image: '/src/assets/images/hero_clinic_interior_1796454543091.jpg',
+    image: '/assets/doctor_harshitha_cutout.png',
     alt: 'Calm private women’s healthcare clinic reception and waiting lounge with natural light and warm wood finishes',
     caption: 'Private Women’s Healthcare Clinic',
     subcaption: 'A serene, welcoming space built for comfort and privacy.',
   },
   {
     id: 'personalized-consultation',
-    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
+    image: '/assets/doctor_harshitha_cutout.png',
     alt: 'Physician reviewing women’s health records in a sunlit private consultation room',
     caption: 'Unhurried One-on-One Consultations',
     subcaption: 'Thoughtful medical guidance tailored to every stage of womanhood.',
   },
   {
     id: 'laparoscopic-care',
-    image: '/src/assets/images/hero_laparoscopic_suite_1796454543602.jpg',
+    image: '/assets/gallery/laparoscopy-3d-monitor.jpg',
     alt: 'Clean modern minimally invasive laparoscopic surgical suite with medical imaging monitors',
     caption: 'Minimally Invasive Laparoscopic Expertise',
     subcaption: 'Evidence-informed surgical care explained clearly at every step.',
@@ -225,7 +225,7 @@ export const DOCTOR_PROFILE = {
     'Laparoscopic, hysteroscopic and robotic gynaecological surgery, Apollo Hospitals, Jubilee Hills (2024)',
     'ICOG endoscopy course (academic wing of FOGSI), All India 2nd rank (2025)',
     'Advanced Life Support in Obstetrics (ALSO), American Academy of Family Physicians (2023)',
-    'Certified in obstetric and gynaecological ultrasound basics',
+    'Certified in obstetric and gynaecological ultrasound',
   ],
   memberships: [
     'Member, Federation of Obstetric and Gynaecological Societies of India (FOGSI)',
@@ -313,9 +313,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'PCOS / PCOD Care',
     shortDescription:
       'Managing irregular periods, acne and weight changes with a plan that fits your life.',
-    image: '/src/assets/images/service_pcos_pcod.jpg',
-    imageAlt:
-      'Female doctor discussing holistic PCOS and metabolic wellness care with a smiling patient',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'sparkles',
     overview:
       'Managing irregular periods, acne and weight changes with a plan that fits your life. Consultations focus on individualized symptom management, cycle regularity, and sustainable long-term well-being.',
@@ -332,9 +331,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Fibroids, Cysts and Menstrual Disorders',
     shortDescription:
       'Finding out why periods are irregular, heavy or painful, including fibroids and ovarian cysts, and treating the cause, with medicines first wherever they can work.',
-    image: '/src/assets/images/service_uterine_health.jpg',
-    imageAlt:
-      'Gynaecologist reviewing pelvic ultrasound imaging with a patient in a quiet consultation room',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'calendar-heart',
     overview:
       'Finding out why periods are irregular, heavy or painful, including fibroids and ovarian cysts, and treating the cause, with medicines first wherever they can work.',
@@ -351,9 +349,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Endometriosis Care',
     shortDescription:
       'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and laparoscopic surgery when needed.',
-    image: '/src/assets/images/service_general_gynaecology.jpg',
-    imageAlt:
-      'Compassionate female gynaecologist consulting attentively with a patient on pelvic pain',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'heart-pulse',
     overview:
       'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and laparoscopic surgery when needed.',
@@ -370,9 +367,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Hormonal Imbalance',
     shortDescription:
       'Testing and treatment for symptoms like missed periods, unwanted hair growth or mood changes.',
-    image: '/src/assets/images/service_menstrual_health.jpg',
-    imageAlt:
-      'Doctor explaining hormonal test results and cycle notes with a patient in a sunlit room',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'stethoscope',
     overview:
       'Testing and treatment for symptoms like missed periods, unwanted hair growth or mood changes. Evaluations focus on identifying underlying endocrine or ovarian factors calmly and accurately.',
@@ -389,9 +385,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Adolescent Health',
     shortDescription:
       'Gentle, judgement-free care for teenagers’ first period concerns.',
-    image: '/src/assets/images/service_preventive_healthcare.jpg',
-    imageAlt:
-      'Compassionate female doctor having a reassuring conversation in a warm, welcoming clinic',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'flower-2',
     overview:
       'Gentle, judgement-free care for teenagers’ first period concerns. Consultations create a safe, comfortable space for young women and parents to ask questions openly.',
@@ -408,9 +403,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Menopause Care',
     shortDescription:
       'Support for hot flashes, sleep, mood, bone health and other changes before and after menopause.',
-    image: '/src/assets/images/service_menopause_management.jpg',
-    imageAlt:
-      'Middle-aged woman conversing comfortably with a compassionate female doctor in a sunlit clinic room',
+    image: '/assets/gallery/fibroid-summit-2026.jpg',
+    imageAlt: 'Dr. P. Harshitha speaking at the Fibroid Asian Leadership Summit 2026',
     iconName: 'sun',
     overview:
       'Support for hot flashes, sleep, mood, bone health and other changes before and after menopause. Navigating midlife transitions requires empathetic listening and tailored guidance.',
@@ -429,9 +423,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Preconception and Genetic Counselling',
     shortDescription:
       'Getting your body ready for pregnancy and understanding any inherited risks.',
-    image: '/src/assets/images/service_reproductive_health.jpg',
-    imageAlt:
-      'Female doctor providing preconception and genetic counselling in a private clinic room',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'flower-2',
     overview:
       'Getting your body ready for pregnancy and understanding any inherited risks. Preconception visits review nutritional readiness, medical history, and genetic screening options calmly.',
@@ -448,9 +441,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Antenatal Care',
     shortDescription:
       'Regular check-ups through all nine months to keep you and your baby healthy.',
-    image: '/src/assets/images/service_pregnancy_care.jpg',
-    imageAlt:
-      'Expectant mother smiling during a reassuring antenatal consultation with her obstetrician',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'baby',
     overview:
       'Regular check-ups through all nine months to keep you and your baby healthy. Every visit gives you time to ask questions and understand what to expect in each trimester.',
@@ -467,9 +459,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'High-Risk Obstetrics',
     shortDescription:
       'Closer care and monitoring for pregnancies that need extra attention, such as with high blood pressure, diabetes or twins.',
-    image: '/src/assets/images/service_uterine_health.jpg',
-    imageAlt:
-      'Obstetrician reviewing closer pregnancy monitoring results with an expectant mother',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'heart-pulse',
     overview:
       'Closer care and monitoring for pregnancies that need extra attention, such as with high blood pressure, diabetes or twins. Individualized follow-up keeps both mother and baby safe.',
@@ -486,9 +477,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Pregnancy Ultrasound and Fetal Monitoring',
     shortDescription:
       'Scans and checks to follow your baby’s growth and wellbeing.',
-    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
-    imageAlt:
-      'Doctor reviewing fetal ultrasound growth charts on a clinical monitor with a patient',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'microscope',
     overview:
       'Scans and checks to follow your baby’s growth and wellbeing. Ultrasound findings are explained simply so you feel informed and reassured at every milestone.',
@@ -505,9 +495,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Vaginal Delivery',
     shortDescription:
       'Support for a safe vaginal birth whenever it’s right for you and your baby.',
-    image: '/src/assets/images/service_pregnancy_care.jpg',
-    imageAlt:
-      'Supportive antenatal consultation focused on safe childbirth planning',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'baby',
     overview:
       'Support for a safe vaginal birth whenever it’s right for you and your baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
@@ -524,9 +513,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'TOLAC / VBAC',
     shortDescription:
       'A planned trial of labour for a vaginal delivery after a previous C-section, when it’s safe for you.',
-    image: '/src/assets/images/service_general_gynaecology.jpg',
-    imageAlt:
-      'Doctor discussing safe VBAC and birth options openly with an expectant mother',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'shield-check',
     overview:
       'A planned trial of labour for a vaginal delivery after a previous C-section, when it’s safe for you. Eligibility, prior surgical records, and safety protocols are reviewed carefully.',
@@ -543,9 +531,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Vaccinations in Pregnancy',
     shortDescription:
       'Recommended vaccines such as Tdap and flu to protect you and your baby.',
-    image: '/src/assets/images/service_preventive_healthcare.jpg',
-    imageAlt:
-      'Physician reviewing maternal vaccination schedule on a tablet with an expectant mother',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'shield-check',
     overview:
       'Recommended vaccines such as Tdap and flu to protect you and your baby. Timely antenatal immunizations pass protective antibodies to your newborn in the first months of life.',
@@ -562,9 +549,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Postnatal and Breastfeeding Support',
     shortDescription:
       'Care for your recovery and help with breastfeeding after birth.',
-    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
-    imageAlt:
-      'Warm postnatal recovery and breastfeeding support consultation in a calm clinic',
+    image: '/assets/gallery/newborn-delivery.jpg',
+    imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'heart-pulse',
     overview:
       'Care for your recovery and help with breastfeeding after birth. Postnatal visits support physical healing, emotional wellbeing, and confident newborn feeding.',
@@ -583,9 +569,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Laparoscopic Hysterectomy',
     shortDescription:
       'Removal of the uterus through small laparoscopic cuts, when other treatments haven’t helped.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    imageAlt:
-      'Modern minimally invasive laparoscopic surgical suite for laparoscopic hysterectomy',
+    image: '/assets/gallery/laparoscopy-3d-monitor.jpg',
+    imageAlt: 'Dr. P. Harshitha performing laparoscopic surgery while watching the 3D monitor',
     iconName: 'microscope',
     overview:
       'Removal of the uterus through small laparoscopic cuts, when other treatments haven’t helped. Laparoscopic access allows less postoperative pain and a faster return to daily life.',
@@ -602,9 +587,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Laparoscopic Myomectomy',
     shortDescription:
       'Removal of fibroids while keeping the uterus, important for women who still want to have children.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    imageAlt:
-      'Precision laparoscopic suite for uterus-preserving fibroid surgery',
+    image: '/assets/gallery/laparoscopy-team.jpg',
+    imageAlt: 'Dr. P. Harshitha leading a laparoscopic surgery with her team',
     iconName: 'microscope',
     overview:
       'Removal of fibroids while keeping the uterus, important for women who still want to have children. Precise laparoscopic techniques preserve uterine integrity while relieving fibroid symptoms.',
@@ -621,9 +605,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Diagnostic and Operative Hysteroscopy',
     shortDescription:
       'A thin camera passed gently through the vagina to look inside the uterus and treat problems like polyps, with no cuts.',
-    image: '/src/assets/images/service_uterine_health.jpg',
-    imageAlt:
-      'Gynaecologist explaining hysteroscopic uterine evaluation and polyp removal',
+    image: '/assets/gallery/hysteroscopy-3d.jpg',
+    imageAlt: 'Surgical team in 3D glasses during a minimally invasive procedure',
     iconName: 'microscope',
     overview:
       'A thin camera passed gently through the vagina to look inside the uterus and treat problems like polyps, with no cuts. This incision-free approach offers rapid recovery.',
@@ -640,9 +623,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Ovarian Cystectomy',
     shortDescription:
       'Removal of an ovarian cyst while protecting healthy ovarian tissue.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    imageAlt:
-      'Minimally invasive laparoscopic suite for ovarian cystectomy',
+    image: '/assets/gallery/laparoscopy-3d-monitor.jpg',
+    imageAlt: 'Dr. P. Harshitha performing laparoscopic surgery while watching the 3D monitor',
     iconName: 'shield-check',
     overview:
       'Removal of an ovarian cyst while protecting healthy ovarian tissue. Laparoscopic surgery carefully removes problematic cysts while preserving ovarian reserve.',
@@ -659,9 +641,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Endometriosis Surgery',
     shortDescription:
       'Finding and removing endometriosis to relieve pain.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
-    imageAlt:
-      'High-definition laparoscopic suite for precise endometriosis surgery',
+    image: '/assets/gallery/laparoscopy-team.jpg',
+    imageAlt: 'Dr. P. Harshitha leading a laparoscopic surgery with her team',
     iconName: 'heart-pulse',
     overview:
       'Finding and removing endometriosis to relieve pain. When medical therapy is not enough, targeted laparoscopic excision addresses deep lesions and restores comfort.',
@@ -678,9 +659,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Ectopic Pregnancy Management',
     shortDescription:
       'Urgent, careful treatment when a pregnancy grows outside the uterus.',
-    image: '/src/assets/images/service_general_gynaecology.jpg',
-    imageAlt:
-      'Compassionate, urgent medical consultation for ectopic pregnancy care',
+    image: '/assets/gallery/laparoscopy-3d-monitor.jpg',
+    imageAlt: 'Dr. P. Harshitha performing laparoscopic surgery while watching the 3D monitor',
     iconName: 'shield-check',
     overview:
       'Urgent, careful treatment when a pregnancy grows outside the uterus. Both medical and laparoscopic surgical options are managed promptly with sensitivity and close monitoring.',
@@ -699,9 +679,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Annual Gynaecological Checkup',
     shortDescription:
       'A yearly review of your reproductive health, tailored to your age.',
-    image: '/src/assets/images/service_preventive_healthcare.jpg',
-    imageAlt:
-      'Physician reviewing annual gynaecological wellness checkup plan with a patient',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'stethoscope',
     overview:
       'A yearly review of your reproductive health, tailored to your age. Regular checkups help catch subtle changes early and keep your baseline wellness on track.',
@@ -718,9 +697,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Cervical Cancer Screening',
     shortDescription:
       'Pap smear and HPV tests to detect early changes in the cervix.',
-    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
-    imageAlt:
-      'Calm women’s wellness room for cervical cancer screening guidance',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'shield-check',
     overview:
       'Pap smear and HPV tests to detect early changes in the cervix. Routine screening is quick, gentle, and one of the most effective ways to prevent cervical cancer.',
@@ -737,9 +715,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'HPV Vaccination',
     shortDescription:
       'Protection against the virus that causes most cervical cancers, ideally given at a young age.',
-    image: '/src/assets/images/service_preventive_healthcare.jpg',
-    imageAlt:
-      'Doctor discussing preventive HPV vaccination protection with a patient',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'sparkles',
     overview:
       'Protection against the virus that causes most cervical cancers, ideally given at a young age. Vaccination guidance is tailored to adolescents and eligible adult women.',
@@ -756,9 +733,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Premarital Counselling',
     shortDescription:
       'A private, honest conversation about health, contraception and planning before marriage.',
-    image: '/src/assets/images/service_reproductive_health.jpg',
-    imageAlt:
-      'Private, respectful premarital health counselling session with a female doctor',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'flower-2',
     overview:
       'A private, honest conversation about health, contraception and planning before marriage. Sessions offer clear, judgement-free medical guidance for individuals or couples.',
@@ -775,9 +751,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Sexual and Reproductive Health',
     shortDescription:
       'Confidential advice on contraception, infections and other concerns.',
-    image: '/src/assets/images/service_general_gynaecology.jpg',
-    imageAlt:
-      'Confidential sexual and reproductive health consultation in a calm clinic',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'heart-pulse',
     overview:
       'Confidential advice on contraception, infections and other concerns. Every visit prioritizes privacy, respect, and practical medical solutions.',
@@ -794,9 +769,8 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     title: 'Diet and Lifestyle Guidance',
     shortDescription:
       'Practical advice on food, exercise and habits that support hormonal and reproductive health.',
-    image: '/src/assets/images/service_pcos_pcod.jpg',
-    imageAlt:
-      'Holistic diet and lifestyle consultation for women’s hormonal health',
+    image: '/assets/doctor_harshitha_cutout.png',
+    imageAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist, in her clinic scrubs',
     iconName: 'sun',
     overview:
       'Practical advice on food, exercise and habits that support hormonal and reproductive health. Guidance is realistic, culturally adaptable, and built around your daily routine.',
@@ -816,7 +790,7 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
     title: 'Women’s Health Awareness: Knowing What Baseline Care Looks Like',
     summary:
       'Why establishing routine gynaecological check-ins helps women notice subtle health shifts early and feel confident asking questions.',
-    image: '/src/assets/images/education_editorial_care_1796454545905.jpg',
+    image: '/assets/gallery/newborn-delivery.jpg',
     imageAlt:
       'Open clothbound health journal, herbal tea cup, and eucalyptus stem on a sunlit stone and wood desk',
     keyPoints: [
@@ -978,7 +952,7 @@ export const CLINIC_SPECIALITIES: SpecialityItem[] = [
     title: 'Gynaecology Care',
     description:
       'Comprehensive preventive screenings, menstrual and hormonal evaluations, and personalized women’s healthcare across every life stage.',
-    image: '/src/assets/images/service_womens_wellness_1796454544176.jpg',
+    image: '/assets/doctor_harshitha_cutout.png',
     imageAlt:
       'Calm women’s gynaecology consultation room with physician reviewing digital health charts',
     iconName: 'stethoscope',
@@ -993,7 +967,7 @@ export const CLINIC_SPECIALITIES: SpecialityItem[] = [
     title: 'Pregnancy Care',
     description:
       'Attentive antenatal monitoring, trimester-by-trimester guidance, and reassuring maternal care tailored to a safe pregnancy journey.',
-    image: '/src/assets/images/service_pregnancy_care.jpg',
+    image: '/assets/gallery/newborn-delivery.jpg',
     imageAlt:
       'Expectant mother smiling during a reassuring antenatal consultation with her obstetrician',
     iconName: 'baby',
@@ -1008,7 +982,7 @@ export const CLINIC_SPECIALITIES: SpecialityItem[] = [
     title: 'Laparoscopic Surgery',
     description:
       'Minimally invasive diagnostic and therapeutic surgical procedures designed for precision, smaller incisions, and smoother recovery.',
-    image: '/src/assets/images/service_laparoscopic_surgery.jpg',
+    image: '/assets/gallery/laparoscopy-3d-monitor.jpg',
     imageAlt:
       'Modern minimally invasive laparoscopic surgical suite with high-definition monitors',
     iconName: 'microscope',
