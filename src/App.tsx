@@ -5,6 +5,7 @@ import CareForEveryStageSection from './components/CareForEveryStageSection';
 import CategoryDetailPage from './components/CategoryDetailPage';
 import ContactSection from './components/ContactSection';
 import FAQSection from './components/FAQSection';
+import GallerySection from './components/GallerySection';
 import Footer from './components/Footer';
 import HeroCarousel from './components/HeroCarousel';
 import Navbar from './components/Navbar';
@@ -161,7 +162,12 @@ export default function App() {
               />
             ) : activeView.kind === 'section' ? (
               <>
-                {activeView.section === 'about' && <AboutDoctor isStandalone />}
+                {activeView.section === 'about' && (
+                  <>
+                    <AboutDoctor isStandalone />
+                    <GallerySection />
+                  </>
+                )}
                 {activeView.section === 'services' && (
                   <ServicesSection
                     onSelectServiceDetail={handleOpenServiceDetail}
@@ -179,6 +185,7 @@ export default function App() {
                 <HeroCarousel />
                 <CareForEveryStageSection />
                 <AboutDoctor />
+                <GallerySection />
                 <ServicesSection
                   compact
                   onSelectServiceDetail={handleOpenServiceDetail}

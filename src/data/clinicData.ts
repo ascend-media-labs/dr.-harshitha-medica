@@ -122,6 +122,53 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  /** CSS object-position for the cropped grid thumbnail. */
+  position?: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    src: '/assets/gallery/laparoscopy-3d-monitor.jpg',
+    alt: 'Dr. Harshitha performing a laparoscopic procedure while watching the 3D surgical monitor',
+    caption: 'Laparoscopic surgery with 3D imaging',
+    position: '70% center',
+  },
+  {
+    src: '/assets/gallery/fibroid-summit-2026.jpg',
+    alt: 'Dr. Harshitha speaking at the Fibroid Asian Leadership Summit 2026 in Hyderabad',
+    caption: 'Speaker, Fibroid Asian Leadership Summit 2026',
+    position: 'center 40%',
+  },
+  {
+    src: '/assets/gallery/newborn-delivery.jpg',
+    alt: 'Dr. Harshitha smiling while holding a newborn baby',
+    caption: 'Welcoming a newborn',
+    position: 'center 30%',
+  },
+  {
+    src: '/assets/gallery/laparoscopy-team.jpg',
+    alt: 'Dr. Harshitha leading a laparoscopic surgery with her team in the operating theatre',
+    caption: 'Leading the laparoscopy team',
+    position: 'center 55%',
+  },
+  {
+    src: '/assets/gallery/hysteroscopy-3d.jpg',
+    alt: 'Surgical team wearing 3D glasses during a minimally invasive procedure',
+    caption: 'Minimally invasive procedure in 3D',
+    position: '75% center',
+  },
+  {
+    src: '/assets/gallery/open-surgery.jpg',
+    alt: 'Dr. Harshitha operating alongside a surgical assistant',
+    caption: 'In the operating theatre',
+    position: 'center 30%',
+  },
+];
+
 export const DOCTOR_PROFILE = {
   name: 'Dr. P. Harshitha',
   specialty: 'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS',
