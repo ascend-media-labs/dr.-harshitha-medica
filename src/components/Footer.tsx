@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowUp, Clock, Heart, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CLINIC_CONTACT, LOGO_PATH, SERVICE_CATEGORIES } from '../data/clinicData';
+import { CLINIC_CONTACT, MONOGRAM_PATH, SERVICE_CATEGORIES } from '../data/clinicData';
 import { Container, EASE, SoftBlob, buttonClass } from './ui';
 
 export default function Footer() {
@@ -146,14 +146,18 @@ export default function Footer() {
           <div className="space-y-6 lg:col-span-4">
             <a
               href="#home"
-              className="inline-block rounded-2xl bg-cream px-5 py-3 transition-transform duration-300 hover:-translate-y-0.5"
-              aria-label="Dr. P. Harshitha - Home"
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-cream py-3 pl-4 pr-5 transition-transform duration-300 hover:-translate-y-0.5"
+              aria-label="Dr. P. Harshitha — Home"
             >
-              <img
-                src={LOGO_PATH}
-                alt="Dr. Harshitha — Gynaecologist & Laparoscopic Surgeon"
-                className="block h-12 w-auto object-contain sm:h-14"
-              />
+              <img src={MONOGRAM_PATH} alt="" className="h-10 w-auto shrink-0 object-contain sm:h-11" />
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-[22px] font-medium text-cocoa sm:text-2xl">
+                  Dr. P. Harshitha
+                </span>
+                <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.14em] text-clay sm:text-[10px] sm:tracking-[0.16em]">
+                  Obstetrician &amp; Gynaecologist · Laparoscopic Surgeon
+                </span>
+              </span>
             </a>
             <p className="max-w-sm text-[15px] leading-relaxed text-cream/70">
               Dr. P. Harshitha · MBBS, MS (OBG), FMAS · Obstetrician &amp; Gynaecologist,
