@@ -27,8 +27,19 @@ interface ServicesSectionProps {
 }
 
 /** Photos fill their frame; cut-out portraits (PNG) are shown whole, standing on the bottom edge. */
+/**
+ * Where each portrait photo is anchored when cropped into a wide card, so the
+ * people stay in frame: the doctor and the baby, or the doctor at the podium.
+ */
+const PHOTO_CROP: Record<string, string> = {
+  '/assets/gallery/newborn-delivery.jpg': 'object-[center_45%]',
+  '/assets/gallery/fibroid-summit-2026.jpg': 'object-[center_50%]',
+  '/assets/gallery/laparoscopy-team.jpg': 'object-[center_40%]',
+};
+
 export function photoFit(src: string) {
-  return src.endsWith('.png') ? 'object-contain object-bottom pt-4' : 'object-cover object-[center_25%]';
+  if (src.endsWith('.png')) return 'object-contain object-bottom pt-4';
+  return `object-cover ${PHOTO_CROP[src] ?? 'object-[center_35%]'}`;
 }
 
 export const CATEGORY_IMAGES: Record<ServiceCategoryId, { src: string; alt: string }> = {

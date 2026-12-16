@@ -8,7 +8,7 @@ import {
 } from '../data/clinicData';
 import PageBreadcrumb from './PageBreadcrumb';
 import { CategoryHeaderIcon, ServiceLineIcon } from './ServiceIcons';
-import { CATEGORY_IMAGES } from './ServicesSection';
+import { CATEGORY_IMAGES, photoFit } from './ServicesSection';
 import {
   AnimatedWords,
   ButtonArrow,
@@ -60,7 +60,7 @@ export default function CategoryDetailPage({
               src={catImage.src}
               alt={catImage.alt}
               referrerPolicy="no-referrer"
-              className={`absolute inset-0 -z-10 h-full w-full ${catImage.src.endsWith('.png') ? 'object-contain object-right-bottom pt-8' : 'object-cover object-[center_25%]'}`}
+              className={`absolute inset-0 -z-10 h-full w-full ${catImage.src.endsWith('.png') ? 'object-contain object-right-bottom pt-8' : photoFit(catImage.src)}`}
             />
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cocoa-deep/95 via-cocoa-deep/70 to-cocoa-deep/20" />
 
