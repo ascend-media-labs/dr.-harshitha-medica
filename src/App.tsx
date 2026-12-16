@@ -21,6 +21,7 @@ import {
 
 export type IndividualSection =
   | 'about'
+  | 'gallery'
   | 'services'
   | 'faqs'
   | 'contact';
@@ -33,6 +34,7 @@ export type ActiveView =
 
 const INDIVIDUAL_SECTIONS: ReadonlySet<string> = new Set([
   'about',
+  'gallery',
   'services',
   'faqs',
   'contact',
@@ -115,6 +117,8 @@ export default function App() {
       ? null
       : activeView.kind === 'serviceDetail' || activeView.kind === 'categoryDetail'
       ? 'services'
+      : activeView.section === 'gallery'
+      ? 'about'
       : activeView.section;
 
   return (
@@ -161,12 +165,8 @@ export default function App() {
               />
             ) : activeView.kind === 'section' ? (
               <>
-                {activeView.section === 'about' && (
-                  <>
-                    <AboutDoctor isStandalone />
-                    <GallerySection />
-                  </>
-                )}
+                {activeView.section === 'about' && <AboutDoctor isStandalone />}
+                {activeView.section === 'gallery' && <GallerySection isStandalone />}
                 {activeView.section === 'services' && (
                   <ServicesSection
                     onSelectServiceDetail={handleOpenServiceDetail}
@@ -183,7 +183,6 @@ export default function App() {
               <>
                 <HeroCarousel />
                 <AboutDoctor />
-                <GallerySection />
                 <ServicesSection
                   compact
                   onSelectServiceDetail={handleOpenServiceDetail}

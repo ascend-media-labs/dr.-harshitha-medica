@@ -6,6 +6,7 @@ import {
   Heart,
   GraduationCap,
   HeartHandshake,
+  Images,
   Languages,
   ShieldCheck,
   Stethoscope,
@@ -188,6 +189,10 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 )}
                 <a href="#services" className={buttonClass('outline', 'sm')}>
                   View clinical services
+                </a>
+                <a href="#gallery" className={buttonClass('outline', 'sm')}>
+                  <Images className="h-4 w-4" />
+                  View gallery
                 </a>
               </div>
             </Reveal>

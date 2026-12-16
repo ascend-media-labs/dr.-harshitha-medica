@@ -66,6 +66,12 @@ function Field({
   );
 }
 
+/** True when an ISO date (YYYY-MM-DD) falls on a Sunday, when the clinic is closed. */
+function isSunday(isoDate: string) {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(year, month - 1, day).getDay() === 0;
+}
+
 interface ContactSectionProps {
   preselectedService: string;
   /** The Contact page: keep it compact so the whole form fits on one screen. */
@@ -119,6 +125,8 @@ export default function ContactSection({ preselectedService, isStandalone = fals
       case 'date': {
         if (!form.date) return 'Please choose a preferred date.';
         if (form.date < getTodayIsoDate()) return 'Preferred date cannot be in the past.';
+        if (isSunday(form.date))
+          return 'The clinic is closed on Sundays. Please choose Monday to Saturday.';
         return undefined;
       }
     }
@@ -136,7 +144,9 @@ export default function ContactSection({ preselectedService, isStandalone = fals
   const updateField = (field: keyof FormValues, value: string) => {
     const next = { ...values, [field]: value };
     setValues(next);
-    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: validateField(field, next) }));
+    // Check the date straight away, so a Sunday is flagged as soon as it is picked.
+    if (errors[field] || field === 'date')
+      setErrors((prev) => ({ ...prev, [field]: validateField(field, next) }));
   };
 
   const handleBlur = (field: keyof FormValues) => {

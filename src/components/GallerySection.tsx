@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/clinicData';
 import { Container, EASE, SectionHeader, fadeUpChild, staggerParent } from './ui';
 
-export default function GallerySection() {
+export default function GallerySection({ isStandalone = false }: { isStandalone?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const count = GALLERY_PHOTOS.length;
 
@@ -34,8 +34,20 @@ export default function GallerySection() {
   const active = openIndex === null ? null : GALLERY_PHOTOS[openIndex];
 
   return (
-    <section id="gallery" className="relative bg-cream py-6 sm:py-8 lg:py-10">
+    <section
+      id="gallery"
+      className={`relative bg-cream ${isStandalone ? 'pb-10 pt-3 sm:pb-12 sm:pt-4' : 'py-6 sm:py-8 lg:py-10'}`}
+    >
       <Container>
+        {isStandalone && (
+          <a
+            href="#about"
+            className="group mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-2 text-sm font-medium text-cocoa transition-all duration-300 hover:border-clay/40 hover:bg-white"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+            About Dr. Harshitha
+          </a>
+        )}
         <SectionHeader
           split
           eyebrow="Gallery"
