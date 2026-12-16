@@ -208,10 +208,12 @@ export const DOCTOR_PROFILE = {
     'ICOG endoscopy course (academic wing of FOGSI), All India 2nd rank (2025)',
     'Advanced Life Support in Obstetrics (ALSO), American Academy of Family Physicians (2023)',
     'Certified in obstetric and gynaecological ultrasound',
+    'Credentialed IMS Menopause Practitioner, Indian Menopause Society',
   ],
   memberships: [
     'Member, Federation of Obstetric and Gynaecological Societies of India (FOGSI)',
     'Lifetime Member, Indian Association of Gynaecological Endoscopists (IAGE)',
+    'Member, Indian Menopause Society (IMS)',
   ],
   researchAndPresentations: [
     'Published research on endometriosis, chronic pelvic pain, PCOS in pregnancy, abnormal uterine bleeding in perimenopausal women, and infection in preterm labour',
@@ -476,12 +478,12 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     categoryLabel: 'Pregnancy Care',
     title: 'Vaginal Delivery',
     shortDescription:
-      'Support for a safe vaginal birth whenever it’s right for you and your baby.',
+      'Support for a safe vaginal birth whenever it’s right for you and your baby. We support both vaginal delivery and C-sections, depending on what is medically best for the mother and baby.',
     image: '/assets/gallery/newborn-delivery.jpg',
     imageAlt: 'Dr. P. Harshitha smiling while holding a newborn baby',
     iconName: 'baby',
     overview:
-      'Support for a safe vaginal birth whenever it’s right for you and your baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
+      'Support for a safe vaginal birth whenever it’s right for you and your baby. We support both vaginal delivery and C-sections, depending on what is medically best for the mother and baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
     whatToExpect: [
       'Birth-plan discussion and labour readiness guidance',
       'Supportive monitoring during labour for maternal and fetal safety',
