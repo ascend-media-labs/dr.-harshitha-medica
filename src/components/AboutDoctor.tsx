@@ -119,7 +119,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="mt-5 space-y-3 text-left text-[15px] leading-relaxed text-taupe">
+              <div className="mt-5 space-y-2 text-left text-[15px] leading-normal text-taupe">
                 <p>
                   {DOCTOR_PROFILE.introduction}
                   {DOCTOR_PROFILE.gynaecologyExpertise ? ` ${DOCTOR_PROFILE.gynaecologyExpertise}` : ''}
@@ -168,7 +168,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
             </motion.dl>
 
             <Reveal delay={0.1}>
-              <p className="mt-5 flex items-start gap-3 rounded-2xl bg-sand/70 px-4 py-3 text-[15px] leading-relaxed text-cocoa">
+              <p className="mt-5 flex items-start gap-3 rounded-2xl bg-sand/70 px-4 py-3 text-[15px] leading-normal text-cocoa">
                 <span>
                   Nervous about your first visit? That&rsquo;s okay. Everything stays private, and
                   you&rsquo;re welcome to bring your partner, mother or a friend along.
@@ -325,10 +325,10 @@ function FullCredentials() {
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3.5 text-[15px] leading-relaxed text-taupe">
+    <ul className="space-y-2.5 text-[15px] leading-normal text-taupe">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
-          <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" />
+          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" />
           <span>{item}</span>
         </li>
       ))}
