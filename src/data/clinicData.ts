@@ -502,15 +502,15 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     id: 'normal-delivery',
     categoryId: 'pregnancy-care',
     categoryLabel: 'Pregnancy Care',
-    title: 'Normal Delivery',
+    title: 'Vaginal Delivery',
     shortDescription:
-      'Support for a safe, natural birth whenever it’s right for you and your baby.',
+      'Support for a safe vaginal birth whenever it’s right for you and your baby.',
     image: '/src/assets/images/service_pregnancy_care.jpg',
     imageAlt:
-      'Supportive antenatal consultation focused on safe, natural childbirth planning',
+      'Supportive antenatal consultation focused on safe childbirth planning',
     iconName: 'baby',
     overview:
-      'Support for a safe, natural birth whenever it’s right for you and your baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
+      'Support for a safe vaginal birth whenever it’s right for you and your baby. Birth preferences and pain-relief options are discussed transparently ahead of labour.',
     whatToExpect: [
       'Birth-plan discussion and labour readiness guidance',
       'Supportive monitoring during labour for maternal and fetal safety',
@@ -523,13 +523,13 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     categoryLabel: 'Pregnancy Care',
     title: 'TOLAC / VBAC',
     shortDescription:
-      'A planned trial of labour for a normal delivery after a previous C-section, when it’s safe for you.',
+      'A planned trial of labour for a vaginal delivery after a previous C-section, when it’s safe for you.',
     image: '/src/assets/images/service_general_gynaecology.jpg',
     imageAlt:
       'Doctor discussing safe VBAC and birth options openly with an expectant mother',
     iconName: 'shield-check',
     overview:
-      'A planned trial of labour for a normal delivery after a previous C-section, when it’s safe for you. Eligibility, prior surgical records, and safety protocols are reviewed carefully.',
+      'A planned trial of labour for a vaginal delivery after a previous C-section, when it’s safe for you. Eligibility, prior surgical records, and safety protocols are reviewed carefully.',
     whatToExpect: [
       'Thorough review of previous C-section records and uterine scar',
       'Balanced discussion of benefits, safety checks, and monitoring',

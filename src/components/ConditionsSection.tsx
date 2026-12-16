@@ -25,7 +25,7 @@ const CONDITION_GROUPS: ConditionGroup[] = [
     conditions: [
       { label: 'Pregnancy care', href: '#service/antenatal-care' },
       { label: 'High-risk pregnancy', href: '#service/high-risk-obstetrics' },
-      { label: 'Normal delivery and VBAC', href: '#service/tolac-vbac' },
+      { label: 'Vaginal delivery and VBAC', href: '#service/tolac-vbac' },
       { label: 'Ectopic pregnancy', href: '#service/ectopic-pregnancy-management' },
     ],
   },

@@ -46,7 +46,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         id: 'vbac-normal-delivery',
-        question: 'Can I have a normal delivery after a C-section?',
+        question: 'Can I have a vaginal delivery after a C-section?',
         answer:
           'Many women can, through a planned trial of labour (TOLAC / VBAC). Whether it is safe for you depends on your previous delivery, and will be discussed in detail.',
       },
