@@ -183,24 +183,6 @@ export const DOCTOR_PROFILE = {
     'She cares for women through all nine months of pregnancy and every gynaecological concern, from periods and PCOS to endometriosis and fibroids. Her approach is calm and evidence-based: medical management first wherever it works, and minimally invasive surgery only when it is truly needed.',
   carePhilosophy:
     'Every consultation is built around unhurried listening, honest explanations in plain language, and respectful care across every stage of womanhood.',
-  editableCredentials: [
-    {
-      label: 'Academic Recognition',
-      value: 'All India 2nd rank, ICOG endoscopy course (academic wing of FOGSI)',
-    },
-    {
-      label: 'Fellowship',
-      value: 'Fellowship in Gynaecological Endoscopy',
-    },
-    {
-      label: 'Membership',
-      value: 'Member, FOGSI',
-    },
-    {
-      label: 'Languages Spoken',
-      value: 'Consultations in English, Telugu, Hindi and Marathi.',
-    },
-  ],
   qualifications: [
     {
       title: 'MBBS',

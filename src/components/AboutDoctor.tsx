@@ -144,32 +144,6 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               </blockquote>
             </Reveal>
 
-            <motion.dl
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-              className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-            >
-              {DOCTOR_PROFILE.editableCredentials.map((item) => {
-                return (
-                  <div
-                    key={item.label}
-                    className="flex items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition-colors duration-300 hover:border-clay/40"
-                  >
-                    <div>
-                      <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-taupe">
-                        {item.label}
-                      </dt>
-                      <dd className="mt-0.5 text-[13px] font-medium leading-snug text-cocoa">
-                        {item.value}
-                      </dd>
-                    </div>
-                  </div>
-                );
-              })}
-            </motion.dl>
-
             <Reveal delay={0.1}>
               <p className="mt-5 flex items-start gap-3 rounded-2xl bg-sand/70 px-4 py-3 text-[15px] leading-normal text-cocoa">
                 <span>
