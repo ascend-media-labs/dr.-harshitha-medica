@@ -173,9 +173,9 @@ export const DOCTOR_PROFILE = {
   name: 'Dr. P. Harshitha',
   specialty: 'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS',
   portraitImage: '/assets/doctor_harshitha_cutout.png',
-  portraitAlt: 'Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon in Hyderabad',
+  portraitAlt: 'Dr. P. Harshitha — Obstetrician & Gynaecologist, Laparoscopic Surgeon in Hyderabad',
   portraitPlaceholderNote:
-    'Dr. P. Harshitha · Senior Registrar, KIMS Cuddles, Kondapur, Hyderabad.',
+    'Dr. P. Harshitha · Consults at KIMS, Kondapur.',
   introduction:
     'Dr. P. Harshitha is an obstetrician, gynaecologist and laparoscopic surgeon who consults at KIMS, Kondapur.',
   gynaecologyExpertise: '',
@@ -207,7 +207,6 @@ export const DOCTOR_PROFILE = {
       institution:
         'Dr. D. Y. Patil Medical College, Hospital & Research Centre, Pune',
       period: '2014–2019',
-      highlight: 'Top 3 rank in university finals',
     },
     {
       title: 'MS, Obstetrics & Gynaecology',
@@ -218,44 +217,15 @@ export const DOCTOR_PROFILE = {
     },
     {
       title: 'FMAS (Fellowship in Minimal Access Surgery)',
-      institution: 'Association of Minimal Access Surgeons of India (AMASI)',
-      period: '2024',
       highlight: 'Advanced minimally invasive surgical credential',
     },
   ],
   specialistTraining: [
     'Fellowship in Gynaecological Endoscopy, Lifeline Hospital, Adoor, Kerala',
-    'Registrar, Apollo Hospitals, Jubilee Hills: laparoscopic, hysteroscopic and robotic gynaecological surgery (2024)',
+    'Laparoscopic, hysteroscopic and robotic gynaecological surgery, Apollo Hospitals, Jubilee Hills (2024)',
     'ICOG endoscopy course (academic wing of FOGSI), All India 2nd rank (2025)',
     'Advanced Life Support in Obstetrics (ALSO), American Academy of Family Physicians (2023)',
     'Certified in obstetric and gynaecological ultrasound basics',
-  ],
-  experienceTimeline: [
-    {
-      role: 'Senior Registrar',
-      hospital: 'KIMS Cuddles, Kondapur, Hyderabad',
-      period: 'May 2025 – Present',
-    },
-    {
-      role: 'Fellow in Gynaecological Endoscopy',
-      hospital: 'Lifeline Hospital, Adoor, Kerala',
-      period: '2025',
-    },
-    {
-      role: 'Registrar (Laparoscopic, Hysteroscopic & Robotic Surgery)',
-      hospital: 'Apollo Hospitals, Jubilee Hills, Hyderabad',
-      period: '2024',
-    },
-    {
-      role: 'Registrar',
-      hospital: 'V. N. Desai Hospital, Mumbai',
-      period: '2022–2023',
-    },
-    {
-      role: 'Medical Intern',
-      hospital: 'Bombay Hospital, Mumbai',
-      period: '2018–2019',
-    },
   ],
   memberships: [
     'Member, Federation of Obstetric and Gynaecological Societies of India (FOGSI)',
@@ -323,7 +293,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: '03',
     title: 'Minimally Invasive Gynaecological Surgery',
     intro:
-      'Keyhole surgery means smaller cuts, less pain and, for most women, a quicker return to normal life than open surgery. Dr. Harshitha will always discuss whether surgery is truly needed before recommending it.',
+      'Laparoscopic surgery means smaller cuts, less pain and, for most women, a quicker return to normal life than open surgery. Dr. Harshitha will always discuss whether surgery is truly needed before recommending it.',
   },
   {
     id: 'wellness-prevention',
@@ -380,17 +350,17 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     categoryLabel: 'Periods, Pain and Hormones',
     title: 'Endometriosis Care',
     shortDescription:
-      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and keyhole surgery when needed.',
+      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and laparoscopic surgery when needed.',
     image: '/src/assets/images/service_general_gynaecology.jpg',
     imageAlt:
       'Compassionate female gynaecologist consulting attentively with a patient on pelvic pain',
     iconName: 'heart-pulse',
     overview:
-      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and keyhole surgery when needed.',
+      'Endometriosis is far more common than most women realise and often goes undiagnosed for years. Clear diagnosis and treatment to ease pain, with medicines first and laparoscopic surgery when needed.',
     whatToExpect: [
       'Unhurried listening to pelvic pain patterns and symptom history',
       'Clear diagnostic evaluation and imaging review',
-      'Balanced care starting with medical relief and keyhole surgery only when needed',
+      'Balanced care starting with medical relief and laparoscopic surgery only when needed',
     ],
   },
   {
@@ -612,16 +582,16 @@ export const CLINIC_SERVICES: ServiceItem[] = [
     categoryLabel: 'Minimally Invasive Gynaecological Surgery',
     title: 'Laparoscopic Hysterectomy',
     shortDescription:
-      'Removal of the uterus through small keyhole cuts, when other treatments haven’t helped.',
+      'Removal of the uterus through small laparoscopic cuts, when other treatments haven’t helped.',
     image: '/src/assets/images/service_laparoscopic_surgery.jpg',
     imageAlt:
-      'Modern minimally invasive laparoscopic surgical suite for keyhole hysterectomy',
+      'Modern minimally invasive laparoscopic surgical suite for laparoscopic hysterectomy',
     iconName: 'microscope',
     overview:
-      'Removal of the uterus through small keyhole cuts, when other treatments haven’t helped. Keyhole access allows less postoperative pain and a faster return to daily life.',
+      'Removal of the uterus through small laparoscopic cuts, when other treatments haven’t helped. Laparoscopic access allows less postoperative pain and a faster return to daily life.',
     whatToExpect: [
       'Review of prior medical treatments and imaging before recommending surgery',
-      'Clear explanation of keyhole surgical steps and recovery timeline',
+      'Clear explanation of laparoscopic surgical steps and recovery timeline',
       'Attentive post-operative follow-up care',
     ],
   },
@@ -637,7 +607,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
       'Precision laparoscopic suite for uterus-preserving fibroid surgery',
     iconName: 'microscope',
     overview:
-      'Removal of fibroids while keeping the uterus, important for women who still want to have children. Precision keyhole techniques preserve uterine integrity while relieving fibroid symptoms.',
+      'Removal of fibroids while keeping the uterus, important for women who still want to have children. Precise laparoscopic techniques preserve uterine integrity while relieving fibroid symptoms.',
     whatToExpect: [
       'Detailed ultrasound or MRI mapping of fibroid size and location',
       'Fertility-preserving surgical planning explained clearly',
@@ -675,7 +645,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
       'Minimally invasive laparoscopic suite for ovarian cystectomy',
     iconName: 'shield-check',
     overview:
-      'Removal of an ovarian cyst while protecting healthy ovarian tissue. Keyhole surgery carefully removes problematic cysts while preserving ovarian reserve.',
+      'Removal of an ovarian cyst while protecting healthy ovarian tissue. Laparoscopic surgery carefully removes problematic cysts while preserving ovarian reserve.',
     whatToExpect: [
       'Pre-operative ultrasound assessment to see if surgery is truly needed',
       'Gentle cyst removal designed to protect healthy ovarian tissue',
@@ -694,7 +664,7 @@ export const CLINIC_SERVICES: ServiceItem[] = [
       'High-definition laparoscopic suite for precise endometriosis surgery',
     iconName: 'heart-pulse',
     overview:
-      'Finding and removing endometriosis to relieve pain. When medical therapy is not enough, targeted keyhole excision addresses deep lesions and restores comfort.',
+      'Finding and removing endometriosis to relieve pain. When medical therapy is not enough, targeted laparoscopic excision addresses deep lesions and restores comfort.',
     whatToExpect: [
       'Comprehensive pain and imaging review prior to surgery',
       'Careful laparoscopic identification and removal of endometriosis implants',
@@ -713,10 +683,10 @@ export const CLINIC_SERVICES: ServiceItem[] = [
       'Compassionate, urgent medical consultation for ectopic pregnancy care',
     iconName: 'shield-check',
     overview:
-      'Urgent, careful treatment when a pregnancy grows outside the uterus. Both medical and keyhole surgical options are managed promptly with sensitivity and close monitoring.',
+      'Urgent, careful treatment when a pregnancy grows outside the uterus. Both medical and laparoscopic surgical options are managed promptly with sensitivity and close monitoring.',
     whatToExpect: [
       'Prompt ultrasound and hormone level evaluation',
-      'Clear explanation of medical vs. keyhole surgical management',
+      'Clear explanation of medical vs. laparoscopic surgical management',
       'Compassionate follow-up and future pregnancy guidance',
     ],
   },
@@ -951,9 +921,9 @@ export const PATIENT_EDUCATION_ARTICLES: EducationArticle[] = [
     readTime: '5 min read',
     title: 'Laparoscopic Surgery Awareness: What Minimally Invasive Means',
     summary:
-      'A calm, non-technical explanation of keyhole surgical evaluation, preparation steps, and typical recovery expectations.',
+      'A calm, non-technical explanation of laparoscopic surgical evaluation, preparation steps, and typical recovery expectations.',
     keyPoints: [
-      'Laparoscopy uses small keyhole incisions and a slender camera for visualization.',
+      'Laparoscopy uses small incisions and a slender camera for visualization.',
       'Smaller incisions generally support gentler recovery compared to open surgery.',
       'Pre-operative counseling ensures you understand alternatives and recovery milestones.',
     ],
@@ -1043,7 +1013,7 @@ export const CLINIC_SPECIALITIES: SpecialityItem[] = [
       'Modern minimally invasive laparoscopic surgical suite with high-definition monitors',
     iconName: 'microscope',
     highlights: [
-      'Keyhole Minimally Invasive Care',
+      'Minimally Invasive Laparoscopic Care',
       'Pre-Operative Imaging Review',
       'Guided Post-Operative Recovery',
     ],

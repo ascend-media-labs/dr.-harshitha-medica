@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Clock, Heart, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_CONTACT, LOGO_PATH, SERVICE_CATEGORIES } from '../data/clinicData';
 import { Container, EASE, SoftBlob, buttonClass } from './ui';
@@ -220,6 +220,10 @@ export default function Footer() {
                 {CLINIC_CONTACT.phone}
               </a>
             </InfoItem>
+            <li className="flex items-center gap-2 text-[15px] leading-snug text-cream/70">
+              <Heart role="img" aria-label="LGBTQIA+ friendly" className="h-[1em] w-[1em] shrink-0" strokeWidth={1.75} />
+              <span>LGBTQIA+ friendly · Everyone is welcome</span>
+            </li>
             <InfoItem icon={<Mail className="h-4 w-4" />}>{CLINIC_CONTACT.email}</InfoItem>
             <InfoItem icon={<Clock className="h-4 w-4" />}>{CLINIC_CONTACT.hours}</InfoItem>
           </FooterColumn>

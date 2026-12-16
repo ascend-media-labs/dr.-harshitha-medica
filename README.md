@@ -1,4 +1,4 @@
-# Dr. Harshitha Medical — Gynaecology & Laparoscopic Surgery
+# Dr. Harshitha — Gynaecology & Laparoscopic Surgery
 
 Compassionate women's healthcare, preventive gynaecology, and minimally invasive laparoscopic surgical care by Dr. Harshitha.
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AboutDoctor from './components/AboutDoctor';
-import CareForEveryStageSection from './components/CareForEveryStageSection';
 import CategoryDetailPage from './components/CategoryDetailPage';
 import ContactSection from './components/ContactSection';
 import FAQSection from './components/FAQSection';
@@ -183,7 +182,6 @@ export default function App() {
             ) : (
               <>
                 <HeroCarousel />
-                <CareForEveryStageSection />
                 <AboutDoctor />
                 <GallerySection />
                 <ServicesSection

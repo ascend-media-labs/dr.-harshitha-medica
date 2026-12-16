@@ -17,7 +17,6 @@ import {
 
 
 const STATS = [
-  { kicker: 'University rank', prefix: 'Top', value: 3, ring: 0.9, label: 'MBBS finals, D.\u00A0Y.\u00A0Patil' },
   { kicker: 'All India rank', prefix: 'No.', value: 2, ring: 0.95, label: 'ICOG endoscopy, 2025' },
   { kicker: 'Languages', prefix: '', value: 4, ring: 1, label: 'English, Telugu, Hindi, Marathi' },
 ];
@@ -71,7 +70,7 @@ export default function HeroCarousel() {
       <section
         ref={sectionRef}
         id="home"
-        aria-label="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon"
+        aria-label="Dr. P. Harshitha — Obstetrician & Gynaecologist, Laparoscopic Surgeon"
         className="relative -mt-[84px] overflow-hidden bg-cream pt-[84px]"
       >
         {/* Ambient background */}
@@ -186,7 +185,7 @@ export default function HeroCarousel() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
-              className="mt-6 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-3"
+              className="mt-6 grid max-w-xl grid-cols-2 gap-2.5 sm:gap-3"
             >
               {STATS.map((stat, i) => (
                 <div
@@ -289,7 +288,7 @@ export default function HeroCarousel() {
                 <motion.img
                   style={{ y: portraitY }}
                   src="/assets/doctor_harshitha_cutout.png"
-                  alt="Dr. P. Harshitha — OBGYN & Laparoscopic Surgeon, MBBS, MS (OBG), FMAS"
+                  alt="Dr. P. Harshitha — Obstetrician & Gynaecologist, Laparoscopic Surgeon, MBBS, MS (OBG), FMAS"
                   className="absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_30px_rgba(84,39,19,0.25)]"
                 />
               </div>
@@ -330,7 +329,7 @@ export default function HeroCarousel() {
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
                     Fellowship
                   </span>
-                  <span className="block text-sm font-medium text-cocoa">FMAS · Keyhole Surgery</span>
+                  <span className="block text-sm font-medium text-cocoa">FMAS · Laparoscopic Surgery</span>
                 </span>
               </motion.div>
 
@@ -350,10 +349,10 @@ export default function HeroCarousel() {
                 </span>
                 <span className="leading-tight">
                   <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
-                    Consulting at
+                    Consults at
                   </span>
                   <span className="block text-sm font-medium text-cocoa">
-                    {CLINIC_CONTACT.addressLine1}
+                    KIMS, Kondapur
                   </span>
                 </span>
               </motion.div>

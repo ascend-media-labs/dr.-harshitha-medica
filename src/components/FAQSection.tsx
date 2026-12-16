@@ -79,7 +79,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
         id: 'fibroids-problems',
         question: 'Do fibroids always cause problems?',
         answer:
-          'No. Many fibroids are small and cause no symptoms. Others can cause heavy periods, pain or pressure. Treatment depends on your symptoms and plans, from simple monitoring and medicines to keyhole removal that keeps the uterus.',
+          'No. Many fibroids are small and cause no symptoms. Others can cause heavy periods, pain or pressure. Treatment depends on your symptoms and plans, from simple monitoring and medicines to minimally invasive removal that keeps the uterus.',
       },
       {
         id: 'what-is-pcos',

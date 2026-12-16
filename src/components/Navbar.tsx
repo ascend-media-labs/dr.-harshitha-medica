@@ -96,8 +96,8 @@ export default function Navbar({ forcedActiveTab = null }: NavbarProps) {
               <span className="font-serif text-[22px] sm:text-2xl font-medium text-cocoa">
                 Dr. P. Harshitha
               </span>
-              <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.22em] text-clay sm:block">
-                OBGYN · Laparoscopic Surgeon
+              <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-clay sm:block">
+                Obstetrician &amp; Gynaecologist · Laparoscopic Surgeon
               </span>
             </span>
           </a>

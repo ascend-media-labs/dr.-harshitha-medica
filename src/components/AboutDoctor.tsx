@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   Award,
   BriefcaseMedical,
+  Heart,
   GraduationCap,
   HeartHandshake,
   Languages,
@@ -127,6 +128,10 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
               <p className="mt-4 flex items-start gap-2.5 text-[15px] font-medium leading-snug text-cocoa">
                 <span>Consultations in English, Telugu, Hindi and Marathi.</span>
               </p>
+              <p className="mt-2 flex items-center gap-2 text-[15px] font-medium leading-snug text-cocoa">
+                <Heart role="img" aria-label="LGBTQIA+ friendly" className="h-[1em] w-[1em] shrink-0" strokeWidth={1.75} />
+                <span>LGBTQIA+ friendly · Everyone is welcome</span>
+              </p>
             </Reveal>
 
             <Reveal delay={0.2}>
@@ -199,7 +204,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
 function Timeline({
   items,
 }: {
-  items: { title: string; subtitle: string; period: string; note?: string }[];
+  items: { title: string; subtitle?: string; period?: string; note?: string }[];
 }) {
   return (
     <div className="relative pl-8">
@@ -219,7 +224,7 @@ function Timeline({
         className="space-y-7"
       >
         {items.map((item) => (
-          <motion.li key={`${item.title}-${item.period}`} variants={fadeUpChild} className="relative">
+          <motion.li key={item.title} variants={fadeUpChild} className="relative">
             <span
               aria-hidden="true"
               className="absolute -left-8 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border border-clay bg-white"
@@ -229,12 +234,14 @@ function Timeline({
             <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div>
                 <p className="font-serif text-xl font-medium leading-snug text-cocoa">{item.title}</p>
-                <p className="mt-1 text-sm text-taupe">{item.subtitle}</p>
+                {item.subtitle && <p className="mt-1 text-sm text-taupe">{item.subtitle}</p>}
                 {item.note && <p className="mt-1 text-sm font-medium text-clay">{item.note}</p>}
               </div>
-              <span className="mt-1 shrink-0 self-start rounded-full bg-sand px-3 py-1 text-xs font-medium tabular-nums text-cocoa">
-                {item.period}
-              </span>
+              {item.period && (
+                <span className="mt-1 shrink-0 self-start rounded-full bg-sand px-3 py-1 text-xs font-medium tabular-nums text-cocoa">
+                  {item.period}
+                </span>
+              )}
             </div>
           </motion.li>
         ))}

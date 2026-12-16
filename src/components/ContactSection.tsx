@@ -155,7 +155,7 @@ export default function ContactSection({ preselectedService, isStandalone = fals
 
   const buildSummaryText = (summary: FormValues) =>
     [
-      `Consultation Request — Dr. P. Harshitha (OBGYN)`,
+      `Consultation Request — Dr. P. Harshitha (Obstetrician & Gynaecologist)`,
       `Name: ${summary.name}`,
       `Phone: ${summary.phone}`,
       `Preferred Date: ${summary.date}`,
