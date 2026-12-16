@@ -172,8 +172,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 export const DOCTOR_PROFILE = {
   name: 'Dr. P. Harshitha',
   specialty: 'MBBS · MS (OBSTETRICS & GYNAECOLOGY) · FMAS',
-  portraitImage: '/assets/doctor_harshitha_cutout.png',
-  portraitAlt: 'Dr. P. Harshitha — Obstetrician & Gynaecologist, Laparoscopic Surgeon in Hyderabad',
+  portraitImage: '/assets/gallery/newborn-delivery.jpg',
+  portraitAlt: 'Dr. P. Harshitha, Obstetrician & Gynaecologist and Laparoscopic Surgeon in Hyderabad, smiling while holding a newborn baby',
   portraitPlaceholderNote:
     'Dr. P. Harshitha · Consults at KIMS, Kondapur.',
   introduction:
