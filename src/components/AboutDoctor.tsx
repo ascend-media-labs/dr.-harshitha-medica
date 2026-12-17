@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import {
   Award,
   BriefcaseMedical,
-  Heart,
   GraduationCap,
   HeartHandshake,
   Images,
@@ -133,7 +132,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 <span>Consultations in English, Telugu, Hindi and Marathi.</span>
               </p>
               <p className="mt-2 flex items-center gap-2 text-[15px] font-medium leading-snug text-cocoa">
-                <Heart role="img" aria-label="LGBTQIA+ friendly" className="h-[1em] w-[1em] shrink-0" strokeWidth={1.75} />
+                <span role="img" aria-label="LGBTQIA+ friendly" className="shrink-0">🏳️‍🌈</span>
                 <span>LGBTQIA+ friendly · Everyone is welcome</span>
               </p>
             </Reveal>

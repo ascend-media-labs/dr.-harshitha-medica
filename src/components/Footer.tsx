@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUp, Clock, Heart, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_CONTACT, MONOGRAM_PATH, SERVICE_CATEGORIES } from '../data/clinicData';
 import { Container, EASE, SoftBlob, buttonClass } from './ui';
@@ -17,7 +17,8 @@ export default function Footer() {
   const socialItems: Array<{
     id: string;
     label: string;
-    notice: string;
+    href?: string;
+    notice?: string;
     icon: ReactNode;
   }> = [
     {
@@ -89,9 +90,8 @@ export default function Footer() {
     },
     {
       id: 'linkedin',
-      label: 'LinkedIn profile placeholder',
-      notice:
-        'LinkedIn profile placeholder — connect Dr. Harshitha’s verified profile URL when ready.',
+      label: 'Dr. P. Harshitha on LinkedIn',
+      href: 'https://www.linkedin.com/in/harshita-punugoti-616587349',
       icon: (
         <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
           <rect width="24" height="24" rx="4.5" fill="#0A66C2" />
@@ -172,17 +172,30 @@ export default function Footer() {
                 Connect with us
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                {socialItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSocialNotice(item.notice)}
-                    aria-label={item.label}
-                    className="grid h-11 w-11 place-items-center rounded-full bg-cream/5 ring-1 ring-cream/10 transition-all duration-300 hover:-translate-y-1 hover:bg-cream/15 cursor-pointer"
-                  >
-                    {item.icon}
-                  </button>
-                ))}
+                {socialItems.map((item) =>
+                  item.href ? (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className="grid h-11 w-11 place-items-center rounded-full bg-cream/5 ring-1 ring-cream/10 transition-all duration-300 hover:-translate-y-1 hover:bg-cream/15 cursor-pointer"
+                    >
+                      {item.icon}
+                    </a>
+                  ) : (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => item.notice && setSocialNotice(item.notice)}
+                      aria-label={item.label}
+                      className="grid h-11 w-11 place-items-center rounded-full bg-cream/5 ring-1 ring-cream/10 transition-all duration-300 hover:-translate-y-1 hover:bg-cream/15 cursor-pointer"
+                    >
+                      {item.icon}
+                    </button>
+                  ),
+                )}
               </div>
               <AnimatePresence>
                 {socialNotice && (
@@ -225,7 +238,7 @@ export default function Footer() {
               </a>
             </InfoItem>
             <li className="flex items-center gap-2 text-[15px] leading-snug text-cream/70">
-              <Heart role="img" aria-label="LGBTQIA+ friendly" className="h-[1em] w-[1em] shrink-0" strokeWidth={1.75} />
+              <span role="img" aria-label="LGBTQIA+ friendly" className="shrink-0">🏳️‍🌈</span>
               <span>LGBTQIA+ friendly · Everyone is welcome</span>
             </li>
             <InfoItem icon={<Mail className="h-4 w-4" />}>{CLINIC_CONTACT.email}</InfoItem>
