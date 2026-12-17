@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CLINIC_CONTACT, MONOGRAM_PATH, SERVICE_CATEGORIES } from '../data/clinicData';
-import { Container, EASE, SoftBlob, buttonClass } from './ui';
+import { Container, EASE, PrideFlagGlyph, SoftBlob, buttonClass } from './ui';
 
 export default function Footer() {
   const [socialNotice, setSocialNotice] = useState<string | null>(null);
@@ -238,7 +238,7 @@ export default function Footer() {
               </a>
             </InfoItem>
             <li className="flex items-center gap-2 text-[15px] leading-snug text-cream/70">
-              <span role="img" aria-label="LGBTQIA+ friendly" className="shrink-0">🏳️‍🌈</span>
+              <PrideFlagGlyph />
               <span>LGBTQIA+ friendly · Everyone is welcome</span>
             </li>
             <InfoItem icon={<Mail className="h-4 w-4" />}>{CLINIC_CONTACT.email}</InfoItem>

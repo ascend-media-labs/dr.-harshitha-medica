@@ -10,6 +10,7 @@ import {
 } from 'motion/react';
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
@@ -467,6 +468,42 @@ export function WhatsAppGlyph({ className = 'h-5 w-5' }: { className?: string })
         d="M17.1 14.3c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"
         fill="#FFFFFF"
       />
+    </svg>
+  );
+}
+
+export function PrideFlagGlyph({ className = 'h-[1.05em] w-[1.25em]' }: { className?: string }) {
+  const uid = useId();
+  const clipId = `pride-flag-wave-${uid}`;
+  const shadeId = `pride-flag-shade-${uid}`;
+  return (
+    <svg
+      viewBox="0 0 28 22"
+      className={`shrink-0 ${className}`}
+      role="img"
+      aria-label="LGBTQIA+ friendly"
+    >
+      <defs>
+        <clipPath id={clipId}>
+          <path d="M2 2.5C7 0.5 11.5 4.2 16.5 2.5C20 1.3 23.2 1.8 26 2.8V19.2C23.2 18.2 20 17.7 16.5 18.9C11.5 20.6 7 16.9 2 18.9Z" />
+        </clipPath>
+        <linearGradient id={shadeId} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.1" />
+          <stop offset="28%" stopColor="#FFFFFF" stopOpacity="0.18" />
+          <stop offset="58%" stopColor="#000000" stopOpacity="0.12" />
+          <stop offset="84%" stopColor="#FFFFFF" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.08" />
+        </linearGradient>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        <rect x="0" y="0" width="28" height="4.4" fill="#E40303" />
+        <rect x="0" y="4.4" width="28" height="3.1" fill="#FF8C00" />
+        <rect x="0" y="7.5" width="28" height="3.1" fill="#FFED00" />
+        <rect x="0" y="10.6" width="28" height="3.1" fill="#008026" />
+        <rect x="0" y="13.7" width="28" height="3.1" fill="#24408E" />
+        <rect x="0" y="16.8" width="28" height="5.2" fill="#732982" />
+        <rect x="0" y="0" width="28" height="22" fill={`url(#${shadeId})`} />
+      </g>
     </svg>
   );
 }

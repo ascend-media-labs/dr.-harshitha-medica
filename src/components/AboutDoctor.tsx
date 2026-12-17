@@ -18,6 +18,7 @@ import {
   Container,
   EASE,
   Eyebrow,
+  PrideFlagGlyph,
   Reveal,
   buttonClass,
   fadeUpChild,
@@ -132,7 +133,7 @@ export default function AboutDoctor({ isStandalone = false }: AboutDoctorProps) 
                 <span>Consultations in English, Telugu, Hindi and Marathi.</span>
               </p>
               <p className="mt-2 flex items-center gap-2 text-[15px] font-medium leading-snug text-cocoa">
-                <span role="img" aria-label="LGBTQIA+ friendly" className="shrink-0">🏳️‍🌈</span>
+                <PrideFlagGlyph />
                 <span>LGBTQIA+ friendly · Everyone is welcome</span>
               </p>
             </Reveal>
