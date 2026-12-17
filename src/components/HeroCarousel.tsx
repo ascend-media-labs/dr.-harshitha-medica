@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { CLINIC_CONTACT } from '../data/clinicData';
 import Modal from './Modal';
@@ -310,28 +310,6 @@ export default function HeroCarousel() {
                   <img src={m.src} alt="" className="h-full w-full object-contain mix-blend-multiply" />
                 </motion.div>
               ))}
-
-              {/* Floating credential card */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0, y: [0, -6, 0] }}
-                transition={{
-                  opacity: { duration: 0.8, delay: 1.3 },
-                  x: { duration: 0.8, delay: 1.3, ease: EASE },
-                  y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 },
-                }}
-                className="absolute -left-3 bottom-[22%] flex items-center gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3 shadow-[0_20px_50px_-18px_rgba(84,39,19,0.45)] backdrop-blur-xl sm:-left-10"
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-cocoa text-gold">
-                  <Award className="h-5 w-5" />
-                </span>
-                <span className="leading-tight">
-                  <span className="block text-[10px] uppercase tracking-[0.18em] text-taupe">
-                    Fellowship
-                  </span>
-                  <span className="block text-sm font-medium text-cocoa">FMAS · Laparoscopic Surgery</span>
-                </span>
-              </motion.div>
 
               {/* Floating location card */}
               <motion.div
