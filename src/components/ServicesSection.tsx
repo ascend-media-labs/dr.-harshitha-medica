@@ -166,7 +166,7 @@ export default function ServicesSection({
                     {onBookService ? (
                       <button
                         type="button"
-                        onClick={() => onBookService(primaryService?.title ?? category.title)}
+                        onClick={() => onBookService(category.title)}
                         className={`${buttonClass('primary', 'sm')} order-first`}
                       >
                         Book an appointment

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import AboutDoctor from './components/AboutDoctor';
 import CategoryDetailPage from './components/CategoryDetailPage';
@@ -64,9 +64,15 @@ function getViewFromHash(): ActiveView {
 export default function App() {
   const [preselectedService, setPreselectedService] = useState<string>('');
   const [activeView, setActiveView] = useState<ActiveView>(() => getViewFromHash());
+  const skipClearPreselectedRef = useRef(false);
 
   useEffect(() => {
     const handleHashChange = () => {
+      if (skipClearPreselectedRef.current) {
+        skipClearPreselectedRef.current = false;
+      } else {
+        setPreselectedService('');
+      }
       const nextView = getViewFromHash();
       setActiveView(nextView);
       if (nextView.kind === 'home' && window.location.hash === '#approach') {
@@ -106,6 +112,7 @@ export default function App() {
   };
 
   const handleSelectServiceForAppointment = (serviceTitle: string) => {
+    skipClearPreselectedRef.current = true;
     setPreselectedService(serviceTitle);
     window.location.hash = '#contact';
     setActiveView({ kind: 'section', section: 'contact' });
