@@ -88,12 +88,21 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 const EMPTY_FORM: FormValues = { name: '', phone: '', date: '' };
 
-function getTodayIsoDate(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
+function formatIsoDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+function getTodayIsoDate(): string {
+  return formatIsoDate(new Date());
+}
+
+function getMaxIsoDate(): string {
+  const max = new Date();
+  max.setFullYear(max.getFullYear() + 1);
+  return formatIsoDate(max);
 }
 
 export default function ContactSection({ preselectedService, isStandalone = false }: ContactSectionProps) {
@@ -124,7 +133,11 @@ export default function ContactSection({ preselectedService, isStandalone = fals
       }
       case 'date': {
         if (!form.date) return 'Please choose a preferred date.';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date))
+          return 'Please enter a valid date with a 4-digit year.';
         if (form.date < getTodayIsoDate()) return 'Preferred date cannot be in the past.';
+        if (form.date > getMaxIsoDate())
+          return 'Please choose a date within the next 12 months.';
         if (isSunday(form.date))
           return 'The clinic is closed on Sundays. Please choose Monday to Saturday.';
         return undefined;
@@ -415,6 +428,7 @@ export default function ContactSection({ preselectedService, isStandalone = fals
                           name="date"
                           type="date"
                           min={getTodayIsoDate()}
+                          max={getMaxIsoDate()}
                           value={values.date}
                           onChange={(e) => updateField('date', e.target.value)}
                           onBlur={() => handleBlur('date')}
