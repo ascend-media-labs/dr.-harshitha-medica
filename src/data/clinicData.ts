@@ -923,7 +923,7 @@ export const CLINIC_CONTACT = {
   whatsappNumber: '+91 78931 21329',
   whatsappHref: 'https://wa.me/917893121329',
   telHref: 'tel:+917893121329',
-  email: 'To be created',
+  email: 'harshithaobgyn@gmail.com',
   hours: 'Monday to Saturday, 10 am – 6 pm',
   sundayNote: 'Evening OPD: To be added once finalised',
   mapEmbedUrl:

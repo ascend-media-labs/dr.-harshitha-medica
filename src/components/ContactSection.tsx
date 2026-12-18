@@ -243,7 +243,12 @@ export default function ContactSection({ preselectedService, isStandalone = fals
                 </ContactRow>
 
                 <ContactRow icon={<Mail className="h-4 w-4" />} label="Email">
-                  <span className="italic text-taupe">{CLINIC_CONTACT.email}</span>
+                  <a
+                    href={`mailto:${CLINIC_CONTACT.email}`}
+                    className="font-medium text-cocoa underline decoration-line underline-offset-4 transition-colors hover:text-clay"
+                  >
+                    {CLINIC_CONTACT.email}
+                  </a>
                 </ContactRow>
               </div>
 
